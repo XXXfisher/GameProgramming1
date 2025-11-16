@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class PlayerAttack : MonoBehaviour
@@ -20,7 +21,7 @@ public class PlayerAttack : MonoBehaviour
         animator = GetComponent<Animator>();
         attack = InputSystem.actions.FindAction("Attack");
         collider.enabled = false;
-
+        animator.SetFloat("AttackDuration", attackDuration);
     }
 
     // Update is called once per frame
@@ -30,7 +31,8 @@ public class PlayerAttack : MonoBehaviour
         {
             isAttacking = true;
             animator.SetBool("Attack", true);
-            Invoke(nameof(ResetAttackCooldown), attackDuration);
+            StartCoroutine(ResetAttackCooldown());
+            Debug.Log("Attack initiated.");
         }
 
         if (isAttacking)
@@ -40,11 +42,14 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    private void ResetAttackCooldown()
+    private IEnumerator ResetAttackCooldown()
     {
+        yield return new WaitForSeconds(attackDuration);
         isAttacking = false;
         collider.enabled = false;
         animator.SetBool("Attack", false);
-
+        Debug.Log("Attack cooldown reset.");
     }
+
+
 }
