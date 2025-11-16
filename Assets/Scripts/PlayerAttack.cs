@@ -14,14 +14,16 @@ public class PlayerAttack : MonoBehaviour
 
     public Collider collider;
 
+    private float attackCurrentTime;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         animator = GetComponent<Animator>();
         attack = InputSystem.actions.FindAction("Attack");
+        animator.SetFloat("AttackSpeed", 1/attackDuration);
+
         collider.enabled = false;
-        animator.SetFloat("AttackDuration", attackDuration);
     }
 
     // Update is called once per frame
@@ -32,6 +34,9 @@ public class PlayerAttack : MonoBehaviour
             isAttacking = true;
             animator.SetBool("Attack", true);
             StartCoroutine(ResetAttackCooldown());
+            attackCurrentTime = 0f;
+            animator.SetFloat("AttackCurrentTime", attackCurrentTime);
+
             Debug.Log("Attack initiated.");
         }
 
@@ -39,6 +44,9 @@ public class PlayerAttack : MonoBehaviour
         {
            
             collider.enabled = true;
+            attackCurrentTime += Time.deltaTime * 1/attackDuration;
+            animator.SetFloat("AttackCurrentTime", attackCurrentTime);
+
         }
     }
 

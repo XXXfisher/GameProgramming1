@@ -20,10 +20,21 @@ public class EnemyHealthController : MonoBehaviour
     public void TakeDamage(float damage)
     {
         health -= damage;
-        if (health < 0) health = 0;
+        if (health <= 0)
+        {
+            health = 0;
+            Die();
+        }
+
 
         Debug.Log("Enemy took damage: " + damage + ", current health: " + health);
         SetHealth(health);
+    }
+
+    private void Die()
+    {
+        Debug.Log("Enemy died.");
+        Destroy(gameObject);
     }
 
     private void SetHealth(float newHealth)
