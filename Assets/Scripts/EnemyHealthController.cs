@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class EnemyHealthController : MonoBehaviour
 {
-    public TextMeshPro healthText;
+    public TMP_Text healthText;
     private float health = 100;
     public float maxHealth = 100;
 
