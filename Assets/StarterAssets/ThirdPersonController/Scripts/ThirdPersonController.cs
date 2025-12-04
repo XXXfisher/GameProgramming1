@@ -1,4 +1,5 @@
-﻿ using UnityEngine;
+﻿ using UI;
+ using UnityEngine;
 #if ENABLE_INPUT_SYSTEM 
 using UnityEngine.InputSystem;
 #endif
@@ -154,6 +155,10 @@ namespace StarterAssets
 
         private void Update()
         {
+            if (MenuManager.instance.isMenuActive())
+            {
+                return;
+            }
             _hasAnimator = TryGetComponent(out _animator);
 
             JumpAndGravity();

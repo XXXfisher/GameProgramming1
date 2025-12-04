@@ -1,4 +1,5 @@
 using System.Collections;
+using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class PlayerAttack : MonoBehaviour
@@ -29,6 +30,10 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (MenuManager.instance.isMenuActive())
+        {
+            return;
+        }
         if (attack.IsPressed() && !isAttacking)
         {
             isAttacking = true;
