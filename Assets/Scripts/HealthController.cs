@@ -1,15 +1,17 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 public class HealthController : MonoBehaviour
 {
-    public TextMeshProUGUI healthText;
+    public Image healthBar;
     private float health = 100;
     public float maxHealth = 100;
 
     private void Start()
     {
         Init();
+        
     }
 
     public void Init()
@@ -27,6 +29,6 @@ public class HealthController : MonoBehaviour
     private void SetHealth(float newHealth)
     {
         health = newHealth;
-        healthText.text = "Health: " + health.ToString("0");
+        healthBar.fillAmount = health / maxHealth;
     }
 }

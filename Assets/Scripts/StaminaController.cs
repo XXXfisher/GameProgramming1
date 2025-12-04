@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class StaminaController : MonoBehaviour
 {
     public float maxStamina = 100f;
     private float currentStamina;
-    public float staminaRegenRate = 5f; 
-
+    public float staminaRegenRate = 5f;
+    public Image staminaBar;
     void Start()
     {
         currentStamina = maxStamina;
@@ -14,6 +15,7 @@ public class StaminaController : MonoBehaviour
     void Update()
     {
         RegenerateStamina();
+        staminaBar.fillAmount = currentStamina / maxStamina;
     }
 
     void RegenerateStamina()
