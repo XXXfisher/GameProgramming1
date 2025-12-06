@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 566553cff1d455b32a6157ec66a59668, type: 3}
-  m_Name: VigorSkill
+  m_Name: SkillAgility
   m_EditorClassIdentifier: 
-  name: Vigor
+  name: Agility
   healthMultiple: 1
   staminaMultiple: 0
   manaMultiple: 0
