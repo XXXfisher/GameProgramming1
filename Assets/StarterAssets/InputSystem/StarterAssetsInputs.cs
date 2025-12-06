@@ -1,3 +1,4 @@
+using UI;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -68,6 +69,13 @@ namespace StarterAssets
 
 		private void OnApplicationFocus(bool hasFocus)
 		{
+			if (MenuManager.instance.isMenuActive())
+			{
+				SetCursorState(false);
+				Debug.Log($" menu detected");
+
+				return;
+			}
 			SetCursorState(cursorLocked);
 		}
 

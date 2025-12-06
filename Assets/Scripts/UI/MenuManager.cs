@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -41,9 +42,17 @@ namespace UI
                 DontDestroyOnLoad(this);
             }
         }
-        public void SetMenu(MenuOptions newMenu)
+        public void SetMenu(string newMenuString)
         {
-            currentMenu.SetActive(false);
+            if (currentMenu)
+            {
+                if (currentMenu.activeInHierarchy)
+                {
+                    currentMenu.SetActive(false);
+                    return;
+                }
+            }
+            MenuOptions newMenu = Enum.Parse<MenuOptions>(newMenuString);
             switch (newMenu)
             {
                 case MenuOptions.NONE:
@@ -94,6 +103,11 @@ namespace UI
                 
                 canToggleMenu = false;
                 StartCoroutine("enableCanToggleMenu");
+            }
+
+            if (isMenuActive())
+            {
+                Cursor.lockState = CursorLockMode.Confined;
             }
         }
 

@@ -168,6 +168,10 @@ namespace StarterAssets
 
         private void LateUpdate()
         {
+            if (MenuManager.instance.isMenuActive())
+            {
+                return;
+            }
             CameraRotation();
         }
 
