@@ -1,16 +1,77 @@
+﻿using System.Collections;
+using UnityEngine.InputSystem; 
 using UnityEngine;
 
 public class ProceduralAttack : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("References")]
+    public ProceduralWalking walkingScript;
+    public Transform rightHandTarget;
 
-    // Update is called once per frame
+    [Header("Attack Settings")]
+    public Transform attackStartPos;
+    public Transform attackEndPos;
+    public float attackDuration = 0.3f;
+    public float windUpTime = 0.1f; 
+    public AnimationCurve attackCurve;
+
+    private bool isAttacking = false;
+
     void Update()
     {
-        
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
+        {
+            StartCoroutine(PerformChargeAndSlash());
+        }
+    }
+
+    IEnumerator PerformChargeAndSlash()
+    {
+        isAttacking = true;
+
+        walkingScript.enableArmSwing = false;
+
+        Vector3 initialPos = rightHandTarget.position;
+        Quaternion initialRot = rightHandTarget.rotation;
+
+        float timer = 0f;
+        while (timer < windUpTime)
+        {
+            timer += Time.deltaTime;
+            float t = timer / windUpTime;
+
+            rightHandTarget.position = Vector3.Lerp(initialPos, attackStartPos.position, t);
+            rightHandTarget.rotation = Quaternion.Slerp(initialRot, attackStartPos.rotation, t);
+            yield return null;
+        }
+
+        while (Mouse.current.leftButton.isPressed)
+        {
+
+            rightHandTarget.position = attackStartPos.position;
+            rightHandTarget.rotation = attackStartPos.rotation;
+
+
+
+            yield return null; 
+        }
+
+
+        timer = 0f;
+        while (timer < attackDuration)
+        {
+            timer += Time.deltaTime;
+            float t = timer / attackDuration;
+
+            float curveT = attackCurve.Evaluate(t);
+
+            rightHandTarget.position = Vector3.Lerp(attackStartPos.position, attackEndPos.position, curveT);
+            rightHandTarget.rotation = Quaternion.Slerp(attackStartPos.rotation, attackEndPos.rotation, curveT);
+            yield return null;
+        }
+
+
+        walkingScript.enableArmSwing = true;
+        isAttacking = false;
     }
 }

@@ -3,10 +3,11 @@ using UnityEngine;
 
 public class ProceduralWalking : MonoBehaviour
 {
+    // Foot IK
     public Transform leftFootTarget;
     public Transform rightFootTarget;
 
-    public float stepLength = 0.5f;
+    public float stepLength = 0.5f;// Step parameters
     public float stepHeight = 0.3f;
     public float stepSpeed = 8.0f;
     public float stepOvershoot = 0.3f;
@@ -20,6 +21,21 @@ public class ProceduralWalking : MonoBehaviour
     private Vector3 bodyVelocity;
     private bool isLeftFootStepping = false;
     private bool isRightFootStepping = false;
+
+    // Arm IK
+    public Transform leftHandIKTarget;
+    public Transform rightHandIKTarget;
+
+    public Transform leftPosBack;
+    public Transform leftPosFront;
+
+    public Transform rightPosFront;
+    public Transform rightPosBack;
+
+    public AnimationCurve swingCurve;
+
+    // Enable or disable arm swinging
+    public bool enableArmSwing = true;
 
     void Start()
     {
@@ -77,18 +93,37 @@ public class ProceduralWalking : MonoBehaviour
         while (t < 1)
 
         {
+            t += Time.deltaTime * stepSpeed;
             float fraction = Mathf.Clamp01(t);
 
-            t += Time.deltaTime * stepSpeed;
-
-            Vector3 currentPos = Vector3.Lerp(startPos, targetPos, t);
-
-            currentPos.y += Mathf.Sin(t * Mathf.PI) * stepHeight;
+            Vector3 currentPos = Vector3.Lerp(startPos, targetPos, fraction);
+            currentPos.y += Mathf.Sin(fraction * Mathf.PI) * stepHeight;
 
             if (isLeftFoot)
                 leftFootTarget.position = currentPos;
             else
                 rightFootTarget.position = currentPos;
+
+            if (enableArmSwing)
+            {
+                //hands swing
+                float armT = t;
+                if (swingCurve != null)
+                {
+                    armT = swingCurve.Evaluate(t);
+                }
+                if (isLeftFoot)
+                {
+                    MoveArm(rightHandIKTarget, rightPosBack, rightPosFront, armT);
+                    MoveArm(leftHandIKTarget, leftPosFront, leftPosBack, armT);
+                }
+                else
+                {
+                    MoveArm(leftHandIKTarget, leftPosBack, leftPosFront, armT);
+                    MoveArm(rightHandIKTarget, rightPosFront, rightPosBack, armT);
+                }
+            }
+
             yield return null;
         }
         if (isLeftFoot)
@@ -101,6 +136,15 @@ public class ProceduralWalking : MonoBehaviour
         {
             rightFootTarget.position = targetPos;
             isRightFootStepping = false;
+        }
+    }
+
+    void MoveArm(Transform handIKTarget, Transform posA, Transform posB, float t)
+    {
+        if (handIKTarget != null && posA != null && posB != null)
+        {
+            handIKTarget.position = Vector3.Lerp(posA.position, posB.position, t);
+            handIKTarget.rotation = Quaternion.Slerp(posA.rotation, posB.rotation, t);
         }
     }
 }
