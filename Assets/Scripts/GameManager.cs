@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviour
     public void SwitchToScene(string newScene)
     {
         SceneManager.LoadScene(newScene);
+        Cursor.lockState = CursorLockMode.Locked;
+
     }
 
     void Update()
