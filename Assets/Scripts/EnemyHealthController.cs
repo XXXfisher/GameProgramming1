@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class EnemyHealthController : MonoBehaviour
 {
-    public TextMeshProUGUI healthText;
+    public TMP_Text healthText;
     private float health = 100;
     public float maxHealth = 100;
 
@@ -40,7 +40,15 @@ public class EnemyHealthController : MonoBehaviour
     private void SetHealth(float newHealth)
     {
         health = newHealth;
-        healthText.text = "E_Health: " + health.ToString("0");
+        healthText.text = "Health: " + health.ToString("0");
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("PlayerWeapon"))
+
+        {
+            TakeDamage(20);
+        }
+    }
 }
