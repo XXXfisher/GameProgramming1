@@ -6,6 +6,8 @@ TagManager:
   tags:
   - CinemachineTarget
   - PlayerWeapon
+  - Enemy
+  - EnemyWeapon
   layers:
   - Default
   - TransparentFX
