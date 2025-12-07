@@ -21,7 +21,6 @@ namespace Character.Player
         public static PlayerManager instance;
 
         public TMP_Text pollenText;
-
         
         public TMP_Text currentLevelText, currentPollenText, reqPollenText;
 
