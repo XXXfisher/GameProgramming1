@@ -5,7 +5,8 @@ using UnityEngine;
 public class ProceduralAttack : MonoBehaviour
 {
     [Header("References")]
-    public ProceduralWalking walkingScript;
+    public ProceduralWalking walkingScript; //override arm swinging
+
     public Transform rightHandTarget;
 
     [Header("Attack Settings")]
@@ -17,15 +18,19 @@ public class ProceduralAttack : MonoBehaviour
 
     private bool isAttacking = false;
 
+    [Header("Weapon")]
+    public Collider damageCollider; // -(TAT)-  (0_0) 
+
+
     void Update()
     {
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
         {
-            StartCoroutine(PerformChargeAndSlash());
+            StartCoroutine(ChargeAndSlash());
         }
     }
 
-    IEnumerator PerformChargeAndSlash()
+    IEnumerator ChargeAndSlash()
     {
         isAttacking = true;
 
@@ -51,9 +56,12 @@ public class ProceduralAttack : MonoBehaviour
             rightHandTarget.position = attackStartPos.position;
             rightHandTarget.rotation = attackStartPos.rotation;
 
-
-
             yield return null; 
+        }
+
+        if(damageCollider != null) // can take damage
+        {
+            damageCollider.enabled = true;
         }
 
 
@@ -70,6 +78,10 @@ public class ProceduralAttack : MonoBehaviour
             yield return null;
         }
 
+        if(damageCollider != null)// can't take damage
+        {
+            damageCollider.enabled = false;
+        }
 
         walkingScript.enableArmSwing = true;
         isAttacking = false;

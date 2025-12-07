@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class ProceduralWalking : MonoBehaviour
 {
@@ -21,6 +22,8 @@ public class ProceduralWalking : MonoBehaviour
     private Vector3 bodyVelocity;
     private bool isLeftFootStepping = false;
     private bool isRightFootStepping = false;
+
+    private NavMeshAgent navAgent;
 
     // Arm IK
     public Transform leftHandIKTarget;
@@ -46,6 +49,8 @@ public class ProceduralWalking : MonoBehaviour
 
         leftFootTarget.position = leftFootPos;
         rightFootTarget.position = rightFootPos;
+
+        navAgent = GetComponent<NavMeshAgent>();
     }
 
     void Update()
@@ -56,6 +61,11 @@ public class ProceduralWalking : MonoBehaviour
 
         Vector3 leftIdealPos = GetGroundPos(transform.position + (-transform.right * 0.1f) + (bodyVelocity * 0.1f));
         Vector3 rightIdealPos = GetGroundPos(transform.position + (transform.right * 0.1f) + (bodyVelocity * 0.1f));
+
+        if (navAgent != null && navAgent.velocity.magnitude > 0.1f)
+        {
+            stepSpeed = bodyVelocity.magnitude / stepLength * 2.0f;
+        }
 
         if (!isLeftFootStepping && !isRightFootStepping && Vector3.Distance(leftIdealPos, leftFootPos) > stepLength)
         {

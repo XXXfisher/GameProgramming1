@@ -43,11 +43,4 @@ public class EnemyHealthController : MonoBehaviour
         healthText.text = "E_Health: " + health.ToString("0");
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("PlayerWeapon"))
-        {
-            TakeDamage(20);
-        }
-    }
 }
