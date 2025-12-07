@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Player
+namespace Character.NPC
 {
     [CreateAssetMenu(fileName = "Data", menuName = "ScriptableObjects/SpawnManagerScriptableObject", order = 1)]
     public class DialogueObject : ScriptableObject

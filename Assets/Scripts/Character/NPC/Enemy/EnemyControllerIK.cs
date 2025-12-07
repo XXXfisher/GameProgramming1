@@ -1,12 +1,10 @@
-using Player;
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Character
+namespace Character.NPC.Enemy
 {
-    public class EnemyController : MonoBehaviour
+    public class EnemyControllerIK : MonoBehaviour
     {
-
         private NavMeshAgent agent;
 
         private Transform playerTransform;
@@ -30,11 +28,11 @@ namespace Character
             {
                 agent.SetDestination(playerTransform.position);
 
-                if ((playerTransform.position - transform.position).magnitude <= attackRange
-                    && !isOnCooldown)
-                {
-                    Attack();
-                }
+                //if ((playerTransform.position - transform.position).magnitude <= attackRange
+                //    && !isOnCooldown)
+                //{
+                //    Attack();
+                //}
             }
         }
 
@@ -70,19 +68,18 @@ namespace Character
          *
          *
          */
-        private void Attack()
-        {
-            isOnCooldown = true;
-            GameObject.FindGameObjectWithTag("Player")
-                .GetComponent<HealthController>()
-                .TakeDamage(attackDamage);
-            Invoke("ResetAttackCooldown", attackCooldown);
-        }
+//    private void Attack()
+//    {
+//        isOnCooldown = true;
+//        GameObject.FindGameObjectWithTag("Player")
+//            .GetComponent<HealthController>()
+//            .TakeDamage(attackDamage);
+//        Invoke("ResetAttackCooldown", attackCooldown);
+//    }
 
-        private void ResetAttackCooldown()
-        {
-            isOnCooldown = false;
-        }
+//    private void ResetAttackCooldown()
+//    {
+//        isOnCooldown = false;
+//    }
     }
 }
-

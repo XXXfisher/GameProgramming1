@@ -2,10 +2,9 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Player;
 using TMPro;
 
-namespace Player
+namespace Character.Player.Data
 {
 
     public class SkillRepresentationHandler : MonoBehaviour

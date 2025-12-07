@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Character
+namespace Character.NPC
 {
     public class StaminaController : MonoBehaviour
     {

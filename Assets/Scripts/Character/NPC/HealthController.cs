@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Character
+namespace Character.NPC
 {
     public class HealthController : MonoBehaviour
     {
