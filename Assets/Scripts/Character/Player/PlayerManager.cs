@@ -33,12 +33,11 @@ namespace Character.Player
             Debug.Log(path);
             if (instance == null)
             {
-                DontDestroyOnLoad(this);
                 instance = this;
             }
             else
             {
-                Debug.LogWarning("Multiple SkillRepresentationSerializationCallback detected!");
+                Debug.LogWarning("Multiple PlayerManager detected!");
                 Destroy(this);
             }
             
