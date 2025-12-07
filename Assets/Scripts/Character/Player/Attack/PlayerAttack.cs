@@ -3,7 +3,7 @@ using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Player
+namespace Character.Player.Attack
 {
     public class PlayerAttack : MonoBehaviour
     {

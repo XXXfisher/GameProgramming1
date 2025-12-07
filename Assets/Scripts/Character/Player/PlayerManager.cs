@@ -2,10 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Character.Player.Data;
 using TMPro;
 using UnityEngine;
 
-namespace Player
+namespace Character.Player
 {
     /**
      * Represents the in-game state of the player

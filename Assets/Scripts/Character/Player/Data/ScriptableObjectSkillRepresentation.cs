@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Player
+namespace Character.Player.Data
 {
     /**
      * Represents a skill, its effect on stats and visual representation

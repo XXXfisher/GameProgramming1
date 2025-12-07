@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Character
+namespace Character.NPC.Enemy
 {
     public class EnemyHealthController : HealthController
     {

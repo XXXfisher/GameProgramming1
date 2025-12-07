@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Player;
 using UnityEngine;
 
-namespace Player
+namespace Character.Player.Data
 {
     
     [Serializable]
