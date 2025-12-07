@@ -14,6 +14,7 @@ namespace Character.Player.Data
     {
         public List<PlayerStatsSkillData> skills;
         public int pollen;
+        public int level;
     }
     
 }
