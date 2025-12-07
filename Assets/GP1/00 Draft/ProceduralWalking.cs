@@ -1,4 +1,6 @@
 ﻿using System.Collections;
+using System.Runtime.CompilerServices;
+using Cinemachine.Utility;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -62,6 +64,11 @@ public class ProceduralWalking : MonoBehaviour
         Vector3 leftIdealPos = GetGroundPos(transform.position + (-transform.right * 0.1f) + (bodyVelocity * 0.1f));
         Vector3 rightIdealPos = GetGroundPos(transform.position + (transform.right * 0.1f) + (bodyVelocity * 0.1f));
 
+        if (leftIdealPos.IsNaN() || rightIdealPos.IsNaN())
+        {
+            Debug.Log("Not on ground");
+            return;
+        }
         if (navAgent != null && navAgent.velocity.magnitude > 0.1f)
         {
             stepSpeed = bodyVelocity.magnitude / stepLength * 2.0f;

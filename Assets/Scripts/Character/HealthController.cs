@@ -3,13 +3,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Player
+namespace Character
 {
     public class HealthController : MonoBehaviour
     {
         public Image healthBar;
-        private float health = 100;
-        public float maxHealth = 100;
+        protected float health = 100;
+        
+        [SerializeField]
+        private float maxHealth = 100;
 
         private void Start()
         {
@@ -17,7 +19,7 @@ namespace Player
 
         }
 
-        public void Init()
+        private void Init()
         {
             SetHealth(maxHealth);
         }
@@ -27,7 +29,20 @@ namespace Player
             health -= damage;
             if (health < 0) health = 0;
             SetHealth(health);
+            
+            if (health <= 0)
+            {
+                health = 0;
+                Die();
+            }
         }
+
+        protected virtual void Die()
+        {
+            
+        }
+        
+        
 
         private void SetHealth(float newHealth)
         {
