@@ -14,22 +14,30 @@ namespace Character.Player.Data
 
         public static SkillRepresentationHandler instance;
         
-        
+
+
         public List<ScriptableObjectSkillRepresentation> getSkills()
         {
             return skillGUIStruct.SkillRepresentationList;
         }
+        
+        
+        
 
-        public void PopulateSkillGUI(List<PlayerStatsSkillData> playerSkillLevels)
+        public void PopulateSkillGUI(PlayerStatsData playerStatsData)
         {
+            
+            
             for (int i = 0; i < skillGUIStruct.length; i++)
             {
-                int level = playerSkillLevels.Find(data =>
+                int level = playerStatsData.skills.Find(data =>
                     data.skill == skillGUIStruct.SkillRepresentationList[i].name).level; 
                 skillGUIStruct.SkillTextList[i].text = skillGUIStruct.SkillRepresentationList[i].name;
                 skillGUIStruct.SkillLevelTextList[i].text = $"{level}";
             }
         }
+
+       
 
         public void Awake()
         {
@@ -46,5 +54,7 @@ namespace Character.Player.Data
                 
             }
         }
+        
+        
     }
 }

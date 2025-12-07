@@ -19,6 +19,13 @@ namespace Character.Player
         public static PlayerManager instance;
 
         public TMP_Text pollenText;
+
+        
+        public TMP_Text currentLevelText, currentPollenText, reqPollenText;
+
+        private const int BASE_POLLEN = 100;
+
+        
         private void Start()
         {
             path = Application.persistentDataPath + "/playerData.json";
@@ -66,10 +73,40 @@ namespace Character.Player
             UpdateGUI();
         }
 
+        private int CalculateRequiredPollen(int level)
+        {
+            return BASE_POLLEN * (level+1);
+        }
+        
+        
+        
+        public void HandleUpgradeButtonAttempt(string skill)
+        {
+            Debug.Log("Button click");
+            int reqPollen = CalculateRequiredPollen(playerData.level);
+
+            if (playerData.pollen >= reqPollen)
+            {
+                playerData.pollen -= reqPollen;
+                PlayerStatsSkillData matchingSkill = playerData.skills.Find(data => data.skill == skill);
+                int matchingSkillIndex = playerData.skills.FindIndex(data => data.skill == skill);
+                matchingSkill.level++;
+                playerData.skills[matchingSkillIndex] = matchingSkill;
+                playerData.level++;
+            }
+            
+            UpdateGUI();
+        }
+
         private void UpdateGUI()
         {
             pollenText.text = $"pollen: {playerData.pollen}";
-            SkillRepresentationHandler.instance.PopulateSkillGUI(playerData.skills);
+            SkillRepresentationHandler.instance.PopulateSkillGUI(playerData);
+
+            currentLevelText.text = $"{playerData.level}";
+            currentPollenText.text = $"Current Pollen: {playerData.pollen}";
+            reqPollenText.text = $"Req. Pollen: {CalculateRequiredPollen(playerData.level)}";
+            
         }
         
 
