@@ -24,13 +24,13 @@ namespace Character.Player.Data
         
         
 
-        public void PopulateSkillGUI(PlayerStatsData playerStatsData)
+        public void PopulateSkillGUI(PlayerSkillsDataStruct playerSkillsDataStruct)
         {
             
             
             for (int i = 0; i < skillGUIStruct.length; i++)
             {
-                int level = playerStatsData.skills.Find(data =>
+                int level = playerSkillsDataStruct.skills.Find(data =>
                     data.skill == skillGUIStruct.SkillRepresentationList[i].name).level; 
                 skillGUIStruct.SkillTextList[i].text = skillGUIStruct.SkillRepresentationList[i].name;
                 skillGUIStruct.SkillLevelTextList[i].text = $"{level}";
