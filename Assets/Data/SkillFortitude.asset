@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: SkillFortitude
   m_EditorClassIdentifier: 
   name: Fortitude
-  healthMultiple: 1
-  staminaMultiple: 0
+  healthMultiple: 3
+  staminaMultiple: 3
   manaMultiple: 0
+  damage: 1
   magicDef: 0
   slashDef: 0
   pierceDef: 0

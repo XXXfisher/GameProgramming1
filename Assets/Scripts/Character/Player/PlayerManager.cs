@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using Character.Player.Data;
+using Character.Player.Data.Skills;
+using Character.Player.Data.Stats;
 using TMPro;
 using UnityEngine;
 
@@ -106,7 +108,7 @@ namespace Character.Player
             currentLevelText.text = $"{playerDataStruct.level}";
             currentPollenText.text = $"Current Pollen: {playerDataStruct.pollen}";
             reqPollenText.text = $"Req. Pollen: {CalculateRequiredPollen(playerDataStruct.level)}";
-            
+            PlayerStatsHandler.instance.PopulateStatsGUI(SkillRepresentationHandler.instance.getSkills(), playerDataStruct.skills);
         }
         
 

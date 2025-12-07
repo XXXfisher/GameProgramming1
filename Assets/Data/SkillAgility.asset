@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Agility
   healthMultiple: 1
-  staminaMultiple: 0
+  staminaMultiple: 3
   manaMultiple: 0
   magicDef: 0
   slashDef: 0
-  pierceDef: 0
-  bluntDef: 0
+  pierceDef: 1
+  bluntDef: 1
