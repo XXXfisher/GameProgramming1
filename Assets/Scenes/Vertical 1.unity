@@ -1190,6 +1190,7 @@ GameObject:
   - component: {fileID: 336542508}
   - component: {fileID: 336542510}
   - component: {fileID: 336542509}
+  - component: {fileID: 336542511}
   m_Layer: 0
   m_Name: Sword
   m_TagString: EnemyWeapon
@@ -1262,6 +1263,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14412642, y: 0.7982576, z: 0.11135003}
   m_Center: {x: -0.0022764206, y: 0.51599514, z: -0.0010038763}
+--- !u!114 &336542511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336542507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44ace8773f7b874e8eccf8fdcf37386, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseDamage: 5
+  targetTag: Player
 --- !u!1 &351596834
 GameObject:
   m_ObjectHideFlags: 0
@@ -2860,10 +2875,11 @@ GameObject:
   - component: {fileID: 810072756}
   - component: {fileID: 810072755}
   - component: {fileID: 810072757}
-  - component: {fileID: 810072758}
   - component: {fileID: 810072759}
   - component: {fileID: 810072760}
   - component: {fileID: 810072761}
+  - component: {fileID: 810072762}
+  - component: {fileID: 810072763}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -3005,24 +3021,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb343dc75c774f5469d9f3566712ffc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackScript: {fileID: 810072762}
+  agent: {fileID: 810072755}
+  playerTransform: {fileID: 8885543604843729889}
   attackRange: 2
   attackDamage: 5
-  isOnCooldown: 0
+  chargeTime: 0.5
   attackCooldown: 2
---- !u!114 &810072758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 810072752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e143615c5ae20914dbc7c520166f4015, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  healthText: {fileID: 501916580}
-  maxHealth: 100
+  isCombatBusy: 0
 --- !u!135 &810072759
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3083,6 +3089,63 @@ MonoBehaviour:
   - m_Rig: {fileID: 1581280471}
     m_Active: 1
   m_Effectors: []
+--- !u!114 &810072762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810072752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0461d326e8615764f95ca9f7cd35fec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  walkingScript: {fileID: 810072756}
+  rightHandTarget: {fileID: 800325647}
+  attackStartPos: {fileID: 1917844567}
+  attackEndPos: {fileID: 409336943}
+  attackDuration: 0.3
+  windUpTime: 0.1
+  attackCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  damageCollider: {fileID: 336542510}
+--- !u!114 &810072763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810072752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6480b36ef25b64ebe2831ccd61ce2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthText: {fileID: 501916580}
+  maxHealth: 100
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -10551,6 +10614,7 @@ GameObject:
   - component: {fileID: 1717432004}
   - component: {fileID: 1717432003}
   - component: {fileID: 8885543604843729891}
+  - component: {fileID: 8885543604843729892}
   m_Layer: 8
   m_Name: PlayerCapsule
   m_TagString: Player
@@ -10619,6 +10683,19 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   damageCollider: {fileID: 1230196002}
+--- !u!114 &8885543604843729892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800590940444888971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6daca55bb85060840b4ccf8e6c80c4c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackScripts: {fileID: 8885543604843729891}
 --- !u!33 &8915732723008725293
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -1,26 +1,24 @@
 ﻿using UnityEngine;
 
-public class PlayerWeaponDamage : MonoBehaviour
+public class WeaponDamage : MonoBehaviour
 {
     public float baseDamage = 5f;
-    public string targetTag = "Enemy"; 
+    public string targetTag; 
 
-    private float lastHitTime;
-    private float hitCooldown = 0.1f;
+    //private float lastHitTime;
+    //private float hitCooldown = 0.1f;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag(targetTag)) return;
-
-        if (Time.time - lastHitTime < hitCooldown) return;
-
-        var hc = other.GetComponentInParent<EnemyHealthController>();
-
-        if (hc != null)
+        if (other.CompareTag(targetTag))
         {
-            hc.TakeDamage(baseDamage);
-            lastHitTime = Time.time; 
-            Debug.Log($"hit {other.name}，damage {baseDamage}");
+            HealthController targetHealth = other.GetComponent<HealthController>();
+
+            if (targetHealth != null)
+            {
+                targetHealth.TakeDamage(baseDamage);
+            }
         }
+
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using UnityEngine.InputSystem; 
 using UnityEngine;
 
 public class ProceduralAttack : MonoBehaviour
@@ -17,17 +16,23 @@ public class ProceduralAttack : MonoBehaviour
     public AnimationCurve attackCurve;
 
     private bool isAttacking = false;
+    private bool isHoldingCharge = false;
 
     [Header("Weapon")]
-    public Collider damageCollider; // -(TAT)-  (0_0) 
+    public Collider damageCollider; // weapons that can deal damage
 
-
-    void Update()
+    public void StartAttack()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
+        if (!isAttacking)
         {
+            isHoldingCharge = true;
             StartCoroutine(ChargeAndSlash());
         }
+    }
+
+    public void ReleaseAttack()
+    {
+        isHoldingCharge = false;
     }
 
     IEnumerator ChargeAndSlash()
@@ -50,7 +55,7 @@ public class ProceduralAttack : MonoBehaviour
             yield return null;
         }
 
-        while (Mouse.current.leftButton.isPressed)
+        while (isHoldingCharge)
         {
 
             rightHandTarget.position = attackStartPos.position;
