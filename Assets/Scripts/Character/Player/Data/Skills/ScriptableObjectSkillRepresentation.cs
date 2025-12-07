@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Character.Player.Data
+namespace Character.Player.Data.Skills
 {
     /**
      * Represents a skill, its effect on stats and visual representation
@@ -11,6 +11,6 @@ namespace Character.Player.Data
     public class ScriptableObjectSkillRepresentation : ScriptableObject
     {
         public string name;
-        public float healthMultiple, staminaMultiple, manaMultiple, magicDef, slashDef, pierceDef, bluntDef;
+        public float healthMultiple, staminaMultiple, manaMultiple, damage, magicDef, slashDef, pierceDef, bluntDef;
     }
 }

@@ -15,8 +15,8 @@ MonoBehaviour:
   name: Faith
   healthMultiple: 1
   staminaMultiple: 0
-  manaMultiple: 0
-  magicDef: 0
+  manaMultiple: 2
+  magicDef: 3
   slashDef: 0
   pierceDef: 0
   bluntDef: 0

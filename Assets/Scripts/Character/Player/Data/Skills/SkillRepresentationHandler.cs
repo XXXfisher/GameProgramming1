@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 
-namespace Character.Player.Data
+namespace Character.Player.Data.Skills
 {
 
     public class SkillRepresentationHandler : MonoBehaviour
@@ -26,7 +26,6 @@ namespace Character.Player.Data
 
         public void PopulateSkillGUI(PlayerSkillsDataStruct playerSkillsDataStruct)
         {
-            
             
             for (int i = 0; i < skillGUIStruct.length; i++)
             {

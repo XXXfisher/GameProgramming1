@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Character.Player.Data
+namespace Character.Player.Data.Skills
 
 {
 

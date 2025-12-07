@@ -16,7 +16,7 @@ MonoBehaviour:
   healthMultiple: 1
   staminaMultiple: 0
   manaMultiple: 0
-  magicDef: 0
-  slashDef: 0
-  pierceDef: 0
-  bluntDef: 0
+  magicDef: 1
+  slashDef: 1
+  pierceDef: 1
+  bluntDef: 1

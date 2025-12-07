@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
 
-namespace Character.Player.Data
+namespace Character.Player.Data.Skills
 {
     [Serializable]
     public struct SkillGUIStruct

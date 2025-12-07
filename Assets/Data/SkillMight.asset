@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Might
   healthMultiple: 1
-  staminaMultiple: 0
+  staminaMultiple: 1
   manaMultiple: 0
+  damage: 3
   magicDef: 0
-  slashDef: 0
-  pierceDef: 0
-  bluntDef: 0
+  slashDef: 2
+  pierceDef: 2
+  bluntDef: 2

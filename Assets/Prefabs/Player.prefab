@@ -337,7 +337,6 @@ GameObject:
   - component: {fileID: 1868656127587919103}
   - component: {fileID: 2591994744811468780}
   - component: {fileID: 2828882875693057554}
-  - component: {fileID: 2570060636581193414}
   - component: {fileID: 8297208709882778361}
   - component: {fileID: 6577410542140634154}
   - component: {fileID: 5013407209793036762}
@@ -624,19 +623,6 @@ MonoBehaviour:
   maxStamina: 100
   staminaRegenRate: 5
   staminaBar: {fileID: 0}
---- !u!114 &2570060636581193414
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 732964044822499169}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19972d98e632460da152c063c3b8b711, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pollenText: {fileID: 0}
 --- !u!114 &8297208709882778361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -726,7 +712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0461d326e8615764f95ca9f7cd35fec2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkingScript: {fileID: 0}
+  walkingScript: {fileID: 6577410542140634154}
   rightHandTarget: {fileID: 6125635200076705426}
   attackStartPos: {fileID: 3639617041451159624}
   attackEndPos: {fileID: 7738916606781509458}
@@ -1139,7 +1125,6 @@ GameObject:
   - component: {fileID: 6429651827074341109}
   - component: {fileID: 4165937987486395331}
   - component: {fileID: 66072496829300429}
-  - component: {fileID: 5517048963365729327}
   m_Layer: 0
   m_Name: Guard
   m_TagString: PlayerWeapon
@@ -1215,27 +1200,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5517048963365729327
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2438922704584351035}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2586607736533110130
 GameObject:
   m_ObjectHideFlags: 0
@@ -2691,7 +2655,6 @@ GameObject:
   - component: {fileID: 7526947721899401304}
   - component: {fileID: 6467668774511333331}
   - component: {fileID: 8480018555012350015}
-  - component: {fileID: 837220782523641258}
   m_Layer: 0
   m_Name: Blade
   m_TagString: PlayerWeapon
@@ -2767,27 +2730,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &837220782523641258
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5753354270424688029}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5796969580010093606
 GameObject:
   m_ObjectHideFlags: 0
@@ -3748,7 +3690,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.14412639, y: 1.4884132, z: 0.11135003}
   m_Center: {x: -0.002276417, y: 0.8610527, z: -0.0010046832}

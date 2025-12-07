@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: SkillVigor
   m_EditorClassIdentifier: 
   name: Vigor
-  healthMultiple: 1
+  healthMultiple: 4
   staminaMultiple: 0
   manaMultiple: 0
+  damage: 0
   magicDef: 0
-  slashDef: 0
-  pierceDef: 0
-  bluntDef: 0
+  slashDef: 3
+  pierceDef: 3
+  bluntDef: 3
