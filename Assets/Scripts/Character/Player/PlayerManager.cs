@@ -14,7 +14,7 @@ namespace Character.Player
     public class PlayerManager : MonoBehaviour
     {
         private static string path;
-        private PlayerStatsData playerData;
+        private PlayerSkillsDataStruct playerDataStruct;
 
         public static PlayerManager instance;
 
@@ -45,12 +45,12 @@ namespace Character.Player
             if (File.Exists(path))
             {
                // JsonUtility.FromJsonOverwrite(File.ReadAllText(path), playerData);
-               playerData = (PlayerStatsData) JsonUtility.FromJson(File.ReadAllText(path), typeof(PlayerStatsData));
+               playerDataStruct = (PlayerSkillsDataStruct) JsonUtility.FromJson(File.ReadAllText(path), typeof(PlayerSkillsDataStruct));
             }
             else
             {
                 Debug.Log("new playerdata dictionary made");
-                playerData.skills = new List<PlayerStatsSkillData>();
+                playerDataStruct.skills = new List<PlayerSkillDataStruct>();
             }
 
             if (SkillRepresentationHandler.instance == null)
@@ -60,12 +60,12 @@ namespace Character.Player
             foreach (var skill in 
                      SkillRepresentationHandler.instance.getSkills())
             {
-                if (!playerData.skills.Exists(data => data.skill == skill.name))
+                if (!playerDataStruct.skills.Exists(data => data.skill == skill.name))
                 {
-                    PlayerStatsSkillData newSkillData;
-                    newSkillData.skill = skill.name;
-                    newSkillData.level = 0;
-                    playerData.skills.Add(newSkillData);
+                    PlayerSkillDataStruct newSkillDataStruct;
+                    newSkillDataStruct.skill = skill.name;
+                    newSkillDataStruct.level = 0;
+                    playerDataStruct.skills.Add(newSkillDataStruct);
                 }
             }
 
@@ -83,16 +83,16 @@ namespace Character.Player
         public void HandleUpgradeButtonAttempt(string skill)
         {
             Debug.Log("Button click");
-            int reqPollen = CalculateRequiredPollen(playerData.level);
+            int reqPollen = CalculateRequiredPollen(playerDataStruct.level);
 
-            if (playerData.pollen >= reqPollen)
+            if (playerDataStruct.pollen >= reqPollen)
             {
-                playerData.pollen -= reqPollen;
-                PlayerStatsSkillData matchingSkill = playerData.skills.Find(data => data.skill == skill);
-                int matchingSkillIndex = playerData.skills.FindIndex(data => data.skill == skill);
+                playerDataStruct.pollen -= reqPollen;
+                PlayerSkillDataStruct matchingSkill = playerDataStruct.skills.Find(data => data.skill == skill);
+                int matchingSkillIndex = playerDataStruct.skills.FindIndex(data => data.skill == skill);
                 matchingSkill.level++;
-                playerData.skills[matchingSkillIndex] = matchingSkill;
-                playerData.level++;
+                playerDataStruct.skills[matchingSkillIndex] = matchingSkill;
+                playerDataStruct.level++;
             }
             
             UpdateGUI();
@@ -100,12 +100,12 @@ namespace Character.Player
 
         private void UpdateGUI()
         {
-            pollenText.text = $"pollen: {playerData.pollen}";
-            SkillRepresentationHandler.instance.PopulateSkillGUI(playerData);
+            pollenText.text = $"pollen: {playerDataStruct.pollen}";
+            SkillRepresentationHandler.instance.PopulateSkillGUI(playerDataStruct);
 
-            currentLevelText.text = $"{playerData.level}";
-            currentPollenText.text = $"Current Pollen: {playerData.pollen}";
-            reqPollenText.text = $"Req. Pollen: {CalculateRequiredPollen(playerData.level)}";
+            currentLevelText.text = $"{playerDataStruct.level}";
+            currentPollenText.text = $"Current Pollen: {playerDataStruct.pollen}";
+            reqPollenText.text = $"Req. Pollen: {CalculateRequiredPollen(playerDataStruct.level)}";
             
         }
         
@@ -125,7 +125,7 @@ namespace Character.Player
 
         private void SaveData()
         {
-            File.WriteAllText(path, JsonUtility.ToJson(playerData));
+            File.WriteAllText(path, JsonUtility.ToJson(playerDataStruct));
             
         }
 

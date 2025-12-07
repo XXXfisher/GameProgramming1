@@ -10,9 +10,9 @@ namespace Character.Player.Data
      * A data structure representing what information about the player is persistent
      */
     [Serializable]
-    public struct PlayerStatsData
+    public struct PlayerSkillsDataStruct
     {
-        public List<PlayerStatsSkillData> skills;
+        public List<PlayerSkillDataStruct> skills;
         public int pollen;
         public int level;
     }

@@ -6,7 +6,7 @@ namespace Character.Player.Data
 {
     
     [Serializable]
-    public struct PlayerStatsSkillData
+    public struct PlayerSkillDataStruct
     {
         public string skill;
         public int level;
