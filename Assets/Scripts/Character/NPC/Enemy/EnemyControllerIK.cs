@@ -1,3 +1,4 @@
+using Character.Player.Attack;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,24 +16,65 @@ namespace Character.NPC.Enemy
         public bool isOnCooldown;
         public float attackCooldown = 2.0f;
 
+        [Header("References")]
+        public EnemyProceduralAttack attackScript; 
+        public Transform player;                 
+
+
+
+        private float cooldownTimer = 0f;
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             agent = GetComponent<NavMeshAgent>();
+
+            if (attackScript == null)
+            {
+                attackScript = GetComponent<EnemyProceduralAttack>();
+            }
         }
 
         // Update is called once per frame
         void Update()
         {
+            cooldownTimer += Time.deltaTime;
+
             if (playerTransform != null)
             {
                 agent.SetDestination(playerTransform.position);
+                float distance = Vector3.Distance(transform.position, playerTransform.position);
 
-                //if ((playerTransform.position - transform.position).magnitude <= attackRange
-                //    && !isOnCooldown)
-                //{
-                //    Attack();
-                //}
+                if (distance <= attackRange && cooldownTimer >= attackCooldown)
+                {
+                    PerformAttack();
+                }
+            }
+        }
+
+        void PerformAttack()
+        {
+            FaceTarget();
+
+            if (attackScript != null)
+            {
+                attackScript.TriggerAttack();
+
+                cooldownTimer = 0f;
+            }
+        }
+
+        void FaceTarget()
+        {
+            if (playerTransform == null) return;
+
+            Vector3 direction = (playerTransform.position - transform.position).normalized;
+            direction.y = 0; 
+
+            if (direction != Vector3.zero)
+            {
+                Quaternion lookRotation = Quaternion.LookRotation(direction);
+                transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
             }
         }
 
@@ -59,6 +101,8 @@ namespace Character.NPC.Enemy
             {
                 playerTransform = null;
                 Debug.Log("Enemy has lost sight of the player.");
+
+                if (agent.enabled) agent.ResetPath();
             }
         }
 

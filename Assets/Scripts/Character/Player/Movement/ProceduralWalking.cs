@@ -69,7 +69,7 @@ namespace Character.Player.Movement
 
             if (leftIdealPos.IsNaN() || rightIdealPos.IsNaN())
             {
-                Debug.Log("Not on ground");
+               // Debug.Log("Not on ground");
                 return;
             }
 
