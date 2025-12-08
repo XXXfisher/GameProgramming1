@@ -12729,6 +12729,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 830869724}
     m_Modifications:
+    - target: {fileID: 2596646262501686967, guid: 516ec4b9a03590f848a3033f32843db4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2741804187484380683, guid: 516ec4b9a03590f848a3033f32843db4, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -12797,6 +12801,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8996021286190601995, guid: 516ec4b9a03590f848a3033f32843db4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12810,17 +12818,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8187330977298796813, guid: 014d700d386bfa044a3f7736634b7969, type: 3}
   m_PrefabInstance: {fileID: 4658408866289126822}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2190954891375224472 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8768155981640267346, guid: 014d700d386bfa044a3f7736634b7969, type: 3}
-  m_PrefabInstance: {fileID: 4658408866289126822}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4889d7e0bff55f047bcf07c06e649662, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &4658408866289126822
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12882,9 +12879,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8744532162679690044, guid: 014d700d386bfa044a3f7736634b7969, type: 3}
-      propertyPath: staminaController
+      propertyPath: weaponPrefab
       value: 
-      objectReference: {fileID: 2190954891375224472}
+      objectReference: {fileID: 264494165478788102, guid: 0d8e49e4c8ac6cb40825730a38d96690, type: 3}
     - target: {fileID: 8768155981640267346, guid: 014d700d386bfa044a3f7736634b7969, type: 3}
       propertyPath: staminaBar
       value: 
