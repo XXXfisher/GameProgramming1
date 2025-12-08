@@ -11,13 +11,13 @@ namespace Character.NPC.Enemy
             Destroy(gameObject);
         }
         
-        private void OnTriggerEnter(Collider other)
-        {
-            if (other.CompareTag("PlayerWeapon"))
+        //private void OnTriggerEnter(Collider other)
+        //{
+        //    if (other.CompareTag("PlayerWeapon"))
 
-            {
-                TakeDamage(20);
-            }
-        }
+        //    {
+        //        TakeDamage(20);
+        //    }
+        //}
     }
 }
