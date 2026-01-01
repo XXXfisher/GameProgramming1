@@ -1,8 +1,9 @@
-﻿using System.Collections;
+﻿using Character.NPC;
 using Character.Player.Movement;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
-using Character.NPC;
 
 namespace Character.Player.Attack
 {
@@ -24,6 +25,11 @@ namespace Character.Player.Attack
         public float attackDuration = 0.3f;
         public float windUpTime = 0.1f;
         public float attackStaminaCost = 20f;
+        public float recoverTime = 0.25f;
+
+        public MultiAimConstraint spineAim;
+
+
 
         public AnimationCurve attackCurve;
 
@@ -91,13 +97,33 @@ namespace Character.Player.Attack
                 yield return null;
             }
 
+            // Spine lean
+            float spineTimer = 0f;
+            float spineLeanTime = 0.1f; 
+            while (spineTimer < spineLeanTime)
+            {
+                spineTimer += Time.deltaTime;
+                float t = spineTimer / spineLeanTime;
+                spineAim.weight = Mathf.Lerp(0f, 1f, t);
+                yield return null;
+            }
+
             // 2. Charge
             while (Mouse.current.leftButton.isPressed)
             {
                 rightHandTarget.localPosition = attackStartPos.localPosition;
                 rightHandTarget.localRotation = attackStartPos.localRotation;
+                
+                float shakeIntensity = 0.01f;
+                float shakeSpeed = 20f;
+                float x = (Mathf.PerlinNoise(Time.time * shakeSpeed, 0f) - 0.5f) * 2f;
+                float y = (Mathf.PerlinNoise(0f, Time.time * shakeSpeed) - 0.5f) * 2f;
+                rightHandTarget.localPosition += new Vector3(x, y, 0f) * shakeIntensity;
+
                 yield return null;
             }
+
+           
 
             // 3. Slash 
             if (currentWeaponCollider != null) currentWeaponCollider.enabled = true;
@@ -116,18 +142,32 @@ namespace Character.Player.Attack
 
             if (currentWeaponCollider != null) currentWeaponCollider.enabled = false;
 
-            // 4. Finish
+            // 4. Recover
+            timer = 0f;
+            while (timer < recoverTime)
+            {
+                timer += Time.deltaTime;
+                float t = timer / recoverTime;
+
+                rightHandTarget.localPosition = Vector3.Lerp(attackEndPos.localPosition, initialPos, t);
+                rightHandTarget.localRotation = Quaternion.Slerp(attackEndPos.localRotation, initialRot, t);
+
+                yield return null;
+            }
+
+            spineTimer = 0f;
+            while (spineTimer < spineLeanTime)
+            {
+                spineTimer += Time.deltaTime;
+                float t = spineTimer / spineLeanTime;
+                spineAim.weight = Mathf.Lerp(1f, 0f, t);
+                yield return null;
+            }
+
+
+            // 5. Finish
             if (walkingScript != null) walkingScript.enableArmSwing = true;
             isAttacking = false;
         }
-
-
-        //public void OnTeleportReset()
-        //{
-        //    StopAllCoroutines();
-        //    isAttacking = false;
-        //    if (walkingScript != null) walkingScript.enableArmSwing = true;
-        //    if (currentWeaponCollider != null) currentWeaponCollider.enabled = false;
-        //}
     }
 }
