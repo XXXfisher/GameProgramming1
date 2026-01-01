@@ -31,8 +31,8 @@ namespace Character.Player.Movement
         private NavMeshAgent navAgent;
 
         // Arm IK
-        public Transform leftHandIKTarget;
-        public Transform rightHandIKTarget;
+        public Transform leftHandSwingTarget;
+        public Transform rightHandSwingTarget;
 
         public Transform leftPosBack;
         public Transform leftPosFront;
@@ -128,6 +128,10 @@ namespace Character.Player.Movement
                 else
                     rightFootTarget.position = currentPos;
 
+                /*
+                 * write the Arm Logic here to sync with foot movement!!!
+                 */
+
                 if (enableArmSwing)
                 {
                     //hands swing
@@ -139,13 +143,13 @@ namespace Character.Player.Movement
 
                     if (isLeftFoot)
                     {
-                        MoveArm(rightHandIKTarget, rightPosBack, rightPosFront, armT);
-                        MoveArm(leftHandIKTarget, leftPosFront, leftPosBack, armT);
+                        MoveArm(rightHandSwingTarget, rightPosBack, rightPosFront, armT);
+                        MoveArm(leftHandSwingTarget, leftPosFront, leftPosBack, armT);
                     }
                     else
                     {
-                        MoveArm(leftHandIKTarget, leftPosBack, leftPosFront, armT);
-                        MoveArm(rightHandIKTarget, rightPosFront, rightPosBack, armT);
+                        MoveArm(leftHandSwingTarget, leftPosBack, leftPosFront, armT);
+                        MoveArm(rightHandSwingTarget, rightPosFront, rightPosBack, armT);
                     }
                 }
 
