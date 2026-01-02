@@ -19,7 +19,7 @@ namespace Character.Player.Attack
         public GameObject weaponPrefab;  
         private Collider currentWeaponCollider; 
 
-        [Header("Attack Settings")]
+        [Header("Attack Hand Settings")]
         public Transform attackStartPos;
         public Transform attackEndPos;
         public float attackDuration = 0.3f;
@@ -27,7 +27,9 @@ namespace Character.Player.Attack
         public float attackStaminaCost = 20f;
         public float recoverTime = 0.25f;
 
+
         public MultiAimConstraint spineAim;
+        public MultiPositionConstraint spinePos;
 
 
 
@@ -105,6 +107,7 @@ namespace Character.Player.Attack
                 spineTimer += Time.deltaTime;
                 float t = spineTimer / spineLeanTime;
                 spineAim.weight = Mathf.Lerp(0f, 1f, t);
+                spinePos.weight = Mathf.Lerp(0f, 1f, t);
                 yield return null;
             }
 
@@ -161,6 +164,7 @@ namespace Character.Player.Attack
                 spineTimer += Time.deltaTime;
                 float t = spineTimer / spineLeanTime;
                 spineAim.weight = Mathf.Lerp(1f, 0f, t);
+                spinePos.weight = Mathf.Lerp(1f, 0f, t);
                 yield return null;
             }
 
