@@ -18,6 +18,8 @@ public class IKDecisionController : MonoBehaviour
     public HandIK rightHand;
     public HandIK leftHand;
 
+
+
     void LateUpdate()
     {
         UpdateHand(rightHand);
@@ -52,4 +54,18 @@ public class IKDecisionController : MonoBehaviour
             aw
         );
     }
+
+    public enum IKState { Swing, Block, Attack }
+
+    public void SetRight(IKState s) => SetHand(rightHand, s);
+    public void SetLeft(IKState s) => SetHand(leftHand, s);
+
+    private void SetHand(HandIK hand, IKState s)
+    {
+        if (hand == null) return;
+        hand.swingWeight = (s == IKState.Swing) ? 1f : 0f;
+        hand.blockWeight = (s == IKState.Block) ? 1f : 0f;
+        hand.attackWeight = (s == IKState.Attack) ? 1f : 0f;
+    }
+
 }

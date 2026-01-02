@@ -18449,8 +18449,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   walkingScript: {fileID: 871175795683149167}
-  leftHandTarget: {fileID: 8399451153203971481}
-  rightHandTarget: {fileID: 1005202176}
+  leftHandTarget: {fileID: 568728736}
+  rightHandTarget: {fileID: 1068099459}
+  ikDecision: {fileID: 7915680001304404509}
   rightBlockPos: {fileID: 1577778894}
   leftBlockPos: {fileID: 882910342}
 --- !u!4 &2252922086993471660
@@ -19174,8 +19175,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   walkingScript: {fileID: 871175795683149167}
-  rightHandTarget: {fileID: 1005202176}
+  rightHandTarget: {fileID: 73654136}
   staminaController: {fileID: 4110450855442119668}
+  ikDecision: {fileID: 7915680001304404509}
   weaponSocket: {fileID: 4069539833075865975}
   weaponPrefab: {fileID: 7586702126130618627, guid: a3e7683e98cfb564c90dee1dde89b020, type: 3}
   attackStartPos: {fileID: 226002491672570617}

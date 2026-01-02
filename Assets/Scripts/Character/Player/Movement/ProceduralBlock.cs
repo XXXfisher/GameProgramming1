@@ -11,6 +11,7 @@ namespace Character.Player.Movement
         public ProceduralWalking walkingScript;
         public Transform leftHandTarget;
         public Transform rightHandTarget;
+        public IKDecisionController ikDecision;
 
         [Header("Settings")]
         public Transform rightBlockPos;
@@ -30,8 +31,14 @@ namespace Character.Player.Movement
 
             if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame )
             {
+
                 if(blockRoutine == null)
                    blockRoutine = StartCoroutine(BlockRoutine());
+                if (ikDecision != null)
+                {
+                    ikDecision.SetRight(IKDecisionController.IKState.Block);
+                    ikDecision.SetLeft(IKDecisionController.IKState.Block);
+                }
             }
 
             if (Mouse.current != null && Mouse.current.rightButton.wasReleasedThisFrame)
@@ -39,13 +46,19 @@ namespace Character.Player.Movement
                 if(blockRoutine != null)
                 {
                     StopCoroutine(blockRoutine);
-                    blockRoutine = null;
+                    if (ikDecision != null)
+                    {
+                        ikDecision.SetRight(IKDecisionController.IKState.Swing);
+                        ikDecision.SetLeft(IKDecisionController.IKState.Swing);
+                    }
+                        blockRoutine = null;
                 }
             }
         }
 
         IEnumerator BlockRoutine()
         {
+
             while (Mouse.current.rightButton.isPressed)
             {
                 rightHandTarget.localPosition = rightBlockPos.localPosition;
@@ -57,6 +70,9 @@ namespace Character.Player.Movement
 
                 yield return null; // Wait for next frame
             }
+
+
+
             blockRoutine = null;
         }
     }
