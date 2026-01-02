@@ -13,6 +13,8 @@ namespace Character.Player.Attack
         public ProceduralWalking walkingScript;
         public Transform rightHandTarget;
         public StaminaController staminaController;
+        public IKDecisionController ikDecision;
+
 
         [Header("Weapon System (Socket)")]
         public Transform weaponSocket;      
@@ -79,10 +81,17 @@ namespace Character.Player.Attack
             }
         }
 
+
         IEnumerator ChargeAndSlash()
         {
             isAttacking = true;
-            if (walkingScript != null) walkingScript.enableArmSwing = false;
+            if (ikDecision != null)
+            {
+                ikDecision.SetRight(IKDecisionController.IKState.Attack);
+                ikDecision.SetLeft(IKDecisionController.IKState.Attack);
+            }
+
+                if (walkingScript != null) walkingScript.enableArmSwing = false;
 
             Vector3 initialPos = rightHandTarget.localPosition;
             Quaternion initialRot = rightHandTarget.localRotation;
@@ -171,7 +180,12 @@ namespace Character.Player.Attack
 
             // 5. Finish
             if (walkingScript != null) walkingScript.enableArmSwing = true;
-            isAttacking = false;
+            if (ikDecision != null)
+            {
+                ikDecision.SetRight(IKDecisionController.IKState.Swing);
+                ikDecision.SetLeft(IKDecisionController.IKState.Swing);
+            }
+                isAttacking = false;
         }
     }
 }
