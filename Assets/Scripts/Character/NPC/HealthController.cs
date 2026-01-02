@@ -13,6 +13,12 @@ namespace Character.NPC
         [SerializeField]
         private float maxHealth = 100;
 
+        private Invulnerability inv;
+
+        private void Awake()
+        {
+            if (inv == null) inv = GetComponent<Invulnerability>();
+        }
         private void Start()
         {
             Init();
@@ -26,6 +32,8 @@ namespace Character.NPC
 
         public void TakeDamage(float damage)
         {
+            if (inv != null && !inv.canBeHurt) return;
+
             health -= damage;
             if (health < 0) health = 0;
             SetHealth(health);
