@@ -7,6 +7,7 @@ public class SpellCaster : MonoBehaviour
 {
     [Header("References")]
     public Transform leftHandTarget;
+    public IKDecisionController ikDecision;
 
     [Header("Settings")]
     public Transform leftSpellPos;
@@ -24,11 +25,16 @@ public class SpellCaster : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
         {
             if (spellRoutine == null)
                 spellRoutine = StartCoroutine(Spell());
+
+            if (ikDecision != null)
+            {
+                ikDecision.SetRight(IKDecisionController.IKState.Spell);
+                ikDecision.SetLeft(IKDecisionController.IKState. Spell);
+            }
         }
 
         if (Keyboard.current != null && Keyboard.current.cKey.wasReleasedThisFrame)
@@ -37,6 +43,10 @@ public class SpellCaster : MonoBehaviour
             {
                 StopCoroutine(spellRoutine);
                 spellRoutine = null;
+            }
+            if (ikDecision != null) { 
+                ikDecision.SetRight(IKDecisionController.IKState.Swing);
+                ikDecision.SetLeft(IKDecisionController.IKState.Swing);
             }
         }
     }

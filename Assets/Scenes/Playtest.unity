@@ -3257,6 +3257,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 439893952}
   m_CullTransparentMesh: 1
+--- !u!1 &466124034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 466124035}
+  - component: {fileID: 466124036}
+  m_Layer: 7
+  m_Name: L_SPTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &466124035
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466124034}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.3, y: 0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1483630838}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &466124036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466124034}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ddb41a9d4e8cb64f9a898947d98dc7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &467870848
 GameObject:
   m_ObjectHideFlags: 0
@@ -6332,6 +6376,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843190495}
   m_CullTransparentMesh: 1
+--- !u!1 &862381769
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 862381770}
+  m_Layer: 7
+  m_Name: SpellPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &862381770
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862381769}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.092, y: 1.335, z: 0.362}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1483630838}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &877683784
 GameObject:
   m_ObjectHideFlags: 0
@@ -7636,6 +7711,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9183330044944363916, guid: e93a6dbe4f390234ca88c8e3d3e679d5, type: 3}
   m_PrefabInstance: {fileID: 1183439056}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1186937898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1186937899}
+  - component: {fileID: 1186937900}
+  m_Layer: 7
+  m_Name: R_SPTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1186937899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186937898}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.3, y: 0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1483630838}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1186937900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186937898}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ddb41a9d4e8cb64f9a898947d98dc7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1219108582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9845,12 +9964,15 @@ Transform:
   - {fileID: 877683785}
   - {fileID: 704416567}
   - {fileID: 568728736}
+  - {fileID: 466124035}
   - {fileID: 1005202176}
   - {fileID: 73654136}
   - {fileID: 1068099459}
+  - {fileID: 1186937899}
   - {fileID: 7594867975985872208}
   - {fileID: 5592380830004284854}
   - {fileID: 1563125810}
+  - {fileID: 862381770}
   m_Father: {fileID: 8072823800953863669}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1493253092
@@ -18229,6 +18351,7 @@ GameObject:
   - component: {fileID: 2190954891375224469}
   - component: {fileID: 7915680001304404510}
   - component: {fileID: 7915680001304404511}
+  - component: {fileID: 7915680001304404512}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -20503,17 +20626,21 @@ MonoBehaviour:
     swingTarget: {fileID: 1005202176}
     blockTarget: {fileID: 1068099459}
     attackTarget: {fileID: 73654136}
+    spellTarget: {fileID: 1186937899}
     swingWeight: 1
     blockWeight: 0
     attackWeight: 0
+    spellWeight: 0
   leftHand:
     finalTarget: {fileID: 8399451153203971481}
     swingTarget: {fileID: 877683785}
     blockTarget: {fileID: 568728736}
     attackTarget: {fileID: 704416567}
+    spellTarget: {fileID: 466124035}
     swingWeight: 1
     blockWeight: 0
     attackWeight: 0
+    spellWeight: 0
 --- !u!114 &7915680001304404510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20579,6 +20706,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canBeHurt: 1
+--- !u!114 &7915680001304404512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752829224849599223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9882373d0b568b459ad9faceead2f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leftHandTarget: {fileID: 466124035}
+  ikDecision: {fileID: 7915680001304404509}
+  leftSpellPos: {fileID: 862381770}
 --- !u!4 &7988147123538022027
 Transform:
   m_ObjectHideFlags: 0
