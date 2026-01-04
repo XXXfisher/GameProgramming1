@@ -1,16 +1,19 @@
 using UnityEngine;
 
-public class FireBallSpell : MonoBehaviour
+public abstract class SpellAbility : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public string spellName;
+
+    public float manaCost;
+
+    public GameObject spellPrefab;
+
+    public virtual bool CanCast()
     {
-        
+        // Implement mana check or other conditions here
+        return true;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public abstract void Cast(Transform owner, Transform castPoint, Vector3 aimDirection);
 }
+

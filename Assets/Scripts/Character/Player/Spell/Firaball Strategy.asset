@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b77b2fada0739842996f5d4e3ceb6ea, type: 3}
+  m_Name: Firaball Strategy
+  m_EditorClassIdentifier: 
+  spellName: 
+  manaCost: 0
+  spellPrefab: {fileID: 7258077454214431651, guid: b113cf79951fe9f43aa558648d68bd3b, type: 3}
+  speed: 2
+  upwardForce: 2
+  damage: 20
+  hitEffect: {fileID: 0}
