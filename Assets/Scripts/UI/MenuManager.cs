@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Character.NPC;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -26,7 +27,7 @@ namespace UI
 
         public bool isMenuActive()
         {
-            return menu.activeInHierarchy;
+            return menu.activeInHierarchy || DialogueManager.instance.dialogueMenu.activeInHierarchy;
         }
         
         
@@ -99,6 +100,8 @@ namespace UI
                 else
                 {
                     Time.timeScale = 1;
+                    Cursor.lockState = CursorLockMode.Locked;
+
                 }
                 
                 canToggleMenu = false;
