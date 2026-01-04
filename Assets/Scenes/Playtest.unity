@@ -372,7 +372,7 @@ GameObject:
   - component: {fileID: 73654137}
   m_Layer: 7
   m_Name: R_ATarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -490,7 +490,7 @@ GameObject:
   - component: {fileID: 121936870}
   m_Layer: 7
   m_Name: Lower_body
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1345,7 +1345,7 @@ GameObject:
   - component: {fileID: 239582816}
   m_Layer: 7
   m_Name: Spine_IK
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2080,7 +2080,7 @@ GameObject:
   - component: {fileID: 295805459}
   m_Layer: 7
   m_Name: ModelScale
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2344,7 +2344,7 @@ GameObject:
   - component: {fileID: 305690347}
   m_Layer: 7
   m_Name: spine_constraint
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3269,7 +3269,7 @@ GameObject:
   - component: {fileID: 466124036}
   m_Layer: 7
   m_Name: L_SPTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4227,7 +4227,7 @@ GameObject:
   - component: {fileID: 504699621}
   m_Layer: 7
   m_Name: Neck
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4477,7 +4477,7 @@ GameObject:
   - component: {fileID: 568728737}
   m_Layer: 7
   m_Name: L_BTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5303,7 +5303,7 @@ GameObject:
   - component: {fileID: 704416568}
   m_Layer: 7
   m_Name: L_ATarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5492,7 +5492,7 @@ GameObject:
   - component: {fileID: 726808162}
   m_Layer: 7
   m_Name: Chest
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6387,7 +6387,7 @@ GameObject:
   - component: {fileID: 862381770}
   m_Layer: 7
   m_Name: SpellPos
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6419,7 +6419,7 @@ GameObject:
   - component: {fileID: 877683786}
   m_Layer: 7
   m_Name: L_SwingTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6595,7 +6595,7 @@ GameObject:
   - component: {fileID: 882910342}
   m_Layer: 7
   m_Name: L_block
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6838,7 +6838,7 @@ GameObject:
   - component: {fileID: 925795344}
   m_Layer: 7
   m_Name: UpperChest
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7268,7 +7268,7 @@ GameObject:
   - component: {fileID: 1005202177}
   m_Layer: 7
   m_Name: R_SwingTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7387,7 +7387,7 @@ GameObject:
   - component: {fileID: 1068099460}
   m_Layer: 7
   m_Name: R_BTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7723,7 +7723,7 @@ GameObject:
   - component: {fileID: 1186937900}
   m_Layer: 7
   m_Name: R_SPTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8563,7 +8563,7 @@ GameObject:
   - component: {fileID: 1288525931}
   m_Layer: 7
   m_Name: spineTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9939,7 +9939,7 @@ GameObject:
   - component: {fileID: 1483630838}
   m_Layer: 7
   m_Name: Upper_body
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10520,7 +10520,7 @@ GameObject:
   - component: {fileID: 1563125810}
   m_Layer: 7
   m_Name: BlockPos
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10717,7 +10717,7 @@ GameObject:
   - component: {fileID: 1577778894}
   m_Layer: 7
   m_Name: R_block
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16929,6 +16929,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9183330044944363916, guid: e93a6dbe4f390234ca88c8e3d3e679d5, type: 3}
   m_PrefabInstance: {fileID: 2020880096}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2038056844
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2038056845}
+  m_Layer: 0
+  m_Name: Castpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2038056845
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038056844}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.907, z: 0.945}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8072823800953863669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2079841593
 GameObject:
   m_ObjectHideFlags: 0
@@ -17704,7 +17735,7 @@ GameObject:
   - component: {fileID: 5592380830004284854}
   m_Layer: 7
   m_Name: AttackPos
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17797,7 +17828,7 @@ GameObject:
   - component: {fileID: 5161547588085028224}
   m_Layer: 7
   m_Name: RightHand_Hint
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18075,7 +18106,7 @@ GameObject:
   - component: {fileID: 1219108582}
   m_Layer: 7
   m_Name: RightHand_FinalTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18370,7 +18401,7 @@ GameObject:
   - component: {fileID: 8915888075682091116}
   m_Layer: 7
   m_Name: L_front
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18434,7 +18465,7 @@ GameObject:
   - component: {fileID: 226002491672570617}
   m_Layer: 7
   m_Name: Start
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18794,7 +18825,7 @@ GameObject:
   - component: {fileID: 1283624103569431540}
   m_Layer: 7
   m_Name: End
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19209,7 +19240,7 @@ GameObject:
   - component: {fileID: 2543333428869543014}
   m_Layer: 7
   m_Name: Skeleton
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19758,7 +19789,7 @@ GameObject:
   - component: {fileID: 7803968355032079309}
   m_Layer: 7
   m_Name: L_back
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19909,7 +19940,7 @@ GameObject:
   - component: {fileID: 7594867975985872208}
   m_Layer: 7
   m_Name: SwingPos
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19934,7 +19965,7 @@ GameObject:
   - component: {fileID: 1834689083}
   m_Layer: 7
   m_Name: LeftHand_FinalTarget
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20024,7 +20055,7 @@ GameObject:
   - component: {fileID: 5001119283904900667}
   m_Layer: 7
   m_Name: R_back
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20173,7 +20204,7 @@ GameObject:
   - component: {fileID: 6397860062149416007}
   m_Layer: 7
   m_Name: R_front
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20280,7 +20311,7 @@ GameObject:
   - component: {fileID: 4069539833075865975}
   m_Layer: 7
   m_Name: Socket
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20719,8 +20750,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   leftHandTarget: {fileID: 466124035}
-  ikDecision: {fileID: 7915680001304404509}
   leftSpellPos: {fileID: 862381770}
+  ikDecision: {fileID: 7915680001304404509}
+  equippedSpell: {fileID: 11400000, guid: 85a101561b7974349a7636562facba63, type: 2}
+  spellCastPoint: {fileID: 2038056845}
 --- !u!4 &7988147123538022027
 Transform:
   m_ObjectHideFlags: 0
@@ -20801,6 +20834,7 @@ Transform:
   - {fileID: 8851609025796745988}
   - {fileID: 8337843445217719578}
   - {fileID: 239582816}
+  - {fileID: 2038056845}
   m_Father: {fileID: 295805459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8121082740361808556
@@ -20996,7 +21030,7 @@ GameObject:
   - component: {fileID: 4470170063540186415}
   m_Layer: 7
   m_Name: PlayerCameraRoot
-  m_TagString: CinemachineTarget
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -21100,7 +21134,7 @@ GameObject:
   - component: {fileID: 5175263569164955170}
   m_Layer: 7
   m_Name: LeftHand_Hint
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

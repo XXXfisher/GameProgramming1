@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 3b77b2fada0739842996f5d4e3ceb6ea
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - spellPrefab: {fileID: 7258077454214431651, guid: b113cf79951fe9f43aa558648d68bd3b, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
