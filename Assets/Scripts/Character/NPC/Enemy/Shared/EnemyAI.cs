@@ -1,0 +1,173 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+public class EnemyAI : MonoBehaviour
+{
+    //enum EnemyState
+    //{
+    //    Patrol,
+    //    Attack,
+    //    Cooldown
+    //}
+
+    //private EnemyState currentState = EnemyState.Patrol;
+
+    [Header("Patrol Settings")]
+    public float patrolRadius = 5f;
+    public float patrolWaitTime = 1.5f;
+    private float patrolTimer;
+    private Vector3 patrolCenter;
+
+
+    [Header("Attack Settings")]
+    public float attackRange = 2.0f;
+    public float attackCooldown = 3.0f;
+
+    private NavMeshAgent agent;
+    private Transform playerTransform;
+
+    private IEnemyMover mover;
+    private IEnemyAttacker attacker;
+    private float lastAttackTime;
+
+
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        mover = GetComponent<IEnemyMover>();
+        attacker = GetComponent<IEnemyAttacker>();
+
+        patrolCenter = transform.position;
+        SetRandomPatrolDestination();
+    }
+
+    void Update()
+    {
+        if (attacker != null && attacker.IsAttacking)
+        {
+            mover.Stop();
+            if (playerTransform != null)  FaceTarget(playerTransform.position); 
+            return;
+        }
+
+        if (playerTransform != null)
+        {
+            float dist = Vector3.Distance(transform.position, playerTransform.position);
+
+            FaceTarget(playerTransform.position);
+
+            if (dist <= attackRange)
+            {
+                mover.Stop();
+                attacker.AttackTo(playerTransform);
+            }
+            else
+            {
+                mover.MoveTo(playerTransform.position);
+            }
+        }
+        else
+        {
+            HandlePatrol();
+        }
+    }
+
+
+
+
+    void HandlePatrol()
+    {
+        agent.isStopped = false;
+
+        if (!agent.pathPending &&
+            agent.velocity.sqrMagnitude < 0.05f)
+        {
+            patrolTimer += Time.deltaTime;
+            if (patrolTimer >= patrolWaitTime)
+            {
+                SetRandomPatrolDestination();
+                patrolTimer = 0;
+            }
+        }
+    }
+
+
+
+    void SetRandomPatrolDestination()
+    {
+        const int maxAttempts = 20;
+        float minMoveDistance = 0.5f; 
+
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            Vector2 randomCircle = Random.insideUnitCircle * patrolRadius;
+            Vector3 randomPos = patrolCenter + new Vector3(randomCircle.x, 0, randomCircle.y);
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPos, out hit, 0.8f, NavMesh.AllAreas))
+            {
+                if (Vector3.Distance(transform.position, hit.position) < minMoveDistance)
+                    continue;
+
+                mover?.MoveTo(hit.position);
+                agent?.SetDestination(hit.position);
+                return;
+            }
+        }
+
+        mover?.MoveTo(patrolCenter);
+    }
+
+
+
+    void FaceTarget(Vector3 targetPosition)
+    {
+        if (playerTransform == null) return;
+        Vector3 direction = (targetPosition - transform.position).normalized;
+        direction.y = 0;
+        if (direction != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
+        }
+    }
+
+    //1 attack
+    void PerformAttack()
+    {
+        if (attacker != null)
+        {
+            attacker.AttackTo(playerTransform);
+            lastAttackTime = Time.time;
+        }
+    }
+
+    //0 perception
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player")) playerTransform = other.transform;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerTransform = null;
+            if (agent.enabled) agent.ResetPath();
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireSphere(patrolCenter, patrolRadius);
+    }
+
+
+}
+
+
