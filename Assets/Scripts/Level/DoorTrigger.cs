@@ -28,6 +28,7 @@ public class DoorTrigger : MonoBehaviour
             {
                 Debug.Log("E key pressed - teleporting");
                 myDoor.Teleport();
+                teleportHint.gameObject.SetActive(false);
             }
         }
     }
