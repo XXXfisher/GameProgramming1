@@ -12,7 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbe46d3e70cd44789ab181bc8e5d685f, type: 3}
   m_Name: Spawn
   m_EditorClassIdentifier: 
-  characters:
-  - position: {x: 0, y: 0, z: 0}
-    prefab: {fileID: 8172514066043475870, guid: f375048792fbae33e982cae11eee6181, type: 3}
+  characters: []
   playerSpawn: {x: 0, y: 0, z: 0}
