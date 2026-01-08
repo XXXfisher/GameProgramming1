@@ -23,6 +23,11 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 2.0f;
     public float attackCooldown = 3.0f;
 
+    [Header("PopUp Settings")]
+    public Animator animator;
+    public string popUpTrigger;
+    private bool hasPoppedUp = false;
+
     private NavMeshAgent agent;
     private Transform playerTransform;
 
@@ -153,6 +158,16 @@ public class EnemyAI : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player")) playerTransform = other.transform;
+
+        if (!hasPoppedUp)
+        {
+            hasPoppedUp = true;
+
+            if (animator != null)
+            {
+                animator.SetTrigger(popUpTrigger);
+            }
+        }
     }
 
     private void OnTriggerExit(Collider other)
