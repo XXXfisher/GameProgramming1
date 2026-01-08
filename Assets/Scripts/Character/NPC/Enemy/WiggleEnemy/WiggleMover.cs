@@ -6,13 +6,13 @@ public class WiggleMover : MonoBehaviour, IEnemyMover
     private NavMeshAgent navAgent;
 
     [Header("Chain IK Targets")]
-    public Transform midHint;     // 中段
-    public Transform tipTarget;   // 末端（tip）
+    public Transform midHint;     
+    public Transform tipTarget;   
 
     [Header("Motion Settings")]
-    public float liftHeight = 0.4f;      // 抬起高度
-    public float forwardDistance = 0.6f; // 前伸距离
-    public float cycleSpeed = 2f;        // 动作速度
+    public float liftHeight = 0.4f;      
+    public float forwardDistance = 0.6f; 
+    public float cycleSpeed = 2f;        
 
     private Vector3 midInitial;
     private Vector3 tipInitial;
@@ -36,11 +36,9 @@ public class WiggleMover : MonoBehaviour, IEnemyMover
 
     void Update()
     {
-        // 计算移动速度
         velocity = (transform.position - lastPos) / Time.deltaTime;
         lastPos = transform.position;
 
-        // 如果不动，就不执行动作
         if (velocity.magnitude < 0.05f)
             return;
 
@@ -51,28 +49,18 @@ public class WiggleMover : MonoBehaviour, IEnemyMover
     {
         float t = Mathf.PingPong(Time.time * cycleSpeed, 1f);
 
-        // -------------------------
-        // 1. midHint 抬起（前半段）
-        // -------------------------
-        float midLift = Mathf.Sin(t * Mathf.PI); // 0 → 1 → 0
+        float midLift = Mathf.Sin(t * Mathf.PI); 
         midHint.localPosition = midInitial + Vector3.up * liftHeight * midLift;
 
-        // -------------------------
-        // 2. tipTarget 延迟抬起（后半段）
-        // -------------------------
-        float tipT = Mathf.Clamp01((t - 0.3f) * 1.5f); // 延迟 0.3 秒
+        float tipT = Mathf.Clamp01((t - 0.3f) * 1.5f); 
         float tipLift = Mathf.Sin(tipT * Mathf.PI);
 
-        // tip 前伸 + 抬起
         Vector3 forward = transform.InverseTransformDirection(velocity.normalized);
         tipTarget.localPosition =
             tipInitial +
-            forward * forwardDistance * tipT +   // 前伸
-            Vector3.up * liftHeight * tipLift;   // 抬起
+            forward * forwardDistance * tipT +   
+            Vector3.up * liftHeight * tipLift;  
 
-        // -------------------------
-        // 3. tip 落地（Raycast）
-        // -------------------------
         RaycastHit hit;
         Vector3 worldTip = tipTarget.position;
 
