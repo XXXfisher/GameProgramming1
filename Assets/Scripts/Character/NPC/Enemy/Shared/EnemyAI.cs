@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -34,6 +35,8 @@ public class EnemyAI : MonoBehaviour
     private IEnemyMover mover;
     private IEnemyAttacker attacker;
     private float lastAttackTime;
+    private bool isFrozen = false;
+    private Coroutine freezeCoroutine;
 
 
 
@@ -51,9 +54,10 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
+        if (isFrozen) return;
         if (attacker != null && attacker.IsAttacking)
         {
-            mover.Stop();
+            //mover.Stop();
             if (playerTransform != null)  FaceTarget(playerTransform.position); 
             return;
         }
@@ -171,6 +175,28 @@ public class EnemyAI : MonoBehaviour
             if (agent.enabled) agent.ResetPath();
         }
     }
+
+    public void Freeze(float duration)
+    {
+        if (freezeCoroutine != null)
+            StopCoroutine(freezeCoroutine);
+
+        freezeCoroutine = StartCoroutine(FreezeRoutine(duration));
+    }
+
+    private IEnumerator FreezeRoutine(float duration)
+    {
+        isFrozen = true;
+
+        agent.isStopped = true;
+        mover?.Stop();
+
+        yield return new WaitForSeconds(duration);
+
+        agent.isStopped = false;
+        isFrozen = false;
+    }
+
 
     void OnDrawGizmosSelected()
     {

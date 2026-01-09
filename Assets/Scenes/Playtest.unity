@@ -3316,6 +3316,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HumanoidEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5834022775556702192, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
+      propertyPath: attackRange
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20841,7 +20845,7 @@ MonoBehaviour:
   leftHandTarget: {fileID: 466124035}
   leftSpellPos: {fileID: 862381770}
   ikDecision: {fileID: 7915680001304404509}
-  equippedSpell: {fileID: 11400000, guid: 85a101561b7974349a7636562facba63, type: 2}
+  equippedSpell: {fileID: 11400000, guid: 47611d0287a720049afae4825340c95a, type: 2}
   spellCastPoint: {fileID: 2038056845}
 --- !u!4 &7988147123538022027
 Transform:
