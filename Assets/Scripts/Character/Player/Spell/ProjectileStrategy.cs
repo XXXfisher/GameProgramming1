@@ -12,7 +12,7 @@ public class ProjectileStrategy : SpellAbility
     public float spreadAngle = 15f;
 
 
-    public override void Cast(Transform owner, Transform castPoint, Vector3 aimDirection)
+    protected override void OnCast(Transform owner, Transform castPoint, Vector3 aimDirection)
     {
         string targetTag = owner.CompareTag("Player") ? "Enemy" : "Player";
 
