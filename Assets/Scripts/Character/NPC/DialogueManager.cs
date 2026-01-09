@@ -24,6 +24,8 @@ namespace Character.NPC
         public TMP_Text dialogueText;
         public GameObject dialogueMenu;
 
+        public AudioClip audioClip;
+        public AudioSource audioSource;
         private void Awake()
         {
             path = Application.persistentDataPath + "/allDialogueProgressData.json";
@@ -104,6 +106,8 @@ namespace Character.NPC
             foreach (string dialogueLine in dialogue)
             {
                 dialogueText.text = dialogueLine;
+                audioSource.clip = audioClip;
+                audioSource.Play();
                 yield return new WaitForSecondsRealtime(5f);
 
             }
