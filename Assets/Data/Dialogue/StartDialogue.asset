@@ -14,15 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogueName: Start
   dialogue:
-  - Hello Nephew
-  - Your mother lay here years ago
+  - I will tell you of a legend long ago
+  - Your mother lay here
   - She was sick and needed medicine
-  - I gathered the ingredients, fresh frog spawn, the bubble gum and the white lavender
-  - We could have saved her if not for the birds
-  - They stole her away to eat and stopped me from getting the medicine in time
-  - But we can bring her back
-  - I have heard of ways...
-  - Dark, forbidden, ancient ways
-  - One day, when you are of age - you can join me
-  - We can bring her back
-  - We need blood, blood lavender is the only way
+  - Her brother, your uncle, gathered the ingredients for a tea
+  - Fresh frog spawn, the bubble gum and the white lavender
+  - He came home victorious - to find your Mother had been taken by the birds to
+    be eaten
+  - The journey prepared him for this battle and he slew the King of the Birds
+  - He made the tea and she was cured
+  - But...
+  - A few days later she passed
+  - 'Whether it was the sickness being too strong, or the tea not working or the
+    birds delaying the treatment, '
+  - Your uncle could not handle it.
+  - A mysterious stranger approached and spoke of dark secrets
+  - Blood.
+  - '!?!? '
+  - WHAT'S THIS COMMOTION OUTSIDE
+  - WHO DARES
