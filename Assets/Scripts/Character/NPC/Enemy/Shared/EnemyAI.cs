@@ -4,15 +4,6 @@ using System.Collections;
 
 public class EnemyAI : MonoBehaviour
 {
-    //enum EnemyState
-    //{
-    //    Patrol,
-    //    Attack,
-    //    Cooldown
-    //}
-
-    //private EnemyState currentState = EnemyState.Patrol;
-
     [Header("Patrol Settings")]
     public float patrolRadius = 5f;
     public float patrolWaitTime = 1.5f;
@@ -39,8 +30,6 @@ public class EnemyAI : MonoBehaviour
     private Coroutine freezeCoroutine;
 
 
-
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -48,13 +37,15 @@ public class EnemyAI : MonoBehaviour
         mover = GetComponent<IEnemyMover>();
         attacker = GetComponent<IEnemyAttacker>();
 
-        patrolCenter = transform.position;
+        patrolCenter = transform.position;// Use spawn point as patrol center
         SetRandomPatrolDestination();
     }
 
     void Update()
     {
-        if (isFrozen) return;
+        if (isFrozen) return;// Skip all logic while frozen
+
+        // If currently attacking, only rotate toward player
         if (attacker != null && attacker.IsAttacking)
         {
             //mover.Stop();
@@ -62,12 +53,14 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
+        // Player detected
         if (playerTransform != null)
         {
             float dist = Vector3.Distance(transform.position, playerTransform.position);
 
             FaceTarget(playerTransform.position);
 
+            // Player within attack range
             if (dist <= attackRange)
             {
                 //mover.Stop();
@@ -77,11 +70,7 @@ public class EnemyAI : MonoBehaviour
                     lastAttackTime = Time.time;
                 }
                 mover.MoveTo(playerTransform.position);
-
-            //}
-            //else
-            //{
-            //    mover.MoveTo(playerTransform.position);
+           
             }
         }
         else
@@ -90,9 +79,10 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-
-
-
+    /*
+    * 
+    * Patrol logic
+    */
     void HandlePatrol()
     {
         agent.isStopped = false;
@@ -110,7 +100,10 @@ public class EnemyAI : MonoBehaviour
     }
 
 
-
+    /*
+     * 
+     * Set a random valid destination within patrol radius
+     */
     void SetRandomPatrolDestination()
     {
         const int maxAttempts = 20;
@@ -135,7 +128,6 @@ public class EnemyAI : MonoBehaviour
 
         mover?.MoveTo(patrolCenter);
     }
-
 
 
     void FaceTarget(Vector3 targetPosition)
@@ -176,6 +168,9 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    /*
+     * Freeze the enemy for a duration
+     */
     public void Freeze(float duration)
     {
         if (freezeCoroutine != null)
@@ -204,7 +199,6 @@ public class EnemyAI : MonoBehaviour
 
         Gizmos.DrawWireSphere(patrolCenter, patrolRadius);
     }
-
 
 }
 

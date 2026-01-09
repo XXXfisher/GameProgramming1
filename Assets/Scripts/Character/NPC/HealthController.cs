@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Character.Player.Attack;
 
 namespace Character.NPC
 {
@@ -32,7 +33,7 @@ namespace Character.NPC
 
         public void TakeDamage(float damage)
         {
-            if (inv != null && !inv.canBeHurt) return;
+            if (inv != null && !inv.canBeHurt) return;// invulnerability active
 
             health -= damage;
             if (health < 0) health = 0;

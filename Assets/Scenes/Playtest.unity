@@ -18407,13 +18407,13 @@ GameObject:
   - component: {fileID: 6835981910479843862}
   - component: {fileID: 2064801831851954822}
   - component: {fileID: 4110450855442119668}
+  - component: {fileID: 7915680001304404511}
   - component: {fileID: 5965266391465117911}
   - component: {fileID: 7915680001304404509}
   - component: {fileID: 871175795683149167}
   - component: {fileID: 4179111229080592026}
   - component: {fileID: 2190954891375224469}
   - component: {fileID: 7915680001304404510}
-  - component: {fileID: 7915680001304404511}
   - component: {fileID: 7915680001304404512}
   m_Layer: 7
   m_Name: Player
@@ -20789,7 +20789,6 @@ MonoBehaviour:
   leftHandTarget: {fileID: 466124035}
   leftSpellPos: {fileID: 862381770}
   ikDecision: {fileID: 7915680001304404509}
-  manaController: {fileID: 0}
   equippedSpell: {fileID: 11400000, guid: 47611d0287a720049afae4825340c95a, type: 2}
   spellCastPoint: {fileID: 2038056845}
 --- !u!4 &7988147123538022027

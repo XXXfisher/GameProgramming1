@@ -9,7 +9,7 @@ namespace Character.Player.Attack
     {
 
         public float baseDamage = 20f; 
-        public string targetTag = "Enemy"; 
+        public string targetTag = "Enemy"; // Tag of the target to apply damage to
 
 
         public bool showDebug = true;
