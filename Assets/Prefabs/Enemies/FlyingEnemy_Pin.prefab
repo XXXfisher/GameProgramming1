@@ -568,7 +568,7 @@ GameObject:
   - component: {fileID: 3441246375206078985}
   - component: {fileID: 1429026002387502806}
   m_Layer: 0
-  m_Name: FlyingEnemy_Test
+  m_Name: FlyingEnemy_Pin
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -721,10 +721,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 353621b09c760d6469b906ebb9231d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  patrolRadius: 4
+  patrolRadius: 5
   patrolWaitTime: 2
-  attackRange: 2
+  attackRange: 4
   attackCooldown: 1
+  animator: {fileID: 0}
+  popUpTrigger: 
 --- !u!114 &8077050087174802339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -800,7 +802,7 @@ MonoBehaviour:
   rightHandTarget: {fileID: 4135437353782769315}
   ikDecision: {fileID: 5425229484598913563}
   weaponSocket: {fileID: 7636943590708388146}
-  weaponPrefab: {fileID: 3584856416499892708, guid: c31eb00c46fe17b49b6991e9e826210b, type: 3}
+  weaponPrefab: {fileID: 8496938522504289253, guid: 59dc182dde597774581342097474cd9e, type: 3}
   attackStartPos: {fileID: 2176345591951284433}
   attackEndPos: {fileID: 3480759905675676345}
   attackDuration: 0.3
@@ -907,7 +909,7 @@ GameObject:
   - component: {fileID: 6603171683002390010}
   m_Layer: 0
   m_Name: L_wind2
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1142,7 +1144,7 @@ GameObject:
   - component: {fileID: 1967926105047221643}
   m_Layer: 0
   m_Name: R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3043,7 +3045,7 @@ GameObject:
   - component: {fileID: 8678698139945329872}
   m_Layer: 0
   m_Name: L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3950,7 +3952,7 @@ GameObject:
   - component: {fileID: 4784232427129626700}
   m_Layer: 0
   m_Name: 'R_wind '
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4765,7 +4767,7 @@ GameObject:
   - component: {fileID: 5565794941003272551}
   m_Layer: 0
   m_Name: R_wind2
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5581,7 +5583,7 @@ GameObject:
   - component: {fileID: 7165845110574931139}
   m_Layer: 0
   m_Name: L_wind
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

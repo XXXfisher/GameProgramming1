@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 8c81aeb7006a8c1478e1f2a94dd3d944
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - crater: {fileID: 8461601676111334492, guid: d076c9af5854d194c8977edd4045adcf, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
