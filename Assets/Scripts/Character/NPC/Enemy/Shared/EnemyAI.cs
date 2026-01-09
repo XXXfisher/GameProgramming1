@@ -66,16 +66,18 @@ public class EnemyAI : MonoBehaviour
 
             if (dist <= attackRange)
             {
-                mover.Stop();
+                //mover.Stop();
                 if (Time.time >= lastAttackTime + attackCooldown)
                 {
                     attacker.AttackTo(playerTransform);
+                    lastAttackTime = Time.time;
                 }
-
-            }
-            else
-            {
                 mover.MoveTo(playerTransform.position);
+
+            //}
+            //else
+            //{
+            //    mover.MoveTo(playerTransform.position);
             }
         }
         else
@@ -144,17 +146,8 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    //1 attack
-    //void PerformAttack()
-    //{
-    //    if (attacker != null)
-    //    {
-    //        attacker.AttackTo(playerTransform);
-    //        lastAttackTime = Time.time;
-    //    }
-    //}
 
-    //0 perception
+    // perception
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player")) playerTransform = other.transform;
