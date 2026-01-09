@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Firaball Strategy
   m_EditorClassIdentifier: 
   spellName: 
-  manaCost: 0
+  manaCost: 20
   spellPrefab: {fileID: 7258077454214431651, guid: b113cf79951fe9f43aa558648d68bd3b, type: 3}
   speed: 2
   upwardForce: 2
-  damage: 20
+  damage: 10
+  freezeDuration: 0
   hitEffect: {fileID: 0}
+  projectileCount: 1
+  spreadAngle: 15
