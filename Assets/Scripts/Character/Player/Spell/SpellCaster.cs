@@ -1,7 +1,8 @@
-﻿using Character.Player.Movement;
+﻿using Character.NPC;
+using Character.Player.Movement;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 public class SpellCaster : MonoBehaviour
 {

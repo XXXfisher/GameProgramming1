@@ -1,4 +1,5 @@
-﻿using NUnit;
+﻿using Character.NPC;
+using NUnit;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,7 @@ public class ProceduralRoll : MonoBehaviour
     public float rollDrag = 2f;
     public float rollForece = 10f;
     public AnimationCurve rollCurve;
+    public float rollStaminaCost = 20f;
 
 
 
@@ -24,6 +26,7 @@ public class ProceduralRoll : MonoBehaviour
     public CharacterController controller;
     public Transform rollPivot;
     private Invulnerability inv;
+    public StaminaController staminaController;
 
 
     [Header("Body Parts")]
@@ -42,7 +45,10 @@ public class ProceduralRoll : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if (staminaController == null)
+        {
+            staminaController = GetComponent<StaminaController>();
+        }
     }
 
     // Update is called once per frame
@@ -52,8 +58,18 @@ public class ProceduralRoll : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            StartCoroutine(Roll());
+            
+            if (staminaController != null)
+            {
+                if (staminaController.ConsumeStamina(rollStaminaCost))
+                    StartCoroutine(Roll());
+            }
+            else
+            {
+                Debug.Log("stamina not enough！");
+            }
         }
+        
     }
 
     IEnumerator Roll()

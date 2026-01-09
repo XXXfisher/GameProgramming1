@@ -3264,67 +3264,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 439893952}
   m_CullTransparentMesh: 1
---- !u!1001 &465536289
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 2693971207938297814, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4843313026627151765, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: m_Name
-      value: HumanoidEnemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 5834022775556702192, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
-      propertyPath: attackRange
-      value: 4
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
 --- !u!1 &466124034
 GameObject:
   m_ObjectHideFlags: 0
@@ -18681,8 +18620,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e73f10a6cc142e3aeb9ecb6d650f010, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  manaBar: {fileID: 93145112}
   maxMana: 100
+  currentMana: 100
+  manaRegenRate: 5
+  manaBar: {fileID: 93145112}
+  regenDelay: 1
 --- !u!114 &2190954891375224469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20807,11 +20749,13 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  rollStaminaCost: 20
   isRolling: 0
   canBeHurt: 1
   animator: {fileID: 7915680001304404508}
   controller: {fileID: 6673115551153719303}
   rollPivot: {fileID: 295805459}
+  staminaController: {fileID: 0}
   spine: {fileID: 1214770870667180745}
   leftArm: {fileID: 71559024144617769}
   rightArm: {fileID: 585921896}
@@ -20845,6 +20789,7 @@ MonoBehaviour:
   leftHandTarget: {fileID: 466124035}
   leftSpellPos: {fileID: 862381770}
   ikDecision: {fileID: 7915680001304404509}
+  manaController: {fileID: 0}
   equippedSpell: {fileID: 11400000, guid: 47611d0287a720049afae4825340c95a, type: 2}
   spellCastPoint: {fileID: 2038056845}
 --- !u!4 &7988147123538022027
@@ -21362,4 +21307,3 @@ SceneRoots:
   - {fileID: 954131551}
   - {fileID: 1580446529}
   - {fileID: 1750200598}
-  - {fileID: 465536289}
