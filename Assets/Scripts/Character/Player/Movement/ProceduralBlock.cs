@@ -1,4 +1,5 @@
 using Character.NPC;
+using Character.Player.Attack;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +13,7 @@ namespace Character.Player.Movement
         public Transform leftHandTarget;
         public Transform rightHandTarget;
         public IKDecisionController ikDecision;
+        private Invulnerability inv;
 
         [Header("Settings")]
         public Transform rightBlockPos;
@@ -19,13 +21,14 @@ namespace Character.Player.Movement
 
         private Coroutine blockRoutine;
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        private void Awake()
         {
-
+            inv = GetComponent<Invulnerability>();
         }
 
-        // Update is called once per frame
+        /*
+         * Handle input for blocking
+         */
         void Update()
         {
 
@@ -34,6 +37,9 @@ namespace Character.Player.Movement
 
                 if(blockRoutine == null)
                    blockRoutine = StartCoroutine(BlockRoutine());
+
+                if (inv != null) inv.SetInvulnerable(true);
+
                 if (ikDecision != null)
                 {
                     ikDecision.SetRight(IKDecisionController.IKState.Block);
@@ -46,6 +52,9 @@ namespace Character.Player.Movement
                 if(blockRoutine != null)
                 {
                     StopCoroutine(blockRoutine);
+
+                    if (inv != null) inv.SetInvulnerable(false);
+
                     if (ikDecision != null)
                     {
                         ikDecision.SetRight(IKDecisionController.IKState.Swing);
@@ -56,9 +65,14 @@ namespace Character.Player.Movement
             }
         }
 
+
+        /*
+         * update hand positions while blocking instantly
+         * 
+         */
         IEnumerator BlockRoutine()
         {
-
+            
             while (Mouse.current.rightButton.isPressed)
             {
                 rightHandTarget.localPosition = rightBlockPos.localPosition;

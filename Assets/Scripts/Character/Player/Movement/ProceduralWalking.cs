@@ -47,6 +47,7 @@ namespace Character.Player.Movement
 
         void Start()
         {
+            // Initialize foot positions both for player and enemy AI
             leftFootPos = GetGroundPos(leftFootTarget.position);
             rightFootPos = GetGroundPos(rightFootTarget.position);
 
@@ -55,11 +56,17 @@ namespace Character.Player.Movement
             leftFootTarget.position = leftFootPos;
             rightFootTarget.position = rightFootPos;
 
+            // Get NavMeshAgent for enemy AI
             navAgent = GetComponent<NavMeshAgent>();
         }
 
+        /*
+         * update foot positions based on bodyvelocity
+         * 
+         */
         void Update()
         {
+            // formula: v = (p2 - p1) / dt
             bodyVelocity = (transform.position - lastBodyPos) / Time.deltaTime;
 
             lastBodyPos = transform.position;
@@ -73,11 +80,15 @@ namespace Character.Player.Movement
                 return;
             }
 
+            // Adjust step speed based on NavMeshAgent velocity for enemy AI
             if (navAgent != null && navAgent.velocity.magnitude > 0.1f)
             {
                 stepSpeed = bodyVelocity.magnitude / stepLength * 2.0f;
             }
 
+            ///
+            /// in case both foot are on the ground/in the air!!!
+            /// 
             if (!isLeftFootStepping && !isRightFootStepping && Vector3.Distance(leftIdealPos, leftFootPos) > stepLength)
             {
                 isLeftFootStepping = true;
@@ -93,6 +104,10 @@ namespace Character.Player.Movement
             }
         }
 
+        /*
+         * 
+         * raycast down to find ground position
+         */
         Vector3 GetGroundPos(Vector3 origin)
         {
             RaycastHit hit;
@@ -106,6 +121,11 @@ namespace Character.Player.Movement
 
         }
 
+        /*
+         * move foot to target position over time
+         * applies sinusoidal vertical offset for stepping arc
+         * synchronizes arm swing
+         */
         IEnumerator MoveFoot(Vector3 targetPos, bool isLeftFoot)
         {
             if (isLeftFoot) isLeftFootStepping = true;
@@ -120,6 +140,7 @@ namespace Character.Player.Movement
                 t += Time.deltaTime * stepSpeed;
                 float fraction = Mathf.Clamp01(t);
 
+                // foot position interpolation with vertical arc
                 Vector3 currentPos = Vector3.Lerp(startPos, targetPos, fraction);
                 currentPos.y += Mathf.Sin(fraction * Mathf.PI) * stepHeight;
 
@@ -129,7 +150,7 @@ namespace Character.Player.Movement
                     rightFootTarget.position = currentPos;
 
                 /*
-                 * write the Arm Logic here to sync with foot movement!!!
+                 * Arm Logic here to sync with foot movement!!!
                  */
 
                 if (enableArmSwing)
@@ -156,6 +177,7 @@ namespace Character.Player.Movement
                 yield return null;
             }
 
+            // finalize foot position
             if (isLeftFoot)
             {
                 leftFootTarget.position = targetPos;
@@ -169,6 +191,9 @@ namespace Character.Player.Movement
             }
         }
 
+        /*
+         * move arm IK target between two positions based on t (0 to 1)
+         */
         void MoveArm(Transform handIKTarget, Transform posA, Transform posB, float t)
         {
             if (handIKTarget != null && posA != null && posB != null)

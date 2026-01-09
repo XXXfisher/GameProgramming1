@@ -7,14 +7,13 @@ using UnityEngine.InputSystem;
 
 namespace Character.Player.Attack
 {
-    public class PlayerProceduralAttack : MonoBehaviour
+    public class ProceduralAttack : MonoBehaviour
     {
         [Header("References")]
         public ProceduralWalking walkingScript;
         public Transform rightHandTarget;
         public StaminaController staminaController;
         public IKDecisionController ikDecision;
-
 
         [Header("Weapon System (Socket)")]
         public Transform weaponSocket;      
@@ -29,11 +28,8 @@ namespace Character.Player.Attack
         public float attackStaminaCost = 20f;
         public float recoverTime = 0.25f;
 
-
         public MultiAimConstraint spineAim;
         public MultiPositionConstraint spinePos;
-
-
 
         public AnimationCurve attackCurve;
 
@@ -69,6 +65,7 @@ namespace Character.Player.Attack
         {
             if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
             {
+                // Check stamina
                 if (staminaController != null)
                 {
                     if (staminaController.ConsumeStamina(attackStaminaCost))
@@ -81,7 +78,10 @@ namespace Character.Player.Attack
             }
         }
 
-
+        /*
+         *  logic for charge and slash attack
+         *  5 steps: WindUp -> Charge(Hold) -> Slash -> Recover
+         */
         IEnumerator ChargeAndSlash()
         {
             isAttacking = true;
@@ -93,7 +93,7 @@ namespace Character.Player.Attack
 
                 if (walkingScript != null) walkingScript.enableArmSwing = false;
 
-            Vector3 initialPos = rightHandTarget.localPosition;
+            Vector3 initialPos = rightHandTarget.localPosition;// Save initial position and rotation for recovery
             Quaternion initialRot = rightHandTarget.localRotation;
 
             // 1. Wind Up 
@@ -103,7 +103,7 @@ namespace Character.Player.Attack
                 timer += Time.deltaTime;
                 float t = timer / windUpTime;
 
-                rightHandTarget.localPosition = Vector3.Lerp(initialPos, attackStartPos.localPosition, t);
+                rightHandTarget.localPosition = Vector3.Lerp(initialPos, attackStartPos.localPosition, t);//use Lerp for position and Slerp for rotation
                 rightHandTarget.localRotation = Quaternion.Slerp(initialRot, attackStartPos.localRotation, t);
                 yield return null;
             }
@@ -128,17 +128,16 @@ namespace Character.Player.Attack
                 
                 float shakeIntensity = 0.01f;
                 float shakeSpeed = 20f;
-                float x = (Mathf.PerlinNoise(Time.time * shakeSpeed, 0f) - 0.5f) * 2f;
+                float x = (Mathf.PerlinNoise(Time.time * shakeSpeed, 0f) - 0.5f) * 2f;// Perlin noise for smooth random shake
                 float y = (Mathf.PerlinNoise(0f, Time.time * shakeSpeed) - 0.5f) * 2f;
                 rightHandTarget.localPosition += new Vector3(x, y, 0f) * shakeIntensity;
 
                 yield return null;
             }
 
-           
 
             // 3. Slash 
-            if (currentWeaponCollider != null) currentWeaponCollider.enabled = true;
+            if (currentWeaponCollider != null) currentWeaponCollider.enabled = true;// Enable weapon collider during attack
 
             timer = 0f;
             while (timer < attackDuration)
@@ -147,7 +146,7 @@ namespace Character.Player.Attack
                 float t = timer / attackDuration;
                 float curveT = (attackCurve != null && attackCurve.length > 0) ? attackCurve.Evaluate(t) : t;
 
-                rightHandTarget.localPosition = Vector3.Lerp(attackStartPos.localPosition, attackEndPos.localPosition, curveT);
+                rightHandTarget.localPosition = Vector3.Lerp(attackStartPos.localPosition, attackEndPos.localPosition, curveT);//use Lerp and animation curve for smooth slash
                 rightHandTarget.localRotation = Quaternion.Slerp(attackStartPos.localRotation, attackEndPos.localRotation, curveT);
                 yield return null;
             }
@@ -183,7 +182,7 @@ namespace Character.Player.Attack
             if (ikDecision != null)
             {
                 ikDecision.SetRight(IKDecisionController.IKState.Swing);
-                ikDecision.SetLeft(IKDecisionController.IKState.Swing);
+                ikDecision.SetLeft(IKDecisionController.IKState.Swing);// Reset IK state to swing
             }
                 isAttacking = false;
         }

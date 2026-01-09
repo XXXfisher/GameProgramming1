@@ -908,7 +908,7 @@ GameObject:
   - component: {fileID: 8943894120286502791}
   - component: {fileID: 6603171683002390010}
   m_Layer: 0
-  m_Name: L_wind2
+  m_Name: L_wing2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3951,7 +3951,7 @@ GameObject:
   - component: {fileID: 4055211885704436570}
   - component: {fileID: 4784232427129626700}
   m_Layer: 0
-  m_Name: 'R_wind '
+  m_Name: 'R_wing '
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4766,7 +4766,7 @@ GameObject:
   - component: {fileID: 2220559741523712478}
   - component: {fileID: 5565794941003272551}
   m_Layer: 0
-  m_Name: R_wind2
+  m_Name: R_wing2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5582,7 +5582,7 @@ GameObject:
   - component: {fileID: 1548581798086770058}
   - component: {fileID: 7165845110574931139}
   m_Layer: 0
-  m_Name: L_wind
+  m_Name: L_wing
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
