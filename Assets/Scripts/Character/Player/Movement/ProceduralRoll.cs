@@ -36,7 +36,10 @@ namespace Character.Player.Movement
         public Transform leftLeg;
         public Transform rightLeg;
 
- 
+        [Header("Audio")]
+        public AudioClip rollSFX;
+
+
         void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -80,6 +83,11 @@ namespace Character.Player.Movement
             isRolling = true;
             inv.ActivateIFrames(invulnerableDuration);
 
+            if (rollSFX != null)
+            {
+                AudioSource.PlayClipAtPoint(rollSFX, transform.position);
+            }
+
             // determine roll direction based on input
             Vector3 rollDir = GetInputDirection();
             transform.rotation = Quaternion.LookRotation(rollDir);
@@ -103,6 +111,8 @@ namespace Character.Player.Movement
                 timer += Time.deltaTime;
                 yield return null;
             }
+
+            
 
             // reset roll pivot rotation and exit roll state
             rollPivot.localRotation = Quaternion.identity;

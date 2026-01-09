@@ -28,6 +28,10 @@ namespace Character.Player.Attack
         public float attackStaminaCost = 20f;
         public float recoverTime = 0.25f;
 
+        [Header("Audio")]
+        public AudioClip slashSFX;
+
+
         public MultiAimConstraint spineAim;
         public MultiPositionConstraint spinePos;
 
@@ -152,6 +156,11 @@ namespace Character.Player.Attack
             }
 
             if (currentWeaponCollider != null) currentWeaponCollider.enabled = false;
+
+            if (slashSFX != null)
+            {
+                AudioManager.Instance.PlaySFX(slashSFX);
+            }
 
             // 4. Recover
             timer = 0f;

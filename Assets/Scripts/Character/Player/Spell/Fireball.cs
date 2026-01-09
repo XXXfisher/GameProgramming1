@@ -6,7 +6,10 @@ public class Fireball : MonoBehaviour
     private float _damage;
     private GameObject _effect;
     private GameObject _owner;
-    private string _targetTag; 
+    private string _targetTag;
+
+    [Header("audio")]
+    public AudioClip fireballSFX;
 
     public void Initialize(float damage, GameObject effect, GameObject owner, string targetTag)
     {
@@ -42,6 +45,10 @@ public class Fireball : MonoBehaviour
 
     private void Explode()
     {
+        if (fireballSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(fireballSFX, transform.position);
+        }
         if (_effect != null)
             Instantiate(_effect, transform.position, Quaternion.identity);
 
