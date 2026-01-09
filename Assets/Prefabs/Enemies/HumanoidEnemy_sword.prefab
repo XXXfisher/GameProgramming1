@@ -2717,7 +2717,7 @@ GameObject:
   - component: {fileID: 4503686065279272824}
   - component: {fileID: 9054607383185110393}
   m_Layer: 0
-  m_Name: HumanoidEnemy
+  m_Name: HumanoidEnemy_sword
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2872,8 +2872,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patrolRadius: 4
   patrolWaitTime: 2
-  attackRange: 2
+  attackRange: 4
   attackCooldown: 1
+  animator: {fileID: 0}
+  popUpTrigger: 
 --- !u!114 &209749717551980008
 MonoBehaviour:
   m_ObjectHideFlags: 0

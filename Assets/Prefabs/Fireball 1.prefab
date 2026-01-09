@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5329571256633191804}
   - component: {fileID: 6575946366501194558}
   - component: {fileID: 521201374096145290}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Fireball 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

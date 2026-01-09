@@ -6,32 +6,61 @@ namespace Character.NPC
 {
     public class ManaController : MonoBehaviour
     {
-        public Image manaBar;
-        private float mana = 100;
         public float maxMana = 100;
+        public float currentMana = 100;
+        public float manaRegenRate = 5f;
+        public Image manaBar;
+
+        public float regenDelay = 1f;
+        private float regenTimer = 0f;
 
         private void Start()
         {
-            Init();
+            currentMana = maxMana;
+            UpdateUI();
+
+        }
+        private void Update()
+        {
+            if (regenTimer > 0)
+            {
+                regenTimer -= Time.deltaTime;
+            }
+            else
+            {
+                RegenerateMana();
+            }
         }
 
-        public void Init()
+        void UpdateUI()
         {
-            SetMana(maxMana);
+            if (manaBar != null)
+                manaBar.fillAmount = currentMana / maxMana;
         }
 
-        public void TakeDamage(float damage)
+        void RegenerateMana()
         {
-            mana -= damage;
-            if (mana < 0) mana = 0;
-            SetMana(mana);
+            if (currentMana < maxMana)
+            {
+                currentMana += manaRegenRate * Time.deltaTime;
+                currentMana = Mathf.Min(currentMana, maxMana);
+            }
+            UpdateUI();
         }
 
-        private void SetMana(float newMana)
+        public bool ConsumeMana(float amount)
         {
-            mana = newMana;
-            manaBar.fillAmount = mana / newMana;
-            // manaText.text = "Mana: " + mana.ToString("0");
+            if (currentMana >= amount)
+            {
+                currentMana -= amount;
+
+                regenTimer = regenDelay;
+
+                UpdateUI();
+                return true;
+            }
+
+            return false;
         }
     }
 }

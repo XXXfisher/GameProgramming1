@@ -1,17 +1,9 @@
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
 
 public class EnemyAI : MonoBehaviour
 {
-    //enum EnemyState
-    //{
-    //    Patrol,
-    //    Attack,
-    //    Cooldown
-    //}
-
-    //private EnemyState currentState = EnemyState.Patrol;
-
     [Header("Patrol Settings")]
     public float patrolRadius = 5f;
     public float patrolWaitTime = 1.5f;
@@ -23,14 +15,19 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 2.0f;
     public float attackCooldown = 3.0f;
 
+    [Header("PopUp Settings")]
+    public Animator animator;
+    public string popUpTrigger;
+    private bool hasPoppedUp = false;
+
     private NavMeshAgent agent;
     private Transform playerTransform;
 
     private IEnemyMover mover;
     private IEnemyAttacker attacker;
     private float lastAttackTime;
-
-
+    private bool isFrozen = false;
+    private Coroutine freezeCoroutine;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -40,37 +37,40 @@ public class EnemyAI : MonoBehaviour
         mover = GetComponent<IEnemyMover>();
         attacker = GetComponent<IEnemyAttacker>();
 
-        patrolCenter = transform.position;
+        patrolCenter = transform.position;// Use spawn point as patrol center
         SetRandomPatrolDestination();
     }
 
     void Update()
     {
+        if (isFrozen) return;// Skip all logic while frozen
+
+        // If currently attacking, only rotate toward player
         if (attacker != null && attacker.IsAttacking)
         {
-            mover.Stop();
+            //mover.Stop();
             if (playerTransform != null)  FaceTarget(playerTransform.position); 
             return;
         }
 
+        // Player detected
         if (playerTransform != null)
         {
             float dist = Vector3.Distance(transform.position, playerTransform.position);
 
             FaceTarget(playerTransform.position);
 
+            // Player within attack range
             if (dist <= attackRange)
             {
-                mover.Stop();
+                //mover.Stop();
                 if (Time.time >= lastAttackTime + attackCooldown)
                 {
                     attacker.AttackTo(playerTransform);
+                    lastAttackTime = Time.time;
                 }
-
-            }
-            else
-            {
                 mover.MoveTo(playerTransform.position);
+           
             }
         }
         else
@@ -79,9 +79,10 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-
-
-
+    /*
+    * 
+    * Patrol logic
+    */
     void HandlePatrol()
     {
         agent.isStopped = false;
@@ -99,7 +100,10 @@ public class EnemyAI : MonoBehaviour
     }
 
 
-
+    /*
+     * 
+     * Set a random valid destination within patrol radius
+     */
     void SetRandomPatrolDestination()
     {
         const int maxAttempts = 20;
@@ -126,7 +130,6 @@ public class EnemyAI : MonoBehaviour
     }
 
 
-
     void FaceTarget(Vector3 targetPosition)
     {
         if (playerTransform == null) return;
@@ -139,20 +142,21 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    //1 attack
-    //void PerformAttack()
-    //{
-    //    if (attacker != null)
-    //    {
-    //        attacker.AttackTo(playerTransform);
-    //        lastAttackTime = Time.time;
-    //    }
-    //}
 
-    //0 perception
+    // perception
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player")) playerTransform = other.transform;
+
+        if (!hasPoppedUp)
+        {
+            hasPoppedUp = true;
+
+            if (animator != null)
+            {
+                animator.SetTrigger(popUpTrigger);
+            }
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -164,13 +168,37 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    /*
+     * Freeze the enemy for a duration
+     */
+    public void Freeze(float duration)
+    {
+        if (freezeCoroutine != null)
+            StopCoroutine(freezeCoroutine);
+
+        freezeCoroutine = StartCoroutine(FreezeRoutine(duration));
+    }
+
+    private IEnumerator FreezeRoutine(float duration)
+    {
+        isFrozen = true;
+
+        agent.isStopped = true;
+        mover?.Stop();
+
+        yield return new WaitForSeconds(duration);
+
+        agent.isStopped = false;
+        isFrozen = false;
+    }
+
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
 
         Gizmos.DrawWireSphere(patrolCenter, patrolRadius);
     }
-
 
 }
 

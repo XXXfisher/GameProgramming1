@@ -1,9 +1,10 @@
-﻿using Character.Player.Movement;
+﻿using Character.NPC;
+using Character.Player.Movement;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
-public class SpellCaster : MonoBehaviour
+public class ProceduralCast : MonoBehaviour
 {
     [Header("References")]
     public Transform leftHandTarget;
@@ -16,13 +17,6 @@ public class SpellCaster : MonoBehaviour
 
     private Coroutine spellRoutine;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-
 
     void Update()
     {
@@ -32,6 +26,12 @@ public class SpellCaster : MonoBehaviour
         }
     }
 
+    /*
+     * Enter spell IK state
+     * Hold hand in casting pose while key is held
+     * Cast once on first frame
+     * Exit spell IK state when key is released
+     */
     IEnumerator SpellSequence()
     {
         ikDecision?.SetRight(IKDecisionController.IKState.Spell);
