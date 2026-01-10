@@ -108,7 +108,7 @@ namespace Character.NPC
                 dialogueText.text = dialogueLine;
                 audioSource.clip = audioClip;
                 audioSource.Play();
-                yield return new WaitForSecondsRealtime(5f);
+                yield return new WaitForSecondsRealtime(2f);
 
             }
             dialogueMenu.SetActive(false);

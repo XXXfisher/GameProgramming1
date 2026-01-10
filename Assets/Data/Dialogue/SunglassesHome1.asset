@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0393bf21fcac774c8f28a5032f79de4, type: 3}
+  m_Name: SunglassesHome1
+  m_EditorClassIdentifier: 
+  dialogueName: SunglassesHome
+  dialogue:
+  - '*Strokes beard wisely*'
+  - '!?!?'
+  - WHO DARES - oh my, it's just you boy - these aren't prescription glasses.
+  - But they sure do look cool, my boy.
+  - I will tell you of a legend long ago, my boy.
+  - '"How I got my purple ball back"'
+  - Your mother was sick and needed medicine, boy.
+  - Her brother, your uncle, gathered the ingredients for a tea.
+  - Fresh frog spawn, the bubble gum and the white lavender.
+  - He came home victorious - only to find your Mother had been taken by the birds
+    to be eaten.
+  - The journey prepared him for this battle and he slew the King of the Birds.
+  - He made the tea and she was cured.
+  - Or so he thought...
+  - A few days later she passed.
+  - Whether it was the sickness being too strong, or the tea not working or the birds
+    delaying the treatment -
+  - '- Your uncle could not handle it.'
+  - A mysterious stranger approached and spoke of dark secrets.
+  - Blood.
+  - But anyways, the moral of the story is my ball is back and I'm the coolest -
+    if you couldn't tell from my beard and shades...
+  - '!?!? '
+  - WHAT'S THIS COMMOTION OUTSIDE!?
+  - WHO DARES!
+  - Corrupted... go deal with them.
+  - This is beneath me... Boy.

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0393bf21fcac774c8f28a5032f79de4, type: 3}
+  m_Name: MotherHome1
+  m_EditorClassIdentifier: 
+  dialogueName: MotherHome1
+  dialogue:
+  - I've missed you, my dear
+  - It's me - your mother - you were just a infant when I fell ill
+  - Your brother tried his best to save me
+  - He has fallen down the wrong path
+  - I need you to stop your uncle
+  - Tap left click to attack and hold right click to block
+  - 'Press space to dodge '
+  - And remember... I'm watching over you
