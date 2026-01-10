@@ -8,9 +8,11 @@ namespace Character.NPC
 {
     public class HealthController : MonoBehaviour
     {
+        public bool isPlayer;
         public Image healthBar;
         protected float health = 100;
-        
+        public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
+
         [SerializeField]
         private float maxHealth = 100;
 
@@ -31,11 +33,44 @@ namespace Character.NPC
             SetHealth(maxHealth);
         }
 
-        public void TakeDamage(float damage)
+        public void TakeDamage(float damage, DamageType type = DamageType.Generic)
         {
             if (inv != null && !inv.canBeHurt) return;// invulnerability active
 
-            health -= damage;
+            // calculate final damage after defenses
+            float finalDamage = damage;
+
+            // apply player defenses via PlayerStatsHandler
+            if (isPlayer && Character.Player.Data.Stats.PlayerStatsHandler.instance != null)
+            {
+                var stats = Character.Player.Data.Stats.PlayerStatsHandler.instance;
+
+                switch (type)
+                {
+                    case DamageType.Slash:
+                        finalDamage -= stats.slashDef;
+                        break;
+                    case DamageType.Magic:
+                        finalDamage -= stats.magicDef;
+                        break;
+                    case DamageType.Pierce:
+                        finalDamage -= stats.pierceDef;
+                        break;
+                    case DamageType.Blunt:
+                        finalDamage -= stats.bluntDef;
+                        break;
+                    case DamageType.Generic:
+                    default:
+                        finalDamage -= stats.slashDef * 0.25f;
+                        break;
+
+                }
+            }
+
+            finalDamage = Mathf.Max(finalDamage, 0);
+
+            health -= finalDamage;
+
             if (health < 0) health = 0;
             SetHealth(health);
             
