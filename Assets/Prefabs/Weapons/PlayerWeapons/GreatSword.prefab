@@ -669,6 +669,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseDamage: 20
   targetTag: Enemy
+  hitSound: {fileID: 8300000, guid: 0b8804ff125c7954baf62a59cac20647, type: 3}
   showDebug: 1
 --- !u!1 &5346886682523559244
 GameObject:
@@ -794,6 +795,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseDamage: 20
   targetTag: Player
+  hitSound: {fileID: 0}
   showDebug: 1
 --- !u!54 &8563252128031236459
 Rigidbody:

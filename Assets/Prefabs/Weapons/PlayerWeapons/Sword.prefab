@@ -210,6 +210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseDamage: 20
   targetTag: Enemy
+  hitSound: {fileID: 8300000, guid: 291bbe5d99c8ab94a9ce86380b1ae595, type: 3}
   showDebug: 1
 --- !u!54 &1455114754341947074
 Rigidbody:

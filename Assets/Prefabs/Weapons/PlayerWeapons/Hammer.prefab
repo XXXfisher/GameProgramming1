@@ -467,6 +467,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseDamage: 20
   targetTag: Enemy
+  hitSound: {fileID: 8300000, guid: 0b8804ff125c7954baf62a59cac20647, type: 3}
   showDebug: 1
 --- !u!1 &6842747930275158712
 GameObject:
