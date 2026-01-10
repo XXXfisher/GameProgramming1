@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe46d3e70cd44789ab181bc8e5d685f, type: 3}
+  m_Name: CloverFields
+  m_EditorClassIdentifier: Assembly-CSharp::Level.ScriptableObjectRoomSpawns
+  characters:
+  - position: {x: 7, y: 0, z: 10}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: 5, y: 0, z: 10}
+    prefab: {fileID: 1560756184274822016, guid: b8b9e618f2d7d4a4ea3fabc5b72e75a8, type: 3}
+  - position: {x: 3, y: 0, z: 10}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: 12, y: 0, z: -2}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: 10, y: 0, z: -2}
+    prefab: {fileID: 1560756184274822016, guid: b8b9e618f2d7d4a4ea3fabc5b72e75a8, type: 3}
+  - position: {x: 8, y: 0, z: -2}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: -4, y: 0, z: -12}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: -2, y: 0, z: -12}
+    prefab: {fileID: 1560756184274822016, guid: b8b9e618f2d7d4a4ea3fabc5b72e75a8, type: 3}
+  - position: {x: 0, y: 0, z: -12}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  playerSpawn: {x: 0, y: 0, z: 0}
