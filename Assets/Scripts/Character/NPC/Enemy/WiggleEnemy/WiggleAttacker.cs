@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Character.NPC;
+using UnityEngine;
 
 public class WiggleAttacker : MonoBehaviour, IEnemyAttacker
 {
@@ -56,7 +57,11 @@ public class WiggleAttacker : MonoBehaviour, IEnemyAttacker
 
         if (Vector3.Distance(player.position, transform.position) < damageRange)
         {
-            Debug.Log("Hit Player for " + attackDamage);
+            var health = player.GetComponent<HealthController>();
+            if (health != null)
+            {
+                health.TakeDamage(attackDamage,HealthController.DamageType.Generic);
+            }
         }
 
 
