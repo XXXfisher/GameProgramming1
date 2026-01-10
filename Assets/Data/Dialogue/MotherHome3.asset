@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0393bf21fcac774c8f28a5032f79de4, type: 3}
-  m_Name: MotherHome2
+  m_Name: MotherHome3
   m_EditorClassIdentifier: 
-  dialogueName: MotherHome2
+  dialogueName: MotherHome3
   dialogue:
   - It was this bed that I passed in
   - My brother sat here for days, crying and crying...
