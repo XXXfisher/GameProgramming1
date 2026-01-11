@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2129766261396977217}
   - component: {fileID: 1235946904928727846}
   - component: {fileID: 827628569851552604}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Guard
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 7368497744226417080}
   - component: {fileID: 8875268787886812399}
   - component: {fileID: 820365062505861440}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Blade
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -185,7 +185,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -208,8 +208,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a44ace8773f7b874e8eccf8fdcf37386, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageType: 1
   baseDamage: 20
   targetTag: Player
+  isPlayerWeapon: 0
   showDebug: 1
 --- !u!54 &820365062505861440
 Rigidbody:
@@ -247,7 +249,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1797086154311919555}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: E Branch
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -289,7 +291,7 @@ GameObject:
   - component: {fileID: 8516526480905170687}
   - component: {fileID: 7627276074176378758}
   - component: {fileID: 5245957262890433454}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424,8 +426,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a44ace8773f7b874e8eccf8fdcf37386, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageType: 1
   baseDamage: 20
   targetTag: Player
+  isPlayerWeapon: 0
   showDebug: 1
 --- !u!1 &5215402901496987746
 GameObject:
@@ -440,7 +444,7 @@ GameObject:
   - component: {fileID: 3304591935754995}
   - component: {fileID: 7883214029924583177}
   - component: {fileID: 8916452050748944040}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -889,7 +893,7 @@ GameObject:
   - component: {fileID: 7355549641250710750}
   - component: {fileID: 6834227962578330076}
   - component: {fileID: 2314272968216974601}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1218,7 +1222,7 @@ GameObject:
   - component: {fileID: 7449103888550319037}
   - component: {fileID: 3753612475216191780}
   - component: {fileID: 4790687844627208959}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

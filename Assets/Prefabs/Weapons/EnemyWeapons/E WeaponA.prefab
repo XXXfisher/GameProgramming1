@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3566629522669067195}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: E WeaponA
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 211809482160310061}
   - component: {fileID: 6669844916990006624}
   - component: {fileID: 1814938906415798710}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: weaponA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129,7 +129,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0

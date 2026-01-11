@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0393bf21fcac774c8f28a5032f79de4, type: 3}
   m_Name: SunglassesHome1
   m_EditorClassIdentifier: 
-  dialogueName: SunglassesHome
+  dialogueName: SunglassesHome1
   dialogue:
   - '*Strokes beard wisely*'
   - '!?!?'

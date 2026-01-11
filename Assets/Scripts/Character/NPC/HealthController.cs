@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Character.Player.Attack;
+using Level;
 
 namespace Character.NPC
 {
@@ -11,12 +12,20 @@ namespace Character.NPC
         public bool isPlayer;
         public Image healthBar;
         protected float health = 100;
+
+        private RoomSpawnHandler currentRoom;
+        
         public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
 
         [SerializeField]
         private float maxHealth = 100;
 
         private Invulnerability inv;
+
+        public void setCurrentRoom(RoomSpawnHandler room)
+        {
+            this.currentRoom = room;
+        }
 
         private void Awake()
         {
@@ -83,7 +92,12 @@ namespace Character.NPC
 
         protected virtual void Die()
         {
-            
+            if (isPlayer)
+            {
+                currentRoom.respawn(gameObject);
+
+                Init();
+            }
         }
         
         

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5841318240918508581}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 4473510600921836541}
   - component: {fileID: 6953541807437289254}
   - component: {fileID: 2698465316963050680}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ GameObject:
   - component: {fileID: 8678884544449984613}
   - component: {fileID: 299011843718090067}
   - component: {fileID: 8992217688864131892}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -254,7 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2800056770072836088}
   - component: {fileID: 7523430460747653980}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: IK_Rig
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -302,7 +302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1733474232558836688}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightLowerLeg
   m_TagString: Enemy
   m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
@@ -334,7 +334,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7225919508327365395}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightUpperLeg
   m_TagString: Enemy
   m_Icon: {fileID: -5938655980376293919, guid: 0000000000000000d000000000000000, type: 0}
@@ -367,7 +367,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 409475458524496232}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightKnee_Hint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -398,7 +398,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5890036246822947612}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightFoot_Target
   m_TagString: Enemy
   m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
@@ -438,7 +438,7 @@ GameObject:
   - component: {fileID: 6236898803295077386}
   - component: {fileID: 6351869492011453115}
   - component: {fileID: 224240124265687881}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Test
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -519,6 +519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e143615c5ae20914dbc7c520166f4015, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPlayer: 0
   healthBar: {fileID: 3473025765918218168}
   maxHealth: 100
 --- !u!135 &8541104363689093052
@@ -531,7 +532,7 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -597,6 +598,8 @@ MonoBehaviour:
   patrolWaitTime: 2
   attackRange: 2
   attackCooldown: 1
+  animator: {fileID: 0}
+  popUpTrigger: 
 --- !u!114 &6351869492011453115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626,6 +629,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98a836dae5ecbf34fbd211da447652e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  jumpHeight: 2
+  jumpDistance: 3
+  jumpDuration: 0.6
+  attackCooldown: 1.5
+  damageRange: 1.5
+  attackDamage: 10
 --- !u!1 &7276896417461244088
 GameObject:
   m_ObjectHideFlags: 0
@@ -636,7 +645,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1437160877318860093}
   - component: {fileID: 1766992074575568022}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightLeg_IK
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -693,7 +702,7 @@ GameObject:
   - component: {fileID: 6276159945624528203}
   - component: {fileID: 995922841319135729}
   - component: {fileID: 3473025765918218168}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -766,7 +775,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4414792465606548216}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightFoot
   m_TagString: Enemy
   m_Icon: {fileID: 7148428337604731935, guid: 0000000000000000d000000000000000, type: 0}

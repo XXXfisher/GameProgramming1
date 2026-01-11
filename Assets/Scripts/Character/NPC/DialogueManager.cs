@@ -5,6 +5,7 @@ using System.IO;
 using Character.Player.Data;
 using Character.Player.Data.Skills;
 using Character.Player.Data.Stats;
+using Cinemachine;
 using TMPro;
 using UnityEngine;
 
@@ -26,6 +27,8 @@ namespace Character.NPC
 
         public AudioClip audioClip;
         public AudioSource audioSource;
+
+        public CinemachineVirtualCamera cinemachineVirtualCamera;
         private void Awake()
         {
             path = Application.persistentDataPath + "/allDialogueProgressData.json";
@@ -55,7 +58,7 @@ namespace Character.NPC
             }
         }
 
-        public void attemptInitiateDialogue(ScriptableObjectDialogue dialogueScript)
+        public void attemptInitiateDialogue(ScriptableObjectDialogue dialogueScript, Transform NPCTransform)
         {
 
             bool isOldDialogue = false;
@@ -81,7 +84,7 @@ namespace Character.NPC
                         dialogueScript.dialogue.GetRange(dialogueProgress.dialogueIndex, 
                             dialogueScript.dialogue.Count - dialogueProgress.dialogueIndex);
 
-                    StartCoroutine(DoDialogue(remainingDialogue));
+                    StartCoroutine(DoDialogue(remainingDialogue, NPCTransform));
                 }
             }
             else
@@ -89,7 +92,7 @@ namespace Character.NPC
                 Debug.Log("Dialogue starting for the first time, commencing");
 
                 DialogueProgressStruct dialogueProgress;
-                StartCoroutine(DoDialogue(dialogueScript.dialogue));
+                StartCoroutine(DoDialogue(dialogueScript.dialogue, NPCTransform));
                 dialogueProgress.dialogueIndex = dialogueScript.dialogue.Count;
                 dialogueProgress.dialogueName = dialogueScript.dialogueName;
                 allDialogueProgress.allDialogueProgressList.Add(dialogueProgress);
@@ -98,11 +101,12 @@ namespace Character.NPC
             }
         }
 
-        private IEnumerator DoDialogue(List<string> dialogue)
+        private IEnumerator DoDialogue(List<string> dialogue, Transform NPCTransform)
         {
             dialogueMenu.SetActive(true);
             Time.timeScale = 0;
 
+            cinemachineVirtualCamera.m_LookAt = NPCTransform;
             foreach (string dialogueLine in dialogue)
             {
                 dialogueText.text = dialogueLine;
@@ -111,9 +115,12 @@ namespace Character.NPC
                 yield return new WaitForSecondsRealtime(2f);
 
             }
+            audioSource.Stop();
             dialogueMenu.SetActive(false);
+            cinemachineVirtualCamera.m_LookAt = null;
             Time.timeScale = 1;
             Cursor.lockState = CursorLockMode.Locked;
+            Destroy(NPCTransform.gameObject);
 
         }
 
