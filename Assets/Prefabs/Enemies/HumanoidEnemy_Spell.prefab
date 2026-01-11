@@ -468,7 +468,7 @@ MonoBehaviour:
   damageText: {fileID: 0}
   maxHealth: 100
   getPollen: 100
-  deathSFX: {fileID: 0}
+  deathSFX: {fileID: 8300000, guid: aca6d87544bfb344a81bbb2653a23829, type: 3}
   pollenPrefab: {fileID: 3557058413662113354, guid: 69ed2c0ad5b61e24c92b79e19fddcedb, type: 3}
 --- !u!135 &174730292058395752
 SphereCollider:
