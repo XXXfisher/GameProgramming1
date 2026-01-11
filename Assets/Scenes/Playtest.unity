@@ -256178,6 +256178,149 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!1 &943627720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 943627723}
+  - component: {fileID: 943627722}
+  - component: {fileID: 943627721}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &943627721
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943627720}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &943627722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943627720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ff45785215cd3c4b97ca1a06cd752d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sfxSource: {fileID: 943627721}
+--- !u!4 &943627723
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943627720}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &944262078
 GameObject:
   m_ObjectHideFlags: 0
@@ -609047,6 +609190,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   enableArmSwing: 1
+  LstepSound: {fileID: 8300000, guid: c422e637d4ca84a428c78d830cad78a5, type: 3}
+  RstepSound: {fileID: 8300000, guid: ef7cc374223133e42a24836f924f351a, type: 3}
 --- !u!23 &872629905882789030
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -639436,6 +639581,7 @@ GameObject:
   - component: {fileID: 5965266391465117911}
   - component: {fileID: 7915680001304404509}
   - component: {fileID: 871175795683149167}
+  - component: {fileID: 7915680001304404513}
   - component: {fileID: 4179111229080592026}
   - component: {fileID: 2190954891375224469}
   - component: {fileID: 7915680001304404510}
@@ -639536,7 +639682,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isPlayer: 0
   healthBar: {fileID: 4609675576317397627}
+  damageText: {fileID: 0}
   maxHealth: 100
+  getPollen: 100
+  deathSFX: {fileID: 0}
+  pollenPrefab: {fileID: 0}
 --- !u!65 &1787841992584006115
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -699530,14 +699680,14 @@ MonoBehaviour:
   rightHandTarget: {fileID: 73654136}
   staminaController: {fileID: 4110450855442119668}
   ikDecision: {fileID: 7915680001304404509}
-  weaponSocket: {fileID: 4069539833075865975}
-  weaponPrefab: {fileID: 7586702126130618627, guid: a3e7683e98cfb564c90dee1dde89b020, type: 3}
+  weaponSystem: {fileID: 7915680001304404513}
   attackStartPos: {fileID: 226002491672570617}
   attackEndPos: {fileID: 1283624103569431540}
   attackDuration: 0.3
   windUpTime: 0.1
   attackStaminaCost: 20
   recoverTime: 0.25
+  slashSFX: {fileID: 8300000, guid: fe9346a2022ca734583a6860f2dde9c5, type: 3}
   spineAim: {fileID: 305690347}
   spinePos: {fileID: 305690346}
   attackCurve:
@@ -757689,6 +757839,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isPlayer: 0
   healthBar: {fileID: 1235589669}
+  damageText: {fileID: 0}
   maxHealth: 100
 --- !u!1 &6843518021285790859
 GameObject:
@@ -761672,6 +761823,7 @@ MonoBehaviour:
   targetTag: Enemy
   isPlayerWeapon: 0
   showDebug: 1
+  hitSFX: {fileID: 0}
 --- !u!4 &7288697612741743802
 Transform:
   m_ObjectHideFlags: 0
@@ -764940,6 +765092,7 @@ MonoBehaviour:
   rightArm: {fileID: 585921896}
   leftLeg: {fileID: 5039303588804224977}
   rightLeg: {fileID: 695265827367970812}
+  rollSFX: {fileID: 8300000, guid: afe93d3b80effdf4ba4d01fb58df22ba, type: 3}
 --- !u!114 &7915680001304404511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -764970,6 +765123,26 @@ MonoBehaviour:
   ikDecision: {fileID: 7915680001304404509}
   equippedSpell: {fileID: 11400000, guid: 85a101561b7974349a7636562facba63, type: 2}
   spellCastPoint: {fileID: 2038056845}
+  spellCastSFX: {fileID: 8300000, guid: 76701777cb241064f9323b6c74aefb35, type: 3}
+--- !u!114 &7915680001304404513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752829224849599223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc7eb363b3a20243a5350fd2b68ee46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponSocket: {fileID: 4069539833075865975}
+  weaponPrefabs:
+  - {fileID: 7586702126130618627, guid: a3e7683e98cfb564c90dee1dde89b020, type: 3}
+  - {fileID: 3145995777285484969, guid: 1fee1a17c00bb064eb17a0ac5e1488d7, type: 3}
+  - {fileID: 8826625826622780210, guid: e75f6eb768f6d6f449e322b3aba3592c, type: 3}
+  - {fileID: 264494165478788102, guid: 0d8e49e4c8ac6cb40825730a38d96690, type: 3}
+  - {fileID: 1103421769590471004, guid: cf54560be046dd44690db30e22b14329, type: 3}
 --- !u!4 &7919109838713345043
 Transform:
   m_ObjectHideFlags: 0
@@ -819001,3 +819174,4 @@ SceneRoots:
   - {fileID: 662088582}
   - {fileID: 2131984762}
   - {fileID: 7941097213400539950}
+  - {fileID: 943627723}
