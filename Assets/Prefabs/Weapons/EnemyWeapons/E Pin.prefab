@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 935897980126772882}
   - component: {fileID: 5304912162840539464}
   - component: {fileID: 974925018858228911}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 3086426784727755930}
   - component: {fileID: 9218635894466511090}
   - component: {fileID: 7496116332604570032}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (2)
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -690,7 +690,7 @@ GameObject:
   - component: {fileID: 5516840127372760587}
   - component: {fileID: 5617054144227775370}
   - component: {fileID: 7236907079109994221}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (1)
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -1675,7 +1675,7 @@ GameObject:
   - component: {fileID: 6396531254142628351}
   - component: {fileID: 8258672828770225317}
   - component: {fileID: 3561589764766066195}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone (1)
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -2104,7 +2104,7 @@ GameObject:
   - component: {fileID: 8456281420549308211}
   - component: {fileID: 5029764177884567056}
   - component: {fileID: 6253358449760871341}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Blade
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -2189,7 +2189,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2260,7 +2260,7 @@ GameObject:
   - component: {fileID: 194904381411029209}
   - component: {fileID: 1999672842170766922}
   - component: {fileID: 5874040438379595641}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -2927,7 +2927,7 @@ GameObject:
   - component: {fileID: 5591786224966333348}
   - component: {fileID: 175926881233010792}
   - component: {fileID: 7155676481096898886}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Guard
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -3011,7 +3011,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8851012850292997438}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: E Pin
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -3054,7 +3054,7 @@ GameObject:
   - component: {fileID: 3281268792142042507}
   - component: {fileID: 3336743442616355945}
   - component: {fileID: 1578519700597065654}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (3)
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}

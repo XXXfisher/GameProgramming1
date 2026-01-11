@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6719127959379804538}
   - component: {fileID: 2398391973838881633}
   - component: {fileID: 2653109632371251606}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119,7 +119,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1157545877079662155}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: E GreatSword
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -156,7 +156,7 @@ GameObject:
   - component: {fileID: 2205534703285069938}
   - component: {fileID: 1530770282014645391}
   - component: {fileID: 5727511699597528558}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Guard
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -245,7 +245,7 @@ GameObject:
   - component: {fileID: 6871535898182156690}
   - component: {fileID: 3321569394022870311}
   - component: {fileID: 5198857393352800070}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Blade
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
@@ -330,7 +330,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -401,7 +401,7 @@ GameObject:
   - component: {fileID: 8582642953346741106}
   - component: {fileID: 3318880547373281821}
   - component: {fileID: 6128111097773438153}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

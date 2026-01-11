@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Character.Player.Attack;
+using Level;
 
 namespace Character.NPC
 {
@@ -11,14 +12,20 @@ namespace Character.NPC
         public bool isPlayer;
         public Image healthBar;
         protected float health = 100;
-        public TextMeshPro damageText;
-        private float damageTextTimer = 0;
+
+        private RoomSpawnHandler currentRoom;
+        
         public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
 
         [SerializeField]
         private float maxHealth = 100;
 
         private Invulnerability inv;
+
+        public void setCurrentRoom(RoomSpawnHandler room)
+        {
+            this.currentRoom = room;
+        }
 
         private void Awake()
         {
@@ -29,21 +36,6 @@ namespace Character.NPC
             Init();
 
         }
-
-        private void Update()
-        {
-            if (damageTextTimer > 0 && damageText != null)
-            {
-                damageTextTimer -= Time.deltaTime;
-
-                if (damageTextTimer <= 0)
-                {
-                    damageText.gameObject.SetActive(false);
-                }
-            }
-        }
-
-
 
         private void Init()
         {
@@ -90,18 +82,7 @@ namespace Character.NPC
 
             if (health < 0) health = 0;
             SetHealth(health);
-            SetHealth(health);
-
-            if (damageText != null)
-            {
-                damageText.text = "-" + Mathf.RoundToInt(finalDamage);
-                damageText.gameObject.SetActive(true);
-                damageTextTimer = 0.3f;
-            }
-
-
-
-
+            
             if (health <= 0)
             {
                 health = 0;
@@ -111,7 +92,12 @@ namespace Character.NPC
 
         protected virtual void Die()
         {
-            
+            if (isPlayer)
+            {
+                currentRoom.respawn(gameObject);
+
+                Init();
+            }
         }
         
         
@@ -121,7 +107,5 @@ namespace Character.NPC
             health = newHealth;
             healthBar.fillAmount = health / maxHealth;
         }
-
-
     }
 }

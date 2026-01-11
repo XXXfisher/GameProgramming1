@@ -42,6 +42,14 @@ public class MyDoor : MonoBehaviour
 
         if (cc != null) cc.enabled = true; 
         if (tpc != null) tpc.enabled = true;
+        Invoke("EnableMovement", 0.1f);
+        
+    }
+
+    private void EnableMovement()
+    {
+        
+        player.localScale = new Vector3(newSize, newSize, newSize);
 
         Debug.Log("Teleport success");
     }
