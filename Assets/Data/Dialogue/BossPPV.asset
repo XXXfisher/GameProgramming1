@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0393bf21fcac774c8f28a5032f79de4, type: 3}
+  m_Name: BossPPV
+  m_EditorClassIdentifier: 
+  dialogueName: BossPPV
+  dialogue:
+  - I always knew this day would come my Nephew.
+  - When your Mother passed, a mysterious stranger wearing this helmet approached.
+  - He spoke of a dark and dangerous potion.
+  - Why are you holding that weapon?
+  - I am trying to bring her back - why do you fight me ?
+  - Bubblegum, Frogs Spawn and a sinister, ancient form of Lavender.
+  - Blood Lavender.
+  - All of this - it was for her - WE NEED BLOOD.
+  - Only when the Garden is drowning in Blood will the Blood Lavender grow.
+  - It is the only way.
+  - 'With enough Blood we can resurrect her ! '
+  - Either way, you WILL help me. As a partner or a sacrifice...

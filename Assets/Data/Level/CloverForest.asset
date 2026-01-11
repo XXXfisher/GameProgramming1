@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe46d3e70cd44789ab181bc8e5d685f, type: 3}
+  m_Name: CloverForest
+  m_EditorClassIdentifier: Assembly-CSharp::Level.ScriptableObjectRoomSpawns
+  characters:
+  - position: {x: 0, y: 0, z: 10}
+    prefab: {fileID: 2756189053691737740, guid: 607f3ba2014b5d746b871d820953a4f6, type: 3}
+  - position: {x: 4, y: 0, z: 10}
+    prefab: {fileID: 1376731721580942493, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+  - position: {x: -4, y: 0, z: 10}
+    prefab: {fileID: 1376731721580942493, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+  - position: {x: 8, y: 0, z: -6}
+    prefab: {fileID: 2756189053691737740, guid: 607f3ba2014b5d746b871d820953a4f6, type: 3}
+  - position: {x: 4, y: 0, z: 10}
+    prefab: {fileID: 1376731721580942493, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+  - position: {x: 12, y: 0, z: 10}
+    prefab: {fileID: 1376731721580942493, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+  - position: {x: -12, y: 0, z: 16}
+    prefab: {fileID: 2756189053691737740, guid: 607f3ba2014b5d746b871d820953a4f6, type: 3}
+  - position: {x: -16, y: 0, z: 16}
+    prefab: {fileID: 1376731721580942493, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+  - position: {x: -14, y: 0, z: 16}
+    prefab: {fileID: 1376731721580942493, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+  playerSpawn: {x: 0, y: 0, z: 0}

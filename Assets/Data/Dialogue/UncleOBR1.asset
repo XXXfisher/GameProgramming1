@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogueName: UncleOBR1
   dialogue:
-  - I'm excited to finally learn how to use this sword
-  - Hopefully the Old Beetle is a good teacher
-  - I need to get stronger to save my sister
+  - I'm excited to finally learn how to use this sword.
+  - Hopefully the Old Beetle is a good teacher.
+  - I need to get stronger to save my sister!
