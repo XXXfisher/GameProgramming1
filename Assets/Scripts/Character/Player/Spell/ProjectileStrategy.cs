@@ -52,7 +52,7 @@ public class ProjectileStrategy : SpellAbility
             // Snowball
             else if (projectile.TryGetComponent<Snowball>(out Snowball sb))
             {
-                sb.Initialize(freezeDuration, hitEffect, owner.gameObject, targetTag);
+                sb.Initialize(damage,freezeDuration, hitEffect, owner.gameObject, targetTag);
             }
 
 

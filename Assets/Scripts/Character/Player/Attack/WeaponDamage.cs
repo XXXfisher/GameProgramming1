@@ -2,16 +2,20 @@
 using Character.NPC;
 using Character.NPC.Enemy;
 using UnityEngine;
+using Character.Player.Data.Stats;
 
 namespace Character.Player.Attack
 {
     public class WeaponDamage : MonoBehaviour
     {
+        //defina weapon damage as slash damage
+        public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
+        public DamageType damageType = DamageType.Slash;
 
-        public float baseDamage = 20f; 
+        public float baseDamage = 20f;
         public string targetTag = "Enemy"; // Tag of the target to apply damage to
 
-
+        public bool isPlayerWeapon;
         public bool showDebug = true;
 
         private void OnTriggerEnter(Collider other)
@@ -22,7 +26,15 @@ namespace Character.Player.Attack
 
                 if (healthScript != null)
                 {
-                    healthScript.TakeDamage(baseDamage); 
+                    float totalDamage = baseDamage;
+
+                    // If the weapon belongs to the player, factor in player stats
+                    if (isPlayerWeapon && PlayerStatsHandler.instance != null)
+                    {
+                        totalDamage += PlayerStatsHandler.instance.damage;
+                    }
+                    healthScript.TakeDamage(totalDamage, (HealthController.DamageType)damageType);
+
                     if (showDebug) Debug.Log($"hit {other.name}, damage: {baseDamage} ");
                 }
             }

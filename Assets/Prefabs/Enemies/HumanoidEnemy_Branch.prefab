@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1529924563493102430, guid: 24f4730e088bb034684ab0cac5c95d51, type: 3}
+      propertyPath: m_VersionIndex
+      value: 3379
+      objectReference: {fileID: 0}
     - target: {fileID: 2329254232543830928, guid: 24f4730e088bb034684ab0cac5c95d51, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -128,6 +132,10 @@ PrefabInstance:
       propertyPath: weaponPrefab
       value: 
       objectReference: {fileID: 4242867338500427452, guid: d94a79b63c9808345a5be5bb4d7ecdf4, type: 3}
+    - target: {fileID: 7329348718418189307, guid: 24f4730e088bb034684ab0cac5c95d51, type: 3}
+      propertyPath: m_VersionIndex
+      value: 3448
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 270949610568933175, guid: 24f4730e088bb034684ab0cac5c95d51, type: 3}

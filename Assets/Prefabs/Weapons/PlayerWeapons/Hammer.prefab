@@ -465,8 +465,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a44ace8773f7b874e8eccf8fdcf37386, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageType: 1
   baseDamage: 20
   targetTag: Enemy
+  isPlayerWeapon: 1
   showDebug: 1
 --- !u!1 &6842747930275158712
 GameObject:
