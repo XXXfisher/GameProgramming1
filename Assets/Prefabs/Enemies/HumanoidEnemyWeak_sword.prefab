@@ -2799,6 +2799,9 @@ MonoBehaviour:
   isPlayer: 0
   healthBar: {fileID: 642131012314246125}
   maxHealth: 1
+  getPollen: 100
+  deathSFX: {fileID: 0}
+  pollenPrefab: {fileID: 3557058413662113354, guid: 69ed2c0ad5b61e24c92b79e19fddcedb, type: 3}
 --- !u!135 &6912902661457380626
 SphereCollider:
   m_ObjectHideFlags: 0
