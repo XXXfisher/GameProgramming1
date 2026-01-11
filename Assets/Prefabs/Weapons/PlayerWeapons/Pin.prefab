@@ -1967,6 +1967,7 @@ MonoBehaviour:
   targetTag: Enemy
   isPlayerWeapon: 1
   showDebug: 1
+  hitSFX: {fileID: 8300000, guid: e9951b62219375c41a29f70793783853, type: 3}
 --- !u!65 &8918991241165715913
 BoxCollider:
   m_ObjectHideFlags: 0

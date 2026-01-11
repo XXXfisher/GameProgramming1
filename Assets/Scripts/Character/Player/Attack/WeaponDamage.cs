@@ -18,6 +18,9 @@ namespace Character.Player.Attack
         public bool isPlayerWeapon;
         public bool showDebug = true;
 
+        [Header("Audio")]
+        public AudioClip hitSFX;
+
         private void OnTriggerEnter(Collider other)
         {
             if (other.CompareTag(targetTag))
@@ -34,6 +37,11 @@ namespace Character.Player.Attack
                         totalDamage += PlayerStatsHandler.instance.damage;
                     }
                     healthScript.TakeDamage(totalDamage, (HealthController.DamageType)damageType);
+
+                    if (hitSFX != null)
+                    {
+                        AudioSource.PlayClipAtPoint(hitSFX, transform.position);
+                    }
 
                     if (showDebug) Debug.Log($"hit {other.name}, damage: {baseDamage} ");
                 }
