@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2790157429167981212}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: HIPS
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 77631525282779905}
   - component: {fileID: 1937986381011027104}
   - component: {fileID: 7228865394952328022}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,7 +145,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4984843091296012929}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftKnee_Hint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 1467130013916393120}
   - component: {fileID: 2276545391142879133}
   - component: {fileID: 5540027485737615223}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_wire
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -286,7 +286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1346366102675393721}
   - component: {fileID: 1499691974419310368}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftLeg_IK
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -341,7 +341,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6150559664193185605}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Socket
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -383,7 +383,7 @@ GameObject:
   - component: {fileID: 7846376039401404562}
   - component: {fileID: 5388540611254975523}
   - component: {fileID: 3199097433134115740}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: HumanoidEnemy_Spell
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -463,6 +463,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e143615c5ae20914dbc7c520166f4015, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPlayer: 0
   healthBar: {fileID: 3474542416356305203}
   maxHealth: 100
 --- !u!135 &174730292058395752
@@ -667,7 +668,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3201505546906096942}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Spine
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -699,7 +700,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7078403373828154720}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Lower_body
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -734,7 +735,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 907263856732405760}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_block
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -765,7 +766,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8480271583131203610}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_back
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -796,7 +797,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1945824856194767685}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftShoulder
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -830,7 +831,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4917252595748662738}
   - component: {fileID: 6740666748504256633}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: IK_Rig
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -883,7 +884,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6600282035315230631}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftUpperArm
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -916,7 +917,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5324532864590279363}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Start
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -948,7 +949,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8828484888810384821}
   - component: {fileID: 6617594126251565307}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightHand_FinalTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -995,7 +996,7 @@ GameObject:
   - component: {fileID: 1695231855633627125}
   - component: {fileID: 4148522639397941539}
   - component: {fileID: 8484098026621410089}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (4)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1105,7 +1106,7 @@ GameObject:
   - component: {fileID: 8541139200682948799}
   - component: {fileID: 4291141100951934623}
   - component: {fileID: 4370807057212057078}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_Eye
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1211,7 +1212,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8531454056953881025}
   - component: {fileID: 8040973384856756311}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftArm_IK
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1267,7 +1268,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5386825992297864164}
   - component: {fileID: 7741653048623275030}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightArm_IK
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1325,7 +1326,7 @@ GameObject:
   - component: {fileID: 612781086038335211}
   - component: {fileID: 3183238459871534083}
   - component: {fileID: 345085693175838760}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_Hand
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1430,7 +1431,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3153561607687455445}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftUpperLeg
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1463,7 +1464,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6283571041778729573}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Castpoint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1497,7 +1498,7 @@ GameObject:
   - component: {fileID: 2527484175461073932}
   - component: {fileID: 8292442811021161295}
   - component: {fileID: 2299327340893702877}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_Foot
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1602,7 +1603,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5062684638011970963}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Upper_body
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1649,7 +1650,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5014180714333737746}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: AttackPos
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1682,7 +1683,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4253649130909942576}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: spineTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1713,7 +1714,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 800755054262139677}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftFoot_Target
   m_TagString: Enemy
   m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
@@ -1747,7 +1748,7 @@ GameObject:
   - component: {fileID: 4119189652414344639}
   - component: {fileID: 1863788681113043035}
   - component: {fileID: 2993581108368139379}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Head
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1860,7 +1861,7 @@ GameObject:
   - component: {fileID: 4312701159917808253}
   - component: {fileID: 7271821751723041934}
   - component: {fileID: 618029868103548558}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_Elbow
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1967,7 +1968,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3158262511143597756}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightKnee_Hint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2001,7 +2002,7 @@ GameObject:
   - component: {fileID: 7650368004597453741}
   - component: {fileID: 5975920085761916856}
   - component: {fileID: 5431767680121632727}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_wire 2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2107,7 +2108,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6425710502359700697}
   - component: {fileID: 2211747927482256244}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_BTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2150,7 +2151,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4139899329827264058}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: SwingPos
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2186,7 +2187,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2142282018648709208}
   - component: {fileID: 6162350378044068332}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftHand_FinalTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2234,7 +2235,7 @@ GameObject:
   - component: {fileID: 818740644465477344}
   - component: {fileID: 2510422223478517111}
   - component: {fileID: 5700800241797492120}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2724,7 +2725,7 @@ GameObject:
   - component: {fileID: 3925815096182668806}
   - component: {fileID: 7238402957069981890}
   - component: {fileID: 7619078024386249063}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2832,7 +2833,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4603793992318261341}
   - component: {fileID: 7540638714940282981}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_SPTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2875,7 +2876,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8918717354893354869}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: SpellPos
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2909,7 +2910,7 @@ GameObject:
   - component: {fileID: 3276109236965519807}
   - component: {fileID: 3342639639190764921}
   - component: {fileID: 2839484551689507901}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Body
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3020,7 +3021,7 @@ GameObject:
   - component: {fileID: 8008794168191910134}
   - component: {fileID: 5717592698349007970}
   - component: {fileID: 6018804484476135292}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_wire
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3129,7 +3130,7 @@ GameObject:
   - component: {fileID: 1190067784842636227}
   - component: {fileID: 1980057102801746260}
   - component: {fileID: 4085564048566375037}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_Elbow
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3237,7 +3238,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9134106513191864993}
   - component: {fileID: 6912412628846323006}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_ATarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3280,7 +3281,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1715741703224371737}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftHand_Hint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3311,7 +3312,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8571866713054484249}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftLowerLeg
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3344,7 +3345,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8225157927736555978}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_block
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3378,7 +3379,7 @@ GameObject:
   - component: {fileID: 6464307004098293921}
   - component: {fileID: 9084324206306973576}
   - component: {fileID: 7678024703303363329}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3485,7 +3486,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3177029023956015325}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Skeleton
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3520,7 +3521,7 @@ GameObject:
   - component: {fileID: 6500450111676648346}
   - component: {fileID: 6935943627204176703}
   - component: {fileID: 8798130008770582050}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_Eye
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3628,7 +3629,7 @@ GameObject:
   - component: {fileID: 670147599012949184}
   - component: {fileID: 5187962357730086957}
   - component: {fileID: 8036452369039826565}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (6)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3736,7 +3737,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3140349563448413311}
   - component: {fileID: 5283225554592853757}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightLeg_IK
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3791,7 +3792,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1764003963051010671}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftUpperArm
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3824,7 +3825,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7283755757231941608}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_front
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3855,7 +3856,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8199334309456061543}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ModelScale
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3888,7 +3889,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7111226608534877749}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_back
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3919,7 +3920,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1393692875202232243}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: UpperChest
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3954,7 +3955,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 878050471887347221}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Neck
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -3986,7 +3987,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7795149567634451710}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftHand
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4018,7 +4019,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4745375252223047190}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Chest
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4050,7 +4051,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3316765265228783592}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftHand
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4082,7 +4083,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5702733327071303055}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightShoulder
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4115,7 +4116,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2888225676018892042}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightHand_Hint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4149,7 +4150,7 @@ GameObject:
   - component: {fileID: 639639881559912217}
   - component: {fileID: 3485243240511693185}
   - component: {fileID: 8197794980262864863}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_Hand
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4257,7 +4258,7 @@ GameObject:
   - component: {fileID: 3726345142354388066}
   - component: {fileID: 5655719724010181941}
   - component: {fileID: 3235067424101293924}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (6)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4364,7 +4365,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7145187429593286960}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: BlockPos
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4399,7 +4400,7 @@ GameObject:
   - component: {fileID: 1990761104577219114}
   - component: {fileID: 3057204306655058408}
   - component: {fileID: 6958784116364028778}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: spine_constraint
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4531,7 +4532,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5161789452578947638}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightFoot_Target
   m_TagString: Enemy
   m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
@@ -4565,7 +4566,7 @@ GameObject:
   - component: {fileID: 2014515812142948487}
   - component: {fileID: 3085283658862652325}
   - component: {fileID: 1828522184547764366}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_Foot
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4671,7 +4672,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8610747688916431994}
   - component: {fileID: 8025394965571112449}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_SwingTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4715,7 +4716,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4321631598830937970}
   - component: {fileID: 5707687650126080156}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_ATarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4763,7 +4764,7 @@ GameObject:
   - component: {fileID: 3002870368148974339}
   - component: {fileID: 4178842356203306959}
   - component: {fileID: 5622849766966153763}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5253,7 +5254,7 @@ GameObject:
   - component: {fileID: 1739721613330986016}
   - component: {fileID: 2101319917127706133}
   - component: {fileID: 7970324580174395069}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (4)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5361,7 +5362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6379994001342795851}
   - component: {fileID: 8018347019978198334}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_SwingTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5404,7 +5405,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5161245170994234085}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: R_front
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5436,7 +5437,7 @@ GameObject:
   m_Component:
   - component: {fileID: 427952658669802693}
   - component: {fileID: 9097472118183571061}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_SPTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5479,7 +5480,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7548014626575922338}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightLowerLeg
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5512,7 +5513,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4563311420918578075}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightUpperLeg
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5545,7 +5546,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7342787937093201574}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RightFoot
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5579,7 +5580,7 @@ GameObject:
   - component: {fileID: 6834737560578527479}
   - component: {fileID: 4784832241771297140}
   - component: {fileID: 3474542416356305203}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5652,7 +5653,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6832585735096538229}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: End
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5684,7 +5685,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8199880375045418515}
   - component: {fileID: 1178669078735724296}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_BTarget
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5727,7 +5728,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7044875652460790943}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LeftFoot
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5759,7 +5760,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3933378850120702224}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Spine_IK
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5795,7 +5796,7 @@ GameObject:
   - component: {fileID: 65389092707667008}
   - component: {fileID: 5341113622231692285}
   - component: {fileID: 4344886468286078076}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: L_wire 2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
