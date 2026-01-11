@@ -29,12 +29,13 @@ public class WiggleAttacker : MonoBehaviour, IEnemyAttacker
 
     System.Collections.IEnumerator JumpAttackRoutine()
     {
+
         IsAttacking = true;
 
         startPos = transform.position;
 
         Vector3 dir = (player.position - transform.position).normalized;
-        targetPos = transform.position + dir * jumpDistance;
+        targetPos = player.position;
 
         transform.rotation = Quaternion.LookRotation(dir);
 

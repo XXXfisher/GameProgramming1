@@ -13,6 +13,9 @@ public class Snowball : MonoBehaviour
     private GameObject _owner;
     private string _targetTag;
 
+    [Header("audio")]
+    public AudioClip snowballSFX;
+
     public void Initialize(float damage, float freezeDuration, GameObject effect, GameObject owner, string targetTag, DamageType type = DamageType.Magic)
     {
         _damage = damage;
@@ -48,6 +51,10 @@ public class Snowball : MonoBehaviour
 
     private void Explode()
     {
+        if (snowballSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(snowballSFX, transform.position);
+        }
         if (_effect != null)
             Instantiate(_effect, transform.position, Quaternion.identity);
 

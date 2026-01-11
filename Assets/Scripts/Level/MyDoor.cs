@@ -36,6 +36,7 @@ public class MyDoor : MonoBehaviour
         var tpc = player.GetComponent<ThirdPersonController>(); 
         if (tpc != null) tpc.enabled = false; 
         if (cc != null) cc.enabled = false;
+        player.localScale = new Vector3(newSize, newSize, newSize);
 
         player.transform.SetPositionAndRotation(teleportTarget.position, teleportTarget.rotation); 
 

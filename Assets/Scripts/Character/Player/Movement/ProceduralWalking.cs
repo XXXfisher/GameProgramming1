@@ -45,6 +45,10 @@ namespace Character.Player.Movement
         // Enable or disable arm swinging
         public bool enableArmSwing = true;
 
+        [Header("Audio")]
+        public AudioClip LstepSound;
+        public AudioClip RstepSound;
+
         void Start()
         {
             // Initialize foot positions both for player and enemy AI
@@ -189,6 +193,9 @@ namespace Character.Player.Movement
                 rightFootTarget.position = targetPos;
                 isRightFootStepping = false;
             }
+
+            PlayFootstepSound(isLeftFoot);
+
         }
 
         /*
@@ -202,5 +209,14 @@ namespace Character.Player.Movement
                 handIKTarget.rotation = Quaternion.Slerp(posA.rotation, posB.rotation, t);
             }
         }
+
+        void PlayFootstepSound(bool isLeftFoot)
+        {
+            AudioClip clip = isLeftFoot ? LstepSound : RstepSound;
+            if (clip == null) return;
+
+            AudioManager.Instance.PlaySFX(clip);
+        }
+
     }
 }

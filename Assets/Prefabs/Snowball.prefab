@@ -149,3 +149,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e4ced864ea047c4282b196dfaf6ed74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageType: 2
+  snowballSFX: {fileID: 8300000, guid: 9fe187cdaf88918468076c7eeceaf30b, type: 3}

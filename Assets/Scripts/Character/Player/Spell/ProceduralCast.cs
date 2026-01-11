@@ -15,6 +15,9 @@ public class ProceduralCast : MonoBehaviour
     public SpellAbility equippedSpell;
     public Transform spellCastPoint;
 
+    [Header("Audio")]
+    public AudioClip spellCastSFX;
+
     private Coroutine spellRoutine;
 
 
@@ -36,6 +39,11 @@ public class ProceduralCast : MonoBehaviour
     {
         ikDecision?.SetRight(IKDecisionController.IKState.Spell);
         ikDecision?.SetLeft(IKDecisionController.IKState.Spell);
+
+        if (spellCastSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(spellCastSFX, transform.position);
+        }
 
         bool hasCast = false;
 

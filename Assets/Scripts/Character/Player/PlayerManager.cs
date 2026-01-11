@@ -51,6 +51,8 @@ namespace Character.Player
             {
                 Debug.Log("new playerdata dictionary made");
                 playerDataStruct.skills = new List<PlayerSkillDataStruct>();
+                playerDataStruct.level = 0;//default level
+                playerDataStruct.pollen = 0;//default pollen
             }
 
             if (SkillRepresentationHandler.instance == null)
@@ -93,6 +95,7 @@ namespace Character.Player
                 matchingSkill.level++;
                 playerDataStruct.skills[matchingSkillIndex] = matchingSkill;
                 playerDataStruct.level++;
+                SaveData();
             }
             
             UpdateGUI();
@@ -133,5 +136,13 @@ namespace Character.Player
         {
             SaveData();
         }
+
+        public void AddPollen(int amount)
+        {
+            playerDataStruct.pollen += amount;
+            UpdateGUI();
+            SaveData();
+        }
+
     }
 }

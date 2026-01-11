@@ -672,6 +672,7 @@ MonoBehaviour:
   targetTag: Enemy
   isPlayerWeapon: 1
   showDebug: 1
+  hitSFX: {fileID: 8300000, guid: 8d93e5430f3e6a341845f285a77330ec, type: 3}
 --- !u!1 &5346886682523559244
 GameObject:
   m_ObjectHideFlags: 0
@@ -799,6 +800,7 @@ MonoBehaviour:
   targetTag: Player
   isPlayerWeapon: 0
   showDebug: 1
+  hitSFX: {fileID: 0}
 --- !u!54 &8563252128031236459
 Rigidbody:
   m_ObjectHideFlags: 0

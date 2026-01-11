@@ -16,9 +16,10 @@ namespace Character.Player.Attack
         public IKDecisionController ikDecision;
 
         [Header("Weapon System (Socket)")]
-        public Transform weaponSocket;      
-        public GameObject weaponPrefab;  
-        private Collider currentWeaponCollider; 
+        public WeaponSystem weaponSystem;
+        //public Transform weaponSocket;      
+        //public GameObject weaponPrefab;  
+        //private Collider currentWeaponCollider; 
 
         [Header("Attack Hand Settings")]
         public Transform attackStartPos;
@@ -27,6 +28,9 @@ namespace Character.Player.Attack
         public float windUpTime = 0.1f;
         public float attackStaminaCost = 20f;
         public float recoverTime = 0.25f;
+
+        [Header("audio")]
+        public AudioClip slashSFX;
 
         public MultiAimConstraint spineAim;
         public MultiPositionConstraint spinePos;
@@ -42,23 +46,23 @@ namespace Character.Player.Attack
                 staminaController = GetComponent<StaminaController>();
             }
 
-            if (weaponPrefab != null && weaponSocket != null)
-            {
-                GameObject spawnedWeapon = Instantiate(weaponPrefab, weaponSocket);
+            //if (weaponPrefab != null && weaponSocket != null)
+            //{
+            //    GameObject spawnedWeapon = Instantiate(weaponPrefab, weaponSocket);
 
-                spawnedWeapon.transform.localPosition = Vector3.zero;
-                spawnedWeapon.transform.localRotation = Quaternion.identity;
+            //    spawnedWeapon.transform.localPosition = Vector3.zero;
+            //    spawnedWeapon.transform.localRotation = Quaternion.identity;
 
-                currentWeaponCollider = spawnedWeapon.GetComponent<Collider>(); // Try to get collider from the root and enable when attacking
+            //    currentWeaponCollider = spawnedWeapon.GetComponent<Collider>(); // Try to get collider from the root and enable when attacking
 
-                if (currentWeaponCollider == null)
-                {
-                    currentWeaponCollider = spawnedWeapon.GetComponentInChildren<Collider>();
-                }
+            //    if (currentWeaponCollider == null)
+            //    {
+            //        currentWeaponCollider = spawnedWeapon.GetComponentInChildren<Collider>();
+            //    }
 
-                if (currentWeaponCollider != null)
-                    currentWeaponCollider.enabled = false;
-            }
+            //    if (currentWeaponCollider != null)
+            //        currentWeaponCollider.enabled = false;
+            //}
         }
 
         void Update()
@@ -76,6 +80,8 @@ namespace Character.Player.Attack
                     Debug.Log("stamina not enough！");
                 }
             }
+
+            if (Keyboard.current.tabKey.wasPressedThisFrame) { weaponSystem.NextWeapon(); }
         }
 
         /*
@@ -137,7 +143,7 @@ namespace Character.Player.Attack
 
 
             // 3. Slash 
-            if (currentWeaponCollider != null) currentWeaponCollider.enabled = true;// Enable weapon collider during attack
+            if (weaponSystem.CurrentWeaponCollider != null) weaponSystem.CurrentWeaponCollider.enabled = true;// Enable weapon collider during attack
 
             timer = 0f;
             while (timer < attackDuration)
@@ -151,10 +157,16 @@ namespace Character.Player.Attack
                 yield return null;
             }
 
-            if (currentWeaponCollider != null) currentWeaponCollider.enabled = false;
+            if (weaponSystem.CurrentWeaponCollider != null) weaponSystem.CurrentWeaponCollider.enabled = false;
 
-            // 4. Recover
-            timer = 0f;
+            if (slashSFX != null)
+            {
+                AudioManager.Instance.PlaySFX(slashSFX);
+            }
+
+
+                // 4. Recover
+                timer = 0f;
             while (timer < recoverTime)
             {
                 timer += Time.deltaTime;
