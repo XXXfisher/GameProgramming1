@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 100363348085227910, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+      propertyPath: m_Radius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 176400218674818357, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -53,8 +57,16 @@ PrefabInstance:
       value: FlyingEnemy_sword Variant
       objectReference: {fileID: 0}
     - target: {fileID: 2490157312421499665, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
-      propertyPath: patrolRadius
+      propertyPath: attackRange
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2490157312421499665, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+      propertyPath: patrolRadius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2490157312421499665, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
+      propertyPath: attackCooldown
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3441246375206078985, guid: a16a34a0053dd1e459b5dcbbfad655ab, type: 3}
       propertyPath: weaponPrefab
