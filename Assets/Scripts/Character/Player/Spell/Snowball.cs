@@ -28,6 +28,7 @@ public class Snowball : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        Debug.Log($"Fireball collided with: {collision.gameObject.name}, root: {collision.transform.root.name}");
         if (collision.transform.root == _owner.transform) return;
 
         if (collision.gameObject.CompareTag(_targetTag))

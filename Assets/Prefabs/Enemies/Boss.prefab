@@ -5674,6 +5674,10 @@ PrefabInstance:
       propertyPath: m_IncludeLayers.m_Bits
       value: 128
       objectReference: {fileID: 0}
+    - target: {fileID: 8966461634302953646, guid: 43c62fb3b23d8744286ef0ad71210ebf, type: 3}
+      propertyPath: pollenPrefab
+      value: 
+      objectReference: {fileID: 3557058413662113354, guid: 18732a59b40bb6b4bb55de30e0f2f21f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

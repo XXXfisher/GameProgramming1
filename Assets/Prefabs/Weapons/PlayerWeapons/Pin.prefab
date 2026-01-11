@@ -1963,7 +1963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageType: 1
-  baseDamage: 20
+  baseDamage: 5
   targetTag: Enemy
   isPlayerWeapon: 1
   showDebug: 1

@@ -4,32 +4,31 @@ using UnityEngine.InputSystem;
 public class DoorTrigger : MonoBehaviour
 {
     public GameObject teleportHint;
-
     public MyDoor myDoor;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private bool playerInRange = false;
+
     void Start()
     {
-        teleportHint.gameObject.SetActive(false);
+        teleportHint.SetActive(false);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (playerInRange && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            Debug.Log("E key pressed - teleporting");
+            myDoor.Teleport();
+            teleportHint.SetActive(false);
+        }
     }
 
-    void OnTriggerStay(Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            teleportHint.gameObject.SetActive(true);
-
-            if (Keyboard.current.eKey.wasPressedThisFrame)
-            {
-                Debug.Log("E key pressed - teleporting");
-                myDoor.Teleport();
-                teleportHint.gameObject.SetActive(false);
-            }
+            playerInRange = true;
+            teleportHint.SetActive(true);
         }
     }
 
@@ -37,9 +36,8 @@ public class DoorTrigger : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            teleportHint.gameObject.SetActive(false);
+            playerInRange = false;
+            teleportHint.SetActive(false);
         }
     }
-
-
 }

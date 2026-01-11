@@ -12,6 +12,8 @@ namespace Character.NPC
         public bool isPlayer;
         public Image healthBar;
         protected float health = 100;
+        public TextMeshPro damageText;
+        private float damageTextTimer = 0;
 
         private RoomSpawnHandler currentRoom;
         
@@ -19,6 +21,8 @@ namespace Character.NPC
 
         [SerializeField]
         private float maxHealth = 100;
+
+        
 
         private Invulnerability inv;
 
@@ -35,6 +39,19 @@ namespace Character.NPC
         {
             Init();
 
+        }
+
+        private void Update()
+        {
+            if (damageTextTimer > 0 && damageText != null)
+            {
+                damageTextTimer -= Time.deltaTime;
+
+                if (damageTextTimer <= 0)
+                {
+                    damageText.gameObject.SetActive(false);
+                }
+            }
         }
 
         private void Init()
@@ -82,7 +99,14 @@ namespace Character.NPC
 
             if (health < 0) health = 0;
             SetHealth(health);
-            
+
+            if (damageText != null)
+            {
+                damageText.text = "-" + Mathf.RoundToInt(finalDamage);
+                damageText.gameObject.SetActive(true);
+                damageTextTimer = 0.3f;
+            }
+
             if (health <= 0)
             {
                 health = 0;
