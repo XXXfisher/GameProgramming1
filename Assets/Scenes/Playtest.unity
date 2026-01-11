@@ -494259,6 +494259,7 @@ GameObject:
   - component: {fileID: 7915680001304404510}
   - component: {fileID: 7915680001304404511}
   - component: {fileID: 7915680001304404512}
+  - component: {fileID: 7915680001304404513}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -553867,8 +553868,7 @@ MonoBehaviour:
   rightHandTarget: {fileID: 73654136}
   staminaController: {fileID: 4110450855442119668}
   ikDecision: {fileID: 7915680001304404509}
-  weaponSocket: {fileID: 4069539833075865975}
-  weaponPrefab: {fileID: 7586702126130618627, guid: a3e7683e98cfb564c90dee1dde89b020, type: 3}
+  weaponSystem: {fileID: 7915680001304404513}
   attackStartPos: {fileID: 226002491672570617}
   attackEndPos: {fileID: 1283624103569431540}
   attackDuration: 0.3
@@ -618149,6 +618149,25 @@ MonoBehaviour:
   equippedSpell: {fileID: 11400000, guid: 85a101561b7974349a7636562facba63, type: 2}
   spellCastPoint: {fileID: 2038056845}
   spellCastSFX: {fileID: 8300000, guid: 76701777cb241064f9323b6c74aefb35, type: 3}
+--- !u!114 &7915680001304404513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752829224849599223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc7eb363b3a20243a5350fd2b68ee46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponSocket: {fileID: 4069539833075865975}
+  weaponPrefabs:
+  - {fileID: 7586702126130618627, guid: a3e7683e98cfb564c90dee1dde89b020, type: 3}
+  - {fileID: 3145995777285484969, guid: 1fee1a17c00bb064eb17a0ac5e1488d7, type: 3}
+  - {fileID: 8826625826622780210, guid: e75f6eb768f6d6f449e322b3aba3592c, type: 3}
+  - {fileID: 264494165478788102, guid: 0d8e49e4c8ac6cb40825730a38d96690, type: 3}
+  - {fileID: 1103421769590471004, guid: cf54560be046dd44690db30e22b14329, type: 3}
 --- !u!4 &7919109838713345043
 Transform:
   m_ObjectHideFlags: 0
