@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0393bf21fcac774c8f28a5032f79de4, type: 3}
   m_Name: SunglassesOBR1
   m_EditorClassIdentifier: 
-  dialogueName: SunglassesHome
+  dialogueName: SunglassesOBR1
   dialogue:
   - Following in the footsteps of your Uncle ?
   - Let's hope you stop before you turn evil like him, boy.

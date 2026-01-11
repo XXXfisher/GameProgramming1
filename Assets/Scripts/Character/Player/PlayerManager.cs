@@ -71,7 +71,7 @@ namespace Character.Player
                 }
             }
 
-            
+            playerDataStruct.pollen += BASE_POLLEN;
             UpdateGUI();
         }
 

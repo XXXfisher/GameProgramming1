@@ -11,26 +11,42 @@ namespace Character.NPC
         public bool shouldUpdateRoute = false;
 
         private NavMeshAgent navMeshAgent;
+
+        private bool shouldMove = false;
         
         private void Start()
         {
-            if (target != null)
-            {
-                navMeshAgent = GetComponent<NavMeshAgent>();
-                navMeshAgent.SetDestination(target.position);
-            }
-            else
+            if (target == null)
             {
                 throw new Exception("NPC Movement controller target not set");
+
+            }
+            navMeshAgent = GetComponent<NavMeshAgent>();
+
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                shouldMove = true;
             }
         }
 
         private void Update()
         {
-            if (shouldUpdateRoute)
+            if (shouldMove)
             {
-                navMeshAgent.SetDestination(target.position);
-                
+                if (navMeshAgent.destination == Vector3.zero)
+                {
+                    navMeshAgent.SetDestination(target.position);
+                }
+
+                if (shouldUpdateRoute)
+                {
+                    navMeshAgent.SetDestination(target.position);
+
+                }
             }
         }
 
