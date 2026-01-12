@@ -584,7 +584,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7664627960099974446}
@@ -649,6 +649,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isPlayer: 0
   healthBar: {fileID: 90971186328578868}
+  damageText: {fileID: 0}
   maxHealth: 100
   getPollen: 100
   deathSFX: {fileID: 8300000, guid: aca6d87544bfb344a81bbb2653a23829, type: 3}

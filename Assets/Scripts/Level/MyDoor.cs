@@ -6,10 +6,11 @@ using UnityEngine.InputSystem;
 public class MyDoor : MonoBehaviour
 {
     public Transform teleportTarget;
-    public Transform player;
+    public GameObject player;
 
     public float newSize;
 
+    public const float TELEPORT_DURATION = 0.1f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,25 +33,23 @@ public class MyDoor : MonoBehaviour
         }
 
         // Disable CharacterController and ThirdPersonController before teleporting
-        var cc = player.GetComponent<CharacterController>(); 
-        var tpc = player.GetComponent<ThirdPersonController>(); 
-        if (tpc != null) tpc.enabled = false; 
-        if (cc != null) cc.enabled = false;
-        player.localScale = new Vector3(newSize, newSize, newSize);
+        // player.GetComponent<CharacterController>().enabled = false; 
+        // player.GetComponent<ThirdPersonController>().enabled = false; 
+        //
+        //
+        // player.transform.SetPositionAndRotation(teleportTarget.position, teleportTarget.rotation);
 
-        player.transform.SetPositionAndRotation(teleportTarget.position, teleportTarget.rotation); 
-
-        if (cc != null) cc.enabled = true; 
-        if (tpc != null) tpc.enabled = true;
-        Invoke("EnableMovement", 0.1f);
+        player.transform.position = teleportTarget.position;
+        Invoke("EnableMovement",TELEPORT_DURATION );
         
     }
 
     private void EnableMovement()
     {
         
-        player.localScale = new Vector3(newSize, newSize, newSize);
-
+        player.transform.localScale = new Vector3(newSize, newSize, newSize);
+        // player.GetComponent<CharacterController>().enabled = true; 
+        // player.GetComponent<ThirdPersonController>().enabled = true; 
         Debug.Log("Teleport success");
     }
 }

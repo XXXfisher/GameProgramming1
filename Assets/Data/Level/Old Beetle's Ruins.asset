@@ -13,18 +13,22 @@ MonoBehaviour:
   m_Name: Old Beetle's Ruins
   m_EditorClassIdentifier: 
   characters:
-  - position: {x: 5, y: 0, z: 12}
+  - position: {x: 0, y: 0, z: 0}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: -1, y: 0, z: 0}
     prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
-  - position: {x: 7, y: 0, z: 11}
+  - position: {x: 1, y: 0, z: 0}
     prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
-  - position: {x: 6, y: 0, z: 12}
+  - position: {x: 3, y: 0, z: -5}
     prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
-  - position: {x: 7, y: 0, z: 6}
-    prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
+  - position: {x: 4, y: 0, z: -5}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
   - position: {x: 5, y: 0, z: -5}
     prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
-  - position: {x: 4, y: 0, z: -6}
+  - position: {x: -4, y: 0, z: 4}
     prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
-  - position: {x: 5, y: 0, z: -4}
+  - position: {x: -3, y: 0, z: 4}
+    prefab: {fileID: 5908327615476027165, guid: e22fcbe6d50183d48bc8048897693cdc, type: 3}
+  - position: {x: -5, y: 0, z: 4}
     prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
   playerSpawn: {x: 0, y: 0, z: 0}

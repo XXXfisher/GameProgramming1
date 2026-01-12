@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe46d3e70cd44789ab181bc8e5d685f, type: 3}
+  m_Name: Strange Can
+  m_EditorClassIdentifier: Assembly-CSharp::Level.ScriptableObjectRoomSpawns
+  characters:
+  - position: {x: 0, y: 0, z: 0}
+    prefab: {fileID: 584628070426350420, guid: 0d3c11356838b4749973513e37e74b04, type: 3}
+  - position: {x: 1, y: 0, z: 0}
+    prefab: {fileID: 584628070426350420, guid: 0d3c11356838b4749973513e37e74b04, type: 3}
+  - position: {x: -1, y: 0, z: 0}
+    prefab: {fileID: 584628070426350420, guid: 0d3c11356838b4749973513e37e74b04, type: 3}
+  - position: {x: 0, y: 0, z: -3}
+    prefab: {fileID: 1560756184274822016, guid: b8b9e618f2d7d4a4ea3fabc5b72e75a8, type: 3}
+  - position: {x: 2, y: 0, z: -3}
+    prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
+  - position: {x: -2, y: 0, z: -3}
+    prefab: {fileID: 4297449636859667890, guid: e095aff9025623648be1f9d0f7267267, type: 3}
+  playerSpawn: {x: 0, y: 0, z: 0}
