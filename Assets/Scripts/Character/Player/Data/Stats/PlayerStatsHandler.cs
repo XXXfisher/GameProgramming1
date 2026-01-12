@@ -31,6 +31,14 @@ namespace Character.Player.Data.Stats
         public void PopulateStatsGUI(List<ScriptableObjectSkillRepresentation> skillRepresentations, 
             List<PlayerSkillDataStruct> playerSkillData)
         {
+            health = 0;
+            stamina = 0;
+            mana = 0;
+            magicDef = 0;
+            slashDef = 0;
+            pierceDef = 0;
+            bluntDef = 0;
+            damage = 0;
             foreach (var playerSkillDataStruct in playerSkillData)
             {
                 ScriptableObjectSkillRepresentation skillRepresentation =

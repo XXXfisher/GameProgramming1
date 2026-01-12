@@ -11,7 +11,8 @@ namespace UI
     public class MenuManager : MonoBehaviour
     {
 
-        public GameObject characterMenu, inventoryMenu, settingsMenu, statsMenu;
+        public GameObject characterMenu;
+        // public GameObject inventoryMenu, settingsMenu, statsMenu;
         private GameObject currentMenu;
 
         private InputAction openMenuAction;
@@ -63,21 +64,21 @@ namespace UI
                     currentMenu.SetActive(true);
 
                     break;
-                case MenuOptions.INVENTORY:
-                    currentMenu = inventoryMenu;
-                    currentMenu.SetActive(true);
-
-                    break;
-                case MenuOptions.SETTINGS:
-                    currentMenu = settingsMenu;
-                    currentMenu.SetActive(true);
-
-                    break;
-                case MenuOptions.STATS:
-                    currentMenu = statsMenu;
-                    currentMenu.SetActive(true);
-
-                    break;
+                // case MenuOptions.INVENTORY:
+                //     currentMenu = inventoryMenu;
+                //     currentMenu.SetActive(true);
+                //
+                //     break;
+                // case MenuOptions.SETTINGS:
+                //     currentMenu = settingsMenu;
+                //     currentMenu.SetActive(true);
+                //
+                //     break;
+                // case MenuOptions.STATS:
+                //     currentMenu = statsMenu;
+                //     currentMenu.SetActive(true);
+                //
+                //     break;
             }
             
         }
