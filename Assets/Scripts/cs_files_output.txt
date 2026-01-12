@@ -1,0 +1,3878 @@
+===================
+File: ./AudioManager.cs
+===================
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    public static AudioManager Instance;
+
+    [Header("Audio Sources")]
+    public AudioSource sfxSource;
+
+    private void Awake()
+    {
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public void PlaySFX(AudioClip clip)
+    {
+        if (clip == null) return;
+        sfxSource.PlayOneShot(clip);
+    }
+}
+
+===================
+File: ./Character/NPC/AllDialogueProgressStruct.cs
+===================
+using System;
+using System.Collections.Generic;
+
+namespace Character.NPC
+{
+    [Serializable]
+    public struct AllDialogueProgressStruct
+    {
+        public List<DialogueProgressStruct> allDialogueProgressList;
+    }
+}
+
+===================
+File: ./Character/NPC/DialogueManager.cs
+===================
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using Character.Player.Data;
+using Character.Player.Data.Skills;
+using Character.Player.Data.Stats;
+using Cinemachine;
+using TMPro;
+using UnityEngine;
+
+namespace Character.NPC
+{
+    /**
+     * Represents the progress of Dialogue Scripts
+     */
+    public class DialogueManager : MonoBehaviour
+    {
+        private static string path;
+
+        private AllDialogueProgressStruct allDialogueProgress;
+
+        public static DialogueManager instance;
+
+        public TMP_Text dialogueText;
+        public GameObject dialogueMenu;
+
+        public AudioClip audioClip;
+        public AudioSource audioSource;
+
+        public CinemachineVirtualCamera cinemachineVirtualCamera;
+        private void Awake()
+        {
+            path = Application.persistentDataPath + "/allDialogueProgressData.json";
+            Debug.Log($"Dialogue progress stored at {path}");
+            if (instance == null)
+            {
+                instance = this;
+            }
+            else
+            {
+                Debug.LogWarning("Multiple DialogueManager detected!");
+                Destroy(this);
+            }
+
+
+            if (File.Exists(path))
+            {
+                // JsonUtility.FromJsonOverwrite(File.ReadAllText(path), playerData);
+                allDialogueProgress =
+                    (AllDialogueProgressStruct)JsonUtility.FromJson(File.ReadAllText(path),
+                        typeof(AllDialogueProgressStruct));
+            }
+            else
+            {
+                Debug.Log("new dialogue progress list made");
+                allDialogueProgress.allDialogueProgressList = new List<DialogueProgressStruct>();
+            }
+        }
+
+        public void attemptInitiateDialogue(ScriptableObjectDialogue dialogueScript, Transform NPCTransform)
+        {
+
+            bool isOldDialogue = false;
+            foreach (var dialogueProgressStruct in allDialogueProgress.allDialogueProgressList)
+            {
+                if (dialogueProgressStruct.dialogueName == dialogueScript.dialogueName)
+                {
+                    isOldDialogue = true;
+                }
+        }            
+
+            
+            if (isOldDialogue)
+            {
+                DialogueProgressStruct dialogueProgress =
+                    allDialogueProgress.allDialogueProgressList.Find(dialogueProgress =>
+                        dialogueProgress.dialogueName == dialogueScript.dialogueName);
+
+                if (dialogueProgress.dialogueIndex < dialogueScript.dialogue.Count)
+                {
+                    Debug.Log("Dialogue Exists, commencing");
+                    List<string> remainingDialogue =
+                        dialogueScript.dialogue.GetRange(dialogueProgress.dialogueIndex, 
+                            dialogueScript.dialogue.Count - dialogueProgress.dialogueIndex);
+
+                    StartCoroutine(DoDialogue(remainingDialogue, NPCTransform));
+                }
+            }
+            else
+            {
+                Debug.Log("Dialogue starting for the first time, commencing");
+
+                DialogueProgressStruct dialogueProgress;
+                StartCoroutine(DoDialogue(dialogueScript.dialogue, NPCTransform));
+                dialogueProgress.dialogueIndex = dialogueScript.dialogue.Count;
+                dialogueProgress.dialogueName = dialogueScript.dialogueName;
+                allDialogueProgress.allDialogueProgressList.Add(dialogueProgress);
+                SaveData();
+
+            }
+        }
+
+        private IEnumerator DoDialogue(List<string> dialogue, Transform NPCTransform)
+        {
+            dialogueMenu.SetActive(true);
+            Time.timeScale = 0;
+
+            cinemachineVirtualCamera.m_LookAt = NPCTransform;
+            foreach (string dialogueLine in dialogue)
+            {
+                dialogueText.text = dialogueLine;
+                audioSource.clip = audioClip;
+                audioSource.Play();
+                yield return new WaitForSecondsRealtime(2f);
+
+            }
+            audioSource.Stop();
+            dialogueMenu.SetActive(false);
+            cinemachineVirtualCamera.m_LookAt = null;
+            Time.timeScale = 1;
+            Cursor.lockState = CursorLockMode.Locked;
+            Destroy(NPCTransform.gameObject);
+
+        }
+
+    private void SaveData()
+        {
+            File.WriteAllText(path, JsonUtility.ToJson(allDialogueProgress));
+            
+        }
+
+        private void OnApplicationQuit()
+        {
+            SaveData();
+        }
+    }
+}
+
+===================
+File: ./Character/NPC/DialogueProgressStruct.cs
+===================
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Character.NPC
+{
+    [Serializable]
+    public struct DialogueProgressStruct
+    {
+        public string dialogueName;
+        public int dialogueIndex;
+    }
+}
+
+===================
+File: ./Character/NPC/Enemy/FlyingEnemy/FlyingMover.cs
+===================
+using UnityEngine;
+using UnityEngine.AI;
+
+public class FlyingMover : MonoBehaviour
+{
+    public float floatSpeed = 2f;
+    public float floatHeight = 0.2f;
+
+    private NavMeshAgent agent;
+    private float baseOffsetOriginal;
+
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        baseOffsetOriginal = agent.baseOffset;
+    }
+
+    void Update()
+    {
+        if (agent != null)
+        {
+            float offset = Mathf.Sin(Time.time * floatSpeed) * floatHeight;
+            agent.baseOffset = baseOffsetOriginal + offset;
+        }
+    }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/HumanoidEnemy/E_ProceduralWalking.cs
+===================
+using System.Collections;
+using System.Runtime.CompilerServices;
+using Cinemachine.Utility;
+using UnityEngine;
+using UnityEngine.AI;
+
+
+namespace Character.Player.Movement
+{
+    public class E_ProceduralWalking : MonoBehaviour
+    {
+        // Foot IK
+        public Transform leftFootTarget;
+        public Transform rightFootTarget;
+
+        public float stepLength = 0.5f; // Step parameters
+        public float stepHeight = 0.3f;
+        public float stepSpeed = 8.0f;
+        public float stepOvershoot = 0.3f;
+
+        private Vector3 leftFootPos;
+        private Vector3 rightFootPos;
+
+        public LayerMask groundLayer;
+
+        private Vector3 lastBodyPos;
+        private Vector3 bodyVelocity;
+        private bool isLeftFootStepping = false;
+        private bool isRightFootStepping = false;
+
+        private NavMeshAgent navAgent;
+
+        // Arm IK
+        public Transform leftHandSwingTarget;
+        public Transform rightHandSwingTarget;
+
+        public Transform leftPosBack;
+        public Transform leftPosFront;
+
+        public Transform rightPosFront;
+        public Transform rightPosBack;
+
+        public AnimationCurve swingCurve;
+
+        // Enable or disable arm swinging
+        public bool enableArmSwing = true;
+
+        void Start()
+        {
+            leftFootPos = GetGroundPos(leftFootTarget.position);
+            rightFootPos = GetGroundPos(rightFootTarget.position);
+
+            lastBodyPos = transform.position;
+
+            leftFootTarget.position = leftFootPos;
+            rightFootTarget.position = rightFootPos;
+
+            navAgent = GetComponent<NavMeshAgent>();
+        }
+
+        void Update()
+        {
+            if (navAgent != null)
+            { 
+                 bodyVelocity = navAgent.velocity; 
+            } 
+            else 
+            { 
+                 bodyVelocity = (transform.position - lastBodyPos) / Time.deltaTime; 
+            }
+
+            lastBodyPos = transform.position;
+
+            Vector3 leftIdealPos = GetGroundPos(transform.position + (-transform.right * 0.1f) + (bodyVelocity * 0.1f));
+            Vector3 rightIdealPos = GetGroundPos(transform.position + (transform.right * 0.1f) + (bodyVelocity * 0.1f));
+
+            if (leftIdealPos.IsNaN() || rightIdealPos.IsNaN())
+            {
+                // Debug.Log("Not on ground");
+                return;
+            }
+
+            if (navAgent != null && navAgent.velocity.magnitude > 0.1f)
+            {
+                stepSpeed = bodyVelocity.magnitude / stepLength * 2.0f;
+            }
+
+            if (!isLeftFootStepping && !isRightFootStepping && Vector3.Distance(leftIdealPos, leftFootPos) > stepLength)
+            {
+                isLeftFootStepping = true;
+                leftFootPos = leftIdealPos + (bodyVelocity.normalized * stepOvershoot);
+                StartCoroutine(MoveFoot(leftFootPos, true));
+            }
+            else if (!isRightFootStepping && !isLeftFootStepping &&
+                     Vector3.Distance(rightIdealPos, rightFootPos) > stepLength)
+            {
+                isRightFootStepping = true;
+                rightFootPos = rightIdealPos + (bodyVelocity.normalized * stepOvershoot);
+                StartCoroutine(MoveFoot(rightFootPos, false));
+            }
+        }
+
+        Vector3 GetGroundPos(Vector3 origin)
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(origin + Vector3.up * 0.5f, Vector3.down, out hit, 10.0f, groundLayer))
+            {
+                return hit.point;
+            }
+
+            return origin;
+
+
+        }
+
+        IEnumerator MoveFoot(Vector3 targetPos, bool isLeftFoot)
+        {
+            if (isLeftFoot) isLeftFootStepping = true;
+            else isRightFootStepping = true;
+
+            Vector3 startPos = isLeftFoot ? leftFootTarget.position : rightFootTarget.position;
+            float t = 0f;
+
+            while (t < 1)
+
+            {
+                t += Time.deltaTime * stepSpeed;
+                float fraction = Mathf.Clamp01(t);
+
+                Vector3 currentPos = Vector3.Lerp(startPos, targetPos, fraction);
+                currentPos.y += Mathf.Sin(fraction * Mathf.PI) * stepHeight;
+
+                if (isLeftFoot)
+                    leftFootTarget.position = currentPos;
+                else
+                    rightFootTarget.position = currentPos;
+
+                /*
+                 * write the Arm Logic here to sync with foot movement!!!
+                 */
+
+                if (enableArmSwing)
+                {
+                    //hands swing
+                    float armT = t;
+                    if (swingCurve != null)
+                    {
+                        armT = swingCurve.Evaluate(t);
+                    }
+
+                    if (isLeftFoot)
+                    {
+                        MoveArm(rightHandSwingTarget, rightPosBack, rightPosFront, armT);
+                        MoveArm(leftHandSwingTarget, leftPosFront, leftPosBack, armT);
+                    }
+                    else
+                    {
+                        MoveArm(leftHandSwingTarget, leftPosBack, leftPosFront, armT);
+                        MoveArm(rightHandSwingTarget, rightPosFront, rightPosBack, armT);
+                    }
+                }
+
+                yield return null;
+            }
+
+            if (isLeftFoot)
+            {
+                leftFootTarget.position = targetPos;
+                isLeftFootStepping = false;
+            }
+
+            else
+            {
+                rightFootTarget.position = targetPos;
+                isRightFootStepping = false;
+            }
+        }
+
+        void MoveArm(Transform handIKTarget, Transform posA, Transform posB, float t)
+        {
+            if (handIKTarget != null && posA != null && posB != null)
+            {
+                handIKTarget.position = Vector3.Lerp(posA.position, posB.position, t);
+                handIKTarget.rotation = Quaternion.Slerp(posA.rotation, posB.rotation, t);
+            }
+        }
+    }
+}
+
+===================
+File: ./Character/NPC/Enemy/HumanoidEnemy/HumanoidMover.cs
+===================
+using UnityEngine;
+using UnityEngine.AI;
+using Character.Player.Movement;
+
+public class HumanoidMover : MonoBehaviour, IEnemyMover
+{
+    private NavMeshAgent agent;
+    public E_ProceduralWalking walkingScript;
+
+    void Awake() => agent = GetComponentInParent<NavMeshAgent>();
+
+    public void MoveTo(Vector3 destination)
+    {
+        if (!agent.enabled) return;
+        agent.isStopped = false;
+        agent.SetDestination(destination);
+    }
+
+    public void Stop()
+    {
+        if (agent.enabled) agent.isStopped = true;
+    }
+}
+
+===================
+File: ./Character/NPC/Enemy/HumanoidEnemy/MeleeAttacker.cs
+===================
+﻿using Character.Player.Movement;
+using System.Collections;
+using System.Threading;
+using UnityEngine;
+using UnityEngine.Animations.Rigging;
+using UnityEngine.InputSystem;
+
+public class MeleeAttacker : MonoBehaviour, IEnemyAttacker
+{
+    public bool IsAttacking { get; private set; }
+
+    [Header("References")]
+    public E_ProceduralWalking walkingScript;
+    public Transform rightHandTarget;
+    public E_IKDecisionController ikDecision;
+
+    [Header("Weapon System (Socket)")]
+    public Transform weaponSocket;
+    public GameObject weaponPrefab;
+    private Collider currentWeaponCollider;
+
+    [Header("Attack Hand Settings")]
+    public Transform attackStartPos;
+    public Transform attackEndPos;
+    public float attackDuration = 0.3f;
+    public float windUpTime = 0.1f;
+    public float recoverTime = 0.25f;
+
+    [Header("Spine Settings")]
+    public MultiAimConstraint spineAim;
+    public MultiPositionConstraint spinePos;
+
+    public AnimationCurve attackCurve;
+
+    void Start()
+    {
+        if (weaponPrefab != null && weaponSocket != null)
+        {
+            GameObject spawnedWeapon = Instantiate(weaponPrefab, weaponSocket);
+
+            spawnedWeapon.transform.localPosition = Vector3.zero;
+            spawnedWeapon.transform.localRotation = Quaternion.identity;
+
+            currentWeaponCollider = spawnedWeapon.GetComponent<Collider>();
+            if (currentWeaponCollider == null)
+                currentWeaponCollider = spawnedWeapon.GetComponentInChildren<Collider>();
+
+            if (currentWeaponCollider != null)
+                currentWeaponCollider.enabled = false;
+        }
+    }
+
+    public void AttackTo(Transform target)
+    {
+        if (!IsAttacking) StartCoroutine(AttackRoutine());
+    }
+
+    IEnumerator AttackRoutine()
+    {
+        IsAttacking = true;
+
+        if (ikDecision != null)
+        {
+            ikDecision.SetRight(E_IKDecisionController.IKState.Attack);
+            ikDecision.SetLeft(E_IKDecisionController.IKState.Attack);
+        }
+
+        if (walkingScript != null) walkingScript.enableArmSwing = false;
+
+        Vector3 initialPos = rightHandTarget.localPosition;
+        Quaternion initialRot = rightHandTarget.localRotation;
+
+        // 1. Wind Up 
+        float timer = 0f;
+        while (timer < windUpTime)
+        {
+            timer += Time.deltaTime;
+            float t = timer / windUpTime;
+
+            rightHandTarget.localPosition = Vector3.Lerp(initialPos, attackStartPos.localPosition, t);
+            rightHandTarget.localRotation = Quaternion.Slerp(initialRot, attackStartPos.localRotation, t);
+            yield return null;
+        }
+
+        // Spine lean
+        float spineTimer = 0f;
+        float spineLeanTime = 0.1f;
+        while (spineTimer < spineLeanTime)
+        {
+            spineTimer += Time.deltaTime;
+            float t = spineTimer / spineLeanTime;
+            spineAim.weight = Mathf.Lerp(0f, 1f, t);
+            spinePos.weight = Mathf.Lerp(0f, 1f, t);
+            yield return null;
+        }
+
+        // 2. Charge
+        float chargeTime = Random.Range(0.2f, 0.5f);// adjust charge time here!!!
+        float chargeTimer = 0f;
+
+        while (chargeTimer < chargeTime)
+        {
+            chargeTimer += Time.deltaTime;
+
+            rightHandTarget.localPosition = attackStartPos.localPosition;
+            rightHandTarget.localRotation = attackStartPos.localRotation;
+
+            float shakeIntensity = 0.01f;
+            float shakeSpeed = 20f;
+            float x = (Mathf.PerlinNoise(Time.time * shakeSpeed, 0f) - 0.5f) * 2f;
+            float y = (Mathf.PerlinNoise(0f, Time.time * shakeSpeed) - 0.5f) * 2f;
+            rightHandTarget.localPosition += new Vector3(x, y, 0f) * shakeIntensity;
+
+            yield return null;
+        }
+
+
+
+
+        // 3. Slash 
+        if (currentWeaponCollider != null) currentWeaponCollider.enabled = true;
+
+        timer = 0f;
+        while (timer < attackDuration)
+        {
+            timer += Time.deltaTime;
+            float t = timer / attackDuration;
+            float curveT = (attackCurve != null && attackCurve.length > 0) ? attackCurve.Evaluate(t) : t;
+
+            rightHandTarget.localPosition = Vector3.Lerp(attackStartPos.localPosition, attackEndPos.localPosition, curveT);
+            rightHandTarget.localRotation = Quaternion.Slerp(attackStartPos.localRotation, attackEndPos.localRotation, curveT);
+            yield return null;
+        }
+
+        if (currentWeaponCollider != null) currentWeaponCollider.enabled = false;
+
+        // 4. Recover
+        timer = 0f;
+        while (timer < recoverTime)
+        {
+            timer += Time.deltaTime;
+            float t = timer / recoverTime;
+
+            rightHandTarget.localPosition = Vector3.Lerp(attackEndPos.localPosition, initialPos, t);
+            rightHandTarget.localRotation = Quaternion.Slerp(attackEndPos.localRotation, initialRot, t);
+
+            yield return null;
+        }
+
+        spineTimer = 0f;
+        while (spineTimer < spineLeanTime)
+        {
+            spineTimer += Time.deltaTime;
+            float t = spineTimer / spineLeanTime;
+            spineAim.weight = Mathf.Lerp(1f, 0f, t);
+            spinePos.weight = Mathf.Lerp(1f, 0f, t);
+            yield return null;
+        }
+
+
+        // 5. Finish
+        if (walkingScript != null) walkingScript.enableArmSwing = true;
+        if (ikDecision != null)
+        {
+            ikDecision.SetRight(E_IKDecisionController.IKState.Swing);
+            ikDecision.SetLeft(E_IKDecisionController.IKState.Swing);
+        }
+        IsAttacking = false;
+    }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/HumanoidEnemy/SpellAttacker.cs
+===================
+using UnityEngine;
+using System.Collections;
+
+public class SpellAttacker : MonoBehaviour, IEnemyAttacker
+{
+    public bool IsAttacking { get; private set; }
+
+    private Transform player;
+
+    [Header("Spell Settings")]
+    public SpellAbility equippedSpell;
+    public Transform spellCastPoint;
+    public float attackCooldown = 2.0f;
+
+    [Header("References")]
+    public Transform leftHandTarget;
+    public Transform leftSpellPos;
+    public E_IKDecisionController ikDecision;
+
+    public void AttackTo(Transform target)
+    {
+        if (!IsAttacking)
+        {
+            player = target;
+            StartCoroutine(SpellAttack());
+        }
+    }
+
+    IEnumerator SpellAttack()
+    {
+        IsAttacking = true;
+
+        Vector3 lookDir = (player.position - transform.position).normalized;
+        lookDir.y = 0;
+        transform.rotation = Quaternion.LookRotation(lookDir);
+
+        // perform IK
+        ikDecision?.SetRight(E_IKDecisionController.IKState.Spell);
+        ikDecision?.SetLeft(E_IKDecisionController.IKState.Spell);
+
+
+        leftHandTarget.SetPositionAndRotation(leftSpellPos.position, leftSpellPos.rotation);
+
+        yield return new WaitForSeconds(0.2f); // small delay before casting
+
+        Vector3 aimDir = (player.position - spellCastPoint.position).normalized;
+
+        if (equippedSpell != null && equippedSpell.CanCast())
+        {
+            equippedSpell.Cast(transform, spellCastPoint, transform.forward);
+        }
+        
+
+        yield return new WaitForSeconds(0.5f); // wait for spell casting animation
+
+        ikDecision?.SetRight(E_IKDecisionController.IKState.Swing);
+        ikDecision?.SetLeft(E_IKDecisionController.IKState.Swing);
+
+
+        yield return new WaitForSeconds(attackCooldown);
+        IsAttacking = false;
+    }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/PopupEnemy/PopUpAttacker.cs
+===================
+using UnityEngine;
+using System.Collections;
+
+public class PopUpAttacker : MonoBehaviour, IEnemyAttacker
+{
+    public bool IsAttacking { get; private set; }
+
+    private Transform player;
+    public Animator animator;
+
+    [Header("Spell Settings")]
+    public SpellAbility equippedSpell;
+    public Transform spellCastPoint;
+    public float attackCooldown = 2.0f;
+
+    public void AttackTo(Transform target)
+    {
+        if (!IsAttacking)
+        {
+            player = target;
+            StartCoroutine(SpellAttack());
+        }
+    }
+
+    IEnumerator SpellAttack()
+    {
+        IsAttacking = true;
+
+        Vector3 lookDir = (player.position - transform.position).normalized;
+        lookDir.y = 0;
+        transform.rotation = Quaternion.LookRotation(lookDir);
+
+        // perform animation
+        if (animator != null)
+        {
+            animator.SetTrigger("Attack");
+        }
+
+        // Cast spell towards player
+
+        if (equippedSpell != null && equippedSpell.CanCast())
+        {
+            Vector3 aimDirection = (player.position - spellCastPoint.position).normalized;
+            equippedSpell.Cast(transform, spellCastPoint, aimDirection);
+        }
+        // Simulate attack duration
+        yield return new WaitForSeconds(attackCooldown);
+        IsAttacking = false;
+    }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/PopupEnemy/PopUpMover.cs
+===================
+using System.Collections;
+using UnityEngine;
+
+public class PopUpMover : MonoBehaviour, IEnemyMover
+{
+
+    public void MoveTo(Vector3 destination) { }
+    public void Stop() { }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/Shared/E_IKDecisionController.cs
+===================
+using UnityEngine;
+
+public class E_IKDecisionController : MonoBehaviour
+{
+    [System.Serializable]
+    public class HandIK
+    {
+        public Transform finalTarget;
+        public Transform swingTarget;
+        public Transform blockTarget;
+        public Transform attackTarget;
+        public Transform spellTarget;
+
+        [Range(0, 1)] public float swingWeight;
+        [Range(0, 1)] public float blockWeight;
+        [Range(0, 1)] public float attackWeight;
+        [Range(0, 1)] public float spellWeight;
+    }
+
+    public HandIK rightHand;
+    public HandIK leftHand;
+
+
+
+    void LateUpdate()
+    {
+        UpdateHand(rightHand);
+        UpdateHand(leftHand);
+    }
+
+    void UpdateHand(HandIK hand)
+    {
+        if (hand.finalTarget == null) return;
+
+        float total = hand.swingWeight + hand.blockWeight + hand.attackWeight + hand.spellWeight;
+        if (total < 0.001f) return;
+
+        float sw = hand.swingWeight / total;
+        float bw = hand.blockWeight / total;
+        float aw = hand.attackWeight / total;
+        float spw = hand.spellWeight / total;
+
+        hand.finalTarget.localPosition =
+            hand.swingTarget.localPosition * sw +
+            hand.blockTarget.localPosition * bw +
+            hand.attackTarget.localPosition * aw +
+            hand.spellTarget.localPosition * spw;
+
+        Quaternion blendSB = Quaternion.Slerp(
+            hand.swingTarget.localRotation,
+            hand.blockTarget.localRotation,
+            bw
+        );
+
+        Quaternion blendSBA = Quaternion.Slerp(
+            blendSB,
+            hand.attackTarget.localRotation,
+            aw
+        );
+
+        hand.finalTarget.localRotation = Quaternion.Slerp(
+            blendSBA,
+            hand.spellTarget.localRotation,
+            spw
+        );
+
+    }
+
+    public enum IKState { Swing, Block, Attack, Spell }
+
+    public void SetRight(IKState s) => SetHand(rightHand, s);
+    public void SetLeft(IKState s) => SetHand(leftHand, s);
+
+    private void SetHand(HandIK hand, IKState s)
+    {
+        if (hand == null) return;
+        hand.swingWeight = (s == IKState.Swing) ? 1f : 0f;
+        hand.blockWeight = (s == IKState.Block) ? 1f : 0f;
+        hand.attackWeight = (s == IKState.Attack) ? 1f : 0f;
+        hand.spellWeight = (s == IKState.Spell) ? 1f : 0f;
+    }
+
+}
+
+
+===================
+File: ./Character/NPC/Enemy/Shared/EnemyAI.cs
+===================
+using UnityEngine;
+using UnityEngine.AI;
+using System.Collections;
+
+public class EnemyAI : MonoBehaviour
+{
+    [Header("Patrol Settings")]
+    public float patrolRadius = 5f;
+    public float patrolWaitTime = 1.5f;
+    private float patrolTimer;
+    private Vector3 patrolCenter;
+
+
+    [Header("Attack Settings")]
+    public float attackRange = 2.0f;
+    public float attackCooldown = 3.0f;
+
+    [Header("PopUp Settings")]
+    public Animator animator;
+    public string popUpTrigger;
+    private bool hasPoppedUp = false;
+
+    private NavMeshAgent agent;
+    private Transform playerTransform;
+
+    private IEnemyMover mover;
+    private IEnemyAttacker attacker;
+    private float lastAttackTime;
+    private bool isFrozen = false;
+    private Coroutine freezeCoroutine;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        mover = GetComponent<IEnemyMover>();
+        attacker = GetComponent<IEnemyAttacker>();
+
+        patrolCenter = transform.position;// Use spawn point as patrol center
+        SetRandomPatrolDestination();
+    }
+
+    void Update()
+    {
+        if (isFrozen) return;// Skip all logic while frozen
+
+        // If currently attacking, only rotate toward player
+        if (attacker != null && attacker.IsAttacking)
+        {
+            //mover.Stop();
+            if (playerTransform != null)  FaceTarget(playerTransform.position); 
+            return;
+        }
+
+        // Player detected
+        if (playerTransform != null)
+        {
+            float dist = Vector3.Distance(transform.position, playerTransform.position);
+
+            FaceTarget(playerTransform.position);
+
+            // Player within attack range
+            if (dist <= attackRange)
+            {
+                //mover.Stop();
+                if (Time.time >= lastAttackTime + attackCooldown)
+                {
+                    attacker.AttackTo(playerTransform);
+                    lastAttackTime = Time.time;
+                }
+                mover.MoveTo(playerTransform.position);
+           
+            }
+        }
+        else
+        {
+            HandlePatrol();
+        }
+    }
+
+    /*
+    * 
+    * Patrol logic
+    */
+    void HandlePatrol()
+    {
+        agent.isStopped = false;
+
+        if (!agent.pathPending &&
+            agent.velocity.sqrMagnitude < 0.05f)
+        {
+            patrolTimer += Time.deltaTime;
+            if (patrolTimer >= patrolWaitTime)
+            {
+                SetRandomPatrolDestination();
+                patrolTimer = 0;
+            }
+        }
+    }
+
+
+    /*
+     * 
+     * Set a random valid destination within patrol radius
+     */
+    void SetRandomPatrolDestination()
+    {
+        const int maxAttempts = 20;
+        float minMoveDistance = 0.5f; 
+
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            Vector2 randomCircle = Random.insideUnitCircle * patrolRadius;
+            Vector3 randomPos = patrolCenter + new Vector3(randomCircle.x, 0, randomCircle.y);
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPos, out hit, 0.8f, NavMesh.AllAreas))
+            {
+                if (Vector3.Distance(transform.position, hit.position) < minMoveDistance)
+                    continue;
+
+                mover?.MoveTo(hit.position);
+                agent?.SetDestination(hit.position);
+                return;
+            }
+        }
+
+        mover?.MoveTo(patrolCenter);
+    }
+
+
+    void FaceTarget(Vector3 targetPosition)
+    {
+        if (playerTransform == null) return;
+        Vector3 direction = (targetPosition - transform.position).normalized;
+        direction.y = 0;
+        if (direction != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
+        }
+    }
+
+
+    // perception
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player")) playerTransform = other.transform;
+
+        if (!hasPoppedUp)
+        {
+            hasPoppedUp = true;
+
+            if (animator != null)
+            {
+                animator.SetTrigger(popUpTrigger);
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerTransform = null;
+            if (agent.enabled) agent.ResetPath();
+        }
+    }
+
+    /*
+     * Freeze the enemy for a duration
+     */
+    public void Freeze(float duration)
+    {
+        if (freezeCoroutine != null)
+            StopCoroutine(freezeCoroutine);
+
+        freezeCoroutine = StartCoroutine(FreezeRoutine(duration));
+    }
+
+    private IEnumerator FreezeRoutine(float duration)
+    {
+        isFrozen = true;
+
+        agent.isStopped = true;
+        mover?.Stop();
+
+        yield return new WaitForSeconds(duration);
+
+        agent.isStopped = false;
+        isFrozen = false;
+    }
+
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireSphere(patrolCenter, patrolRadius);
+    }
+
+}
+
+
+
+
+===================
+File: ./Character/NPC/Enemy/Shared/EnemyHealthController.cs
+===================
+using Character.Player;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Character.NPC.Enemy
+{
+    public class EnemyHealthController : HealthController
+    {
+        public int getPollen = 100;
+        [Header("audio")]
+        public AudioClip deathSFX;
+
+        public GameObject pollenPrefab;
+        protected override void Die()
+        {
+            Instantiate(pollenPrefab, transform.position, Quaternion.identity);
+            if (deathSFX != null)
+            {
+                AudioSource.PlayClipAtPoint(deathSFX, transform.position);
+            }
+
+            PlayerManager.instance.AddPollen(getPollen);
+
+            Destroy(gameObject);
+        }
+        
+        //private void OnTriggerEnter(Collider other)
+        //{
+        //    if (other.CompareTag("PlayerWeapon"))
+
+        //    {
+        //        TakeDamage(20);
+        //    }
+        //}
+    }
+}
+
+===================
+File: ./Character/NPC/Enemy/Shared/IEnemyAttacker.cs
+===================
+using UnityEngine;
+
+public interface IEnemyAttacker
+{
+    bool IsAttacking { get; }
+
+    void AttackTo(Transform target);
+}
+
+
+===================
+File: ./Character/NPC/Enemy/Shared/IEnemyMover.cs
+===================
+using UnityEngine;
+
+public interface IEnemyMover
+{
+    void MoveTo(Vector3 pos);
+
+    void Stop();
+}
+
+
+===================
+File: ./Character/NPC/Enemy/Shared/PollenPickup.cs
+===================
+using UnityEngine;
+
+public class PollenPickup : MonoBehaviour
+{
+    public float speed = 5f;
+
+    private Transform player;
+
+    void Start()
+    {
+        player = GameObject.FindWithTag("Player").transform;
+    }
+
+    void Update()
+    {
+        if (player == null) return;
+
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            player.position,
+            speed * Time.deltaTime
+        );
+
+        if (Vector3.Distance(transform.position, player.position) < 0.5f)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/WiggleEnemy/WiggleAttacker.cs
+===================
+﻿using Character.NPC;
+using UnityEngine;
+
+public class WiggleAttacker : MonoBehaviour, IEnemyAttacker
+{
+    public bool IsAttacking { get; private set; }
+
+    private Transform player;
+
+    [Header("Jump Attack Settings")]
+    public float jumpHeight = 2.0f;      
+    public float jumpDistance = 3.0f;     
+    public float jumpDuration = 0.6f;     
+    public float attackCooldown = 1.5f;  
+    public float damageRange = 1.5f;     
+    public int attackDamage = 10;
+
+    private Vector3 startPos;
+    private Vector3 targetPos;
+
+    public void AttackTo(Transform target)
+    {
+        if (!IsAttacking)
+        {
+            player = target;
+            StartCoroutine(JumpAttackRoutine());
+        }
+    }
+
+    System.Collections.IEnumerator JumpAttackRoutine()
+    {
+
+        IsAttacking = true;
+
+        startPos = transform.position;
+
+        Vector3 dir = (player.position - transform.position).normalized;
+        targetPos = player.position;
+
+        transform.rotation = Quaternion.LookRotation(dir);
+
+        float t = 0f;
+
+
+        while (t < 1f)
+        {
+            t += Time.deltaTime / jumpDuration;
+
+            Vector3 horizontal = Vector3.Lerp(startPos, targetPos, t);
+
+            float height = Mathf.Sin(t * Mathf.PI) * jumpHeight;
+
+            transform.position = horizontal + Vector3.up * height;
+
+            yield return null;
+        }
+
+
+        if (Vector3.Distance(player.position, transform.position) < damageRange)
+        {
+            var health = player.GetComponent<HealthController>();
+            if (health != null)
+            {
+                health.TakeDamage(attackDamage,HealthController.DamageType.Generic);
+            }
+        }
+
+
+        yield return new WaitForSeconds(attackCooldown);
+
+        IsAttacking = false;
+    }
+}
+
+
+===================
+File: ./Character/NPC/Enemy/WiggleEnemy/WiggleMover.cs
+===================
+﻿using UnityEngine;
+using UnityEngine.AI;
+
+public class WiggleMover : MonoBehaviour, IEnemyMover
+{
+    private NavMeshAgent navAgent;
+
+    [Header("Chain IK Targets")]
+    public Transform midHint;     
+    public Transform tipTarget;   
+
+    [Header("Motion Settings")]
+    public float liftHeight = 0.4f;      
+    public float forwardDistance = 0.6f; 
+    public float cycleSpeed = 2f;        
+
+    private Vector3 midInitial;
+    private Vector3 tipInitial;
+
+    private Vector3 lastPos;
+    private Vector3 velocity;
+
+    void Awake()
+    {
+        navAgent = GetComponent<NavMeshAgent>();
+    }
+
+    void Start()
+    {
+        if (midHint != null)
+            midInitial = midHint.localPosition;
+
+        if (tipTarget != null)
+            tipInitial = tipTarget.localPosition;
+    }
+
+    void Update()
+    {
+        velocity = (transform.position - lastPos) / Time.deltaTime;
+        lastPos = transform.position;
+
+        if (velocity.magnitude < 0.05f)
+            return;
+
+        AnimateLiftAndDrop();
+    }
+
+    void AnimateLiftAndDrop()
+    {
+        float t = Mathf.PingPong(Time.time * cycleSpeed, 1f);
+
+        float midLift = Mathf.Sin(t * Mathf.PI); 
+        midHint.localPosition = midInitial + Vector3.up * liftHeight * midLift;
+
+        float tipT = Mathf.Clamp01((t - 0.3f) * 1.5f); 
+        float tipLift = Mathf.Sin(tipT * Mathf.PI);
+
+        Vector3 forward = transform.InverseTransformDirection(velocity.normalized);
+        tipTarget.localPosition =
+            tipInitial +
+            forward * forwardDistance * tipT +   
+            Vector3.up * liftHeight * tipLift;  
+
+        RaycastHit hit;
+        Vector3 worldTip = tipTarget.position;
+
+        if (Physics.Raycast(worldTip + Vector3.up * 1f, Vector3.down, out hit, 3f))
+        {
+            worldTip.y = hit.point.y;
+            tipTarget.position = worldTip;
+        }
+    }
+
+    // IEnemyMover
+    public void MoveTo(Vector3 destination)
+    {
+        if (!navAgent.enabled) return;
+        navAgent.isStopped = false;
+        navAgent.SetDestination(destination);
+    }
+
+    public void Stop()
+    {
+        if (navAgent.enabled) navAgent.isStopped = true;
+    }
+}
+
+
+===================
+File: ./Character/NPC/HealthController.cs
+===================
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Character.Player.Attack;
+using Level;
+
+namespace Character.NPC
+{
+    public class HealthController : MonoBehaviour
+    {
+        public bool isPlayer;
+        public Image healthBar;
+        protected float health = 100;
+        public TextMeshPro damageText;
+        private float damageTextTimer = 0;
+
+        private RoomSpawnHandler currentRoom;
+        
+        public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
+
+        [SerializeField]
+        private float maxHealth = 100;
+
+        
+
+        private Invulnerability inv;
+
+        public void setCurrentRoom(RoomSpawnHandler room)
+        {
+            this.currentRoom = room;
+        }
+
+        private void Awake()
+        {
+            if (inv == null) inv = GetComponent<Invulnerability>();
+        }
+        private void Start()
+        {
+            Init();
+
+        }
+
+        private void Update()
+        {
+            if (damageTextTimer > 0 && damageText != null)
+            {
+                damageTextTimer -= Time.deltaTime;
+
+                if (damageTextTimer <= 0)
+                {
+                    damageText.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        private void Init()
+        {
+            SetHealth(maxHealth);
+        }
+
+        public void TakeDamage(float damage, DamageType type = DamageType.Generic)
+        {
+            if (inv != null && !inv.canBeHurt) return;// invulnerability active
+
+            // calculate final damage after defenses
+            float finalDamage = damage;
+
+            // apply player defenses via PlayerStatsHandler
+            if (isPlayer && Character.Player.Data.Stats.PlayerStatsHandler.instance != null)
+            {
+                var stats = Character.Player.Data.Stats.PlayerStatsHandler.instance;
+
+                switch (type)
+                {
+                    case DamageType.Slash:
+                        finalDamage -= stats.slashDef;
+                        break;
+                    case DamageType.Magic:
+                        finalDamage -= stats.magicDef;
+                        break;
+                    case DamageType.Pierce:
+                        finalDamage -= stats.pierceDef;
+                        break;
+                    case DamageType.Blunt:
+                        finalDamage -= stats.bluntDef;
+                        break;
+                    case DamageType.Generic:
+                    default:
+                        finalDamage -= stats.slashDef * 0.25f;
+                        break;
+
+                }
+            }
+
+            finalDamage = Mathf.Max(finalDamage, 0);
+
+            health -= finalDamage;
+
+            if (health < 0) health = 0;
+            SetHealth(health);
+
+            if (damageText != null)
+            {
+                damageText.text = "-" + Mathf.RoundToInt(finalDamage);
+                damageText.gameObject.SetActive(true);
+                damageTextTimer = 0.3f;
+            }
+
+            if (health <= 0)
+            {
+                health = 0;
+                Die();
+            }
+        }
+
+        protected virtual void Die()
+        {
+            if (isPlayer)
+            {
+                currentRoom.respawn(gameObject);
+
+                Init();
+            }
+        }
+        
+        
+
+        private void SetHealth(float newHealth)
+        {
+            health = newHealth;
+            healthBar.fillAmount = health / maxHealth;
+        }
+    }
+}
+
+===================
+File: ./Character/NPC/ManaController.cs
+===================
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Character.NPC
+{
+    public class ManaController : MonoBehaviour
+    {
+        public float maxMana = 100;
+        public float currentMana = 100;
+        public float manaRegenRate = 5f;
+        public Image manaBar;
+
+        public float regenDelay = 1f;
+        private float regenTimer = 0f;
+
+        private void Start()
+        {
+            currentMana = maxMana;
+            UpdateUI();
+
+        }
+        private void Update()
+        {
+            if (regenTimer > 0)
+            {
+                regenTimer -= Time.deltaTime;
+            }
+            else
+            {
+                RegenerateMana();
+            }
+        }
+
+        void UpdateUI()
+        {
+            if (manaBar != null)
+                manaBar.fillAmount = currentMana / maxMana;
+        }
+
+        void RegenerateMana()
+        {
+            if (currentMana < maxMana)
+            {
+                currentMana += manaRegenRate * Time.deltaTime;
+                currentMana = Mathf.Min(currentMana, maxMana);
+            }
+            UpdateUI();
+        }
+
+        public bool ConsumeMana(float amount)
+        {
+            if (currentMana >= amount)
+            {
+                currentMana -= amount;
+
+                regenTimer = regenDelay;
+
+                UpdateUI();
+                return true;
+            }
+
+            return false;
+        }
+    }
+}
+
+===================
+File: ./Character/NPC/NPCDialogueController.cs
+===================
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Character.NPC
+{
+    public class NPCDialogueController : MonoBehaviour
+    {
+        public ScriptableObjectDialogue dialogueScript;
+        
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                Debug.Log("NPC Dialogue Controller detected player");
+                GameObject focusPosition = new GameObject("focus");
+                
+                focusPosition.transform.position = transform.position + new Vector3(0, transform.lossyScale.y * 2, 0);
+                focusPosition.transform.rotation = transform.rotation;
+                
+                DialogueManager.instance.attemptInitiateDialogue(dialogueScript, focusPosition.transform);
+                
+            }
+        }
+
+    }
+}
+
+
+===================
+File: ./Character/NPC/Passive/NPCDialogueProgresser.cs
+===================
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Character.NPC
+{
+    public class NPCDialogueProgresser : MonoBehaviour
+    {
+        public TransformScriptableDialogueStruct[] dialogueTransformArray;
+
+        public float distance = 1f;
+        public NPCDialogueController dialogueController;
+        private void Update()
+        {
+            foreach (var transformScriptableDialogueStruct in dialogueTransformArray)
+            {
+                if ((transform.position - transformScriptableDialogueStruct.target.position).magnitude < distance)
+                {
+                    dialogueController.dialogueScript = transformScriptableDialogueStruct.dialogueScript;
+                }
+            }
+        }
+
+    }
+}
+
+===================
+File: ./Character/NPC/Passive/NPCMovementController.cs
+===================
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Character.NPC
+{
+    public class NPCMovementController : MonoBehaviour
+    {
+        public Transform target;
+
+        public bool shouldUpdateRoute = false;
+
+        private NavMeshAgent navMeshAgent;
+
+        private bool shouldMove = false;
+        
+        private void Start()
+        {
+            if (target == null)
+            {
+                throw new Exception("NPC Movement controller target not set");
+
+            }
+            navMeshAgent = GetComponent<NavMeshAgent>();
+
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                shouldMove = true;
+            }
+        }
+
+        private void Update()
+        {
+            if (shouldMove)
+            {
+                if (navMeshAgent.destination == Vector3.zero)
+                {
+                    navMeshAgent.SetDestination(target.position);
+                }
+
+                if (shouldUpdateRoute)
+                {
+                    navMeshAgent.SetDestination(target.position);
+
+                }
+            }
+        }
+
+    }
+}
+
+===================
+File: ./Character/NPC/Passive/TransformScriptableDialogueStruct.cs
+===================
+using System;
+using UnityEngine;
+
+namespace Character.NPC
+{
+    [Serializable]
+    public struct TransformScriptableDialogueStruct
+    {
+        public Transform target;
+        public ScriptableObjectDialogue dialogueScript;
+    }
+}
+
+===================
+File: ./Character/NPC/ScriptableObjectDialogue.cs
+===================
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Character.NPC
+{
+    [CreateAssetMenu(fileName = "Dialogue", menuName = "ScriptableObjectDialogue", order = 1)]
+    public class ScriptableObjectDialogue : ScriptableObject
+    {
+        public string dialogueName;
+        public List<string> dialogue;
+    }
+}
+
+===================
+File: ./Character/NPC/StaminaController.cs
+===================
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Character.NPC
+{
+    public class StaminaController : MonoBehaviour
+    {
+        public float maxStamina = 100f;
+        private float currentStamina;
+        public float staminaRegenRate = 5f;
+        public Image staminaBar;
+
+        public float regenDelay = 1f;
+        private float regenTimer = 0f;
+
+        void Start()
+        {
+            currentStamina = maxStamina;
+            UpdateUI();
+        }
+
+        void Update()
+        {
+            if(regenTimer > 0)
+            {
+                regenTimer -= Time.deltaTime;
+            }
+            else
+            {
+                RegenerateStamina();
+            }
+
+            //staminaBar.fillAmount = currentStamina / maxStamina;
+        }
+
+        void UpdateUI()
+        {
+            if (staminaBar != null)
+                staminaBar.fillAmount = currentStamina / maxStamina;
+        }
+
+        void RegenerateStamina()
+        {
+            if (currentStamina < maxStamina)
+            {
+                currentStamina += staminaRegenRate * Time.deltaTime;
+                currentStamina = Mathf.Min(currentStamina, maxStamina);
+            }
+            UpdateUI();
+        }
+
+        public bool ConsumeStamina(float amount)
+        {
+            if (currentStamina >= amount)
+            {
+                currentStamina -= amount;
+
+                regenTimer = regenDelay;
+
+                UpdateUI();
+                return true;
+            }
+
+            return false;
+        }
+    }
+}
+
+===================
+File: ./Character/Player/Attack/Invulnerability.cs
+===================
+using UnityEngine;
+
+namespace Character.Player.Attack
+{
+
+    public class Invulnerability : MonoBehaviour
+    {
+        public bool canBeHurt = true;
+        private float timer = 0f;
+        private float duration = 0f;
+        private bool manualInvulnerable = false;
+
+        void Update()
+        {
+            if (manualInvulnerable) return;
+
+            if (!canBeHurt)
+            {
+                timer += Time.deltaTime;
+                if (timer >= duration)
+                    canBeHurt = true;
+            }
+        }
+
+        /*
+         *  activate i-frames for a certain duration(block and roll)
+         */
+        public void ActivateIFrames(float time)
+        {
+            manualInvulnerable = false;
+            canBeHurt = false;
+            duration = time;
+            timer = 0f;
+        }
+
+
+        public void SetInvulnerable(bool state)
+        {
+            manualInvulnerable = state;
+            canBeHurt = !state;
+            if (state)
+            {
+                timer = 0f;
+                duration = 0f;
+            }
+        }
+    }
+}
+
+
+===================
+File: ./Character/Player/Attack/ProceduralAttack.cs
+===================
+﻿using Character.NPC;
+using Character.Player.Movement;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Animations.Rigging;
+using UnityEngine.InputSystem;
+
+namespace Character.Player.Attack
+{
+    public class ProceduralAttack : MonoBehaviour
+    {
+        [Header("References")]
+        public ProceduralWalking walkingScript;
+        public Transform rightHandTarget;
+        public StaminaController staminaController;
+        public IKDecisionController ikDecision;
+
+        [Header("Weapon System (Socket)")]
+        public WeaponSystem weaponSystem;
+        //public Transform weaponSocket;      
+        //public GameObject weaponPrefab;  
+        //private Collider currentWeaponCollider; 
+
+        [Header("Attack Hand Settings")]
+        public Transform attackStartPos;
+        public Transform attackEndPos;
+        public float attackDuration = 0.3f;
+        public float windUpTime = 0.1f;
+        public float attackStaminaCost = 20f;
+        public float recoverTime = 0.25f;
+
+        [Header("audio")]
+        public AudioClip slashSFX;
+
+        public MultiAimConstraint spineAim;
+        public MultiPositionConstraint spinePos;
+
+        public AnimationCurve attackCurve;
+
+        private bool isAttacking = false;
+
+        void Start()
+        {
+            if (staminaController == null)
+            {
+                staminaController = GetComponent<StaminaController>();
+            }
+
+            //if (weaponPrefab != null && weaponSocket != null)
+            //{
+            //    GameObject spawnedWeapon = Instantiate(weaponPrefab, weaponSocket);
+
+            //    spawnedWeapon.transform.localPosition = Vector3.zero;
+            //    spawnedWeapon.transform.localRotation = Quaternion.identity;
+
+            //    currentWeaponCollider = spawnedWeapon.GetComponent<Collider>(); // Try to get collider from the root and enable when attacking
+
+            //    if (currentWeaponCollider == null)
+            //    {
+            //        currentWeaponCollider = spawnedWeapon.GetComponentInChildren<Collider>();
+            //    }
+
+            //    if (currentWeaponCollider != null)
+            //        currentWeaponCollider.enabled = false;
+            //}
+        }
+
+        void Update()
+        {
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
+            {
+                // Check stamina
+                if (staminaController != null)
+                {
+                    if (staminaController.ConsumeStamina(attackStaminaCost))
+                        StartCoroutine(ChargeAndSlash());
+                }
+                else
+                {
+                    Debug.Log("stamina not enough！");
+                }
+            }
+
+            if (Keyboard.current.tabKey.wasPressedThisFrame) { weaponSystem.NextWeapon(); }
+        }
+
+        /*
+         *  logic for charge and slash attack
+         *  5 steps: WindUp -> Charge(Hold) -> Slash -> Recover
+         */
+        IEnumerator ChargeAndSlash()
+        {
+            isAttacking = true;
+            if (ikDecision != null)
+            {
+                ikDecision.SetRight(IKDecisionController.IKState.Attack);
+                ikDecision.SetLeft(IKDecisionController.IKState.Attack);
+            }
+
+                if (walkingScript != null) walkingScript.enableArmSwing = false;
+
+            Vector3 initialPos = rightHandTarget.localPosition;// Save initial position and rotation for recovery
+            Quaternion initialRot = rightHandTarget.localRotation;
+
+            // 1. Wind Up 
+            float timer = 0f;
+            while (timer < windUpTime)
+            {
+                timer += Time.deltaTime;
+                float t = timer / windUpTime;
+
+                rightHandTarget.localPosition = Vector3.Lerp(initialPos, attackStartPos.localPosition, t);//use Lerp for position and Slerp for rotation
+                rightHandTarget.localRotation = Quaternion.Slerp(initialRot, attackStartPos.localRotation, t);
+                yield return null;
+            }
+
+            // Spine lean
+            float spineTimer = 0f;
+            float spineLeanTime = 0.1f; 
+            while (spineTimer < spineLeanTime)
+            {
+                spineTimer += Time.deltaTime;
+                float t = spineTimer / spineLeanTime;
+                spineAim.weight = Mathf.Lerp(0f, 1f, t);
+                spinePos.weight = Mathf.Lerp(0f, 1f, t);
+                yield return null;
+            }
+
+            // 2. Charge
+            while (Mouse.current.leftButton.isPressed)
+            {
+                rightHandTarget.localPosition = attackStartPos.localPosition;
+                rightHandTarget.localRotation = attackStartPos.localRotation;
+                
+                float shakeIntensity = 0.01f;
+                float shakeSpeed = 20f;
+                float x = (Mathf.PerlinNoise(Time.time * shakeSpeed, 0f) - 0.5f) * 2f;// Perlin noise for smooth random shake
+                float y = (Mathf.PerlinNoise(0f, Time.time * shakeSpeed) - 0.5f) * 2f;
+                rightHandTarget.localPosition += new Vector3(x, y, 0f) * shakeIntensity;
+
+                yield return null;
+            }
+
+
+            // 3. Slash 
+            if (weaponSystem.CurrentWeaponCollider != null) weaponSystem.CurrentWeaponCollider.enabled = true;// Enable weapon collider during attack
+
+            timer = 0f;
+            while (timer < attackDuration)
+            {
+                timer += Time.deltaTime;
+                float t = timer / attackDuration;
+                float curveT = (attackCurve != null && attackCurve.length > 0) ? attackCurve.Evaluate(t) : t;
+
+                rightHandTarget.localPosition = Vector3.Lerp(attackStartPos.localPosition, attackEndPos.localPosition, curveT);//use Lerp and animation curve for smooth slash
+                rightHandTarget.localRotation = Quaternion.Slerp(attackStartPos.localRotation, attackEndPos.localRotation, curveT);
+                yield return null;
+            }
+
+            if (weaponSystem.CurrentWeaponCollider != null) weaponSystem.CurrentWeaponCollider.enabled = false;
+
+            if (slashSFX != null)
+            {
+                AudioManager.Instance.PlaySFX(slashSFX);
+            }
+
+
+                // 4. Recover
+                timer = 0f;
+            while (timer < recoverTime)
+            {
+                timer += Time.deltaTime;
+                float t = timer / recoverTime;
+
+                rightHandTarget.localPosition = Vector3.Lerp(attackEndPos.localPosition, initialPos, t);
+                rightHandTarget.localRotation = Quaternion.Slerp(attackEndPos.localRotation, initialRot, t);
+
+                yield return null;
+            }
+
+            spineTimer = 0f;
+            while (spineTimer < spineLeanTime)
+            {
+                spineTimer += Time.deltaTime;
+                float t = spineTimer / spineLeanTime;
+                spineAim.weight = Mathf.Lerp(1f, 0f, t);
+                spinePos.weight = Mathf.Lerp(1f, 0f, t);
+                yield return null;
+            }
+
+
+            // 5. Finish
+            if (walkingScript != null) walkingScript.enableArmSwing = true;
+            if (ikDecision != null)
+            {
+                ikDecision.SetRight(IKDecisionController.IKState.Swing);
+                ikDecision.SetLeft(IKDecisionController.IKState.Swing);// Reset IK state to swing
+            }
+                isAttacking = false;
+        }
+    }
+}
+
+===================
+File: ./Character/Player/Attack/WeaponDamage.cs
+===================
+﻿using Character;
+using Character.NPC;
+using Character.NPC.Enemy;
+using UnityEngine;
+using Character.Player.Data.Stats;
+
+namespace Character.Player.Attack
+{
+    public class WeaponDamage : MonoBehaviour
+    {
+        //defina weapon damage as slash damage
+        public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
+        public DamageType damageType = DamageType.Slash;
+
+        public float baseDamage = 20f;
+        public string targetTag = "Enemy"; // Tag of the target to apply damage to
+
+        public bool isPlayerWeapon;
+        public bool showDebug = true;
+
+        [Header("Audio")]
+        public AudioClip hitSFX;
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag(targetTag))
+            {
+                var healthScript = other.GetComponent<HealthController>(); 
+
+                if (healthScript != null)
+                {
+                    float totalDamage = baseDamage;
+
+                    // If the weapon belongs to the player, factor in player stats
+                    if (isPlayerWeapon && PlayerStatsHandler.instance != null)
+                    {
+                        totalDamage += PlayerStatsHandler.instance.damage;
+                    }
+                    healthScript.TakeDamage(totalDamage, (HealthController.DamageType)damageType);
+
+                    if (hitSFX != null)
+                    {
+                        AudioSource.PlayClipAtPoint(hitSFX, transform.position);
+                    }
+
+                    if (showDebug) Debug.Log($"hit {other.name}, damage: {baseDamage} ");
+                }
+            }
+        }
+    }
+}
+
+
+===================
+File: ./Character/Player/Attack/WeaponSystem.cs
+===================
+using UnityEngine;
+
+public class WeaponSystem : MonoBehaviour
+{
+    public Transform weaponSocket;
+    public GameObject[] weaponPrefabs;
+
+    private GameObject currentWeapon;
+    private int currentIndex = 0;
+
+    public Collider CurrentWeaponCollider { get; private set; }
+
+    void Start()
+    {
+        EquipWeapon(0);
+    }
+
+    public void EquipWeapon(int index)
+    {
+        if (index < 0 || index >= weaponPrefabs.Length) return;
+
+        // Destroy old weapon
+        if (currentWeapon != null)
+            Destroy(currentWeapon);
+
+        // Spawn new weapon
+        currentWeapon = Instantiate(weaponPrefabs[index], weaponSocket);
+        currentWeapon.transform.localPosition = Vector3.zero;
+        currentWeapon.transform.localRotation = Quaternion.identity;
+
+        // Cache collider
+        CurrentWeaponCollider = currentWeapon.GetComponentInChildren<Collider>();
+        if (CurrentWeaponCollider != null)
+            CurrentWeaponCollider.enabled = false;
+
+        currentIndex = index;
+    }
+
+    public void NextWeapon()
+    {
+        int next = (currentIndex + 1) % weaponPrefabs.Length;
+        EquipWeapon(next);
+    }
+}
+
+
+===================
+File: ./Character/Player/Data/Skills/PlayerSkillDataStruct.cs
+===================
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Character.Player.Data.Skills
+{
+    
+    [Serializable]
+    public struct PlayerSkillDataStruct
+    {
+        public string skill;
+        public int level;
+    }
+}
+
+===================
+File: ./Character/Player/Data/Skills/PlayerSkillsDataStruct.cs
+===================
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Character.Player.Data.Skills
+
+{
+
+    /**
+     * A data structure representing what information about the player is persistent
+     */
+    [Serializable]
+    public struct PlayerSkillsDataStruct
+    {
+        public List<PlayerSkillDataStruct> skills;
+        public int pollen;
+        public int level;
+    }
+    
+}
+
+===================
+File: ./Character/Player/Data/Skills/ScriptableObjectSkillRepresentation.cs
+===================
+using UnityEngine;
+
+namespace Character.Player.Data.Skills
+{
+    /**
+     * Represents a skill, its effect on stats and visual representation
+     * Vigor, Fortitude, Might, Agility, Witchcraft, Willpower, Faith, Luck
+     */
+    
+    [CreateAssetMenu(fileName = "Data", menuName = "ScriptableObjects/ScriptableObjectSkillRepresentation", order = 1)]
+    public class ScriptableObjectSkillRepresentation : ScriptableObject
+    {
+        public string name;
+        public float healthMultiple, staminaMultiple, manaMultiple, damage, magicDef, slashDef, pierceDef, bluntDef;
+    }
+}
+
+===================
+File: ./Character/Player/Data/Skills/SkillGUIStruct.cs
+===================
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine.UI;
+
+namespace Character.Player.Data.Skills
+{
+    [Serializable]
+    public struct SkillGUIStruct
+    {
+        public int length;
+        public List<ScriptableObjectSkillRepresentation> SkillRepresentationList;
+        public List<TMP_Text> SkillTextList;
+        public List<TMP_Text> SkillLevelTextList;
+        // public List<Button> SkillLevelButtonList;
+    }
+}
+
+===================
+File: ./Character/Player/Data/Skills/SkillRepresentationHandler.cs
+===================
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+
+namespace Character.Player.Data.Skills
+{
+
+    public class SkillRepresentationHandler : MonoBehaviour
+    {
+        [SerializeField]
+        private SkillGUIStruct skillGUIStruct;
+
+        public static SkillRepresentationHandler instance;
+        
+
+
+        public List<ScriptableObjectSkillRepresentation> getSkills()
+        {
+            return skillGUIStruct.SkillRepresentationList;
+        }
+        
+        
+        
+
+        public void PopulateSkillGUI(PlayerSkillsDataStruct playerSkillsDataStruct)
+        {
+            
+            for (int i = 0; i < skillGUIStruct.length; i++)
+            {
+                int level = playerSkillsDataStruct.skills.Find(data =>
+                    data.skill == skillGUIStruct.SkillRepresentationList[i].name).level; 
+                skillGUIStruct.SkillTextList[i].text = skillGUIStruct.SkillRepresentationList[i].name;
+                skillGUIStruct.SkillLevelTextList[i].text = $"{level}";
+            }
+        }
+
+       
+
+        public void Awake()
+        {
+
+            if (instance == null)
+            {
+                DontDestroyOnLoad(this);
+                instance = this;
+            }
+            else
+            {
+                Debug.LogWarning($"Multiple SkillRepresentationSerializationCallback detected! {name}");
+                Destroy(this);
+                
+            }
+        }
+        
+        
+    }
+}
+
+===================
+File: ./Character/Player/Data/Stats/PlayerStatsHandler.cs
+===================
+using System.Collections.Generic;
+using Character.Player.Data.Skills;
+using TMPro;
+using UnityEngine;
+
+namespace Character.Player.Data.Stats
+{
+    public class PlayerStatsHandler : MonoBehaviour
+    {
+        public float health, stamina, mana, magicDef, slashDef, pierceDef, bluntDef, damage;
+        public TMP_Text healthText, staminaText, manaText, magicDefText, slashDefText, pierceDefText, bluntDefText, damageText;
+
+        public static PlayerStatsHandler instance;
+
+        public void Awake()
+        {
+
+            if (instance == null)
+            {
+                DontDestroyOnLoad(this);
+                instance = this;
+            }
+            else
+            {
+                Debug.LogWarning($"Multiple PlayerStatsHandler detected! {name}");
+                Destroy(this);
+                
+            }
+        }
+
+        public void PopulateStatsGUI(List<ScriptableObjectSkillRepresentation> skillRepresentations, 
+            List<PlayerSkillDataStruct> playerSkillData)
+        {
+            health = 0;
+            stamina = 0;
+            mana = 0;
+            magicDef = 0;
+            slashDef = 0;
+            pierceDef = 0;
+            bluntDef = 0;
+            damage = 0;
+            foreach (var playerSkillDataStruct in playerSkillData)
+            {
+                ScriptableObjectSkillRepresentation skillRepresentation =
+                    skillRepresentations.Find(representation => representation.name == playerSkillDataStruct.skill);
+
+                health += playerSkillDataStruct.level * skillRepresentation.healthMultiple;
+                stamina += playerSkillDataStruct.level * skillRepresentation.staminaMultiple;
+                mana += playerSkillDataStruct.level * skillRepresentation.manaMultiple;
+                magicDef += playerSkillDataStruct.level * skillRepresentation.magicDef;
+                slashDef += playerSkillDataStruct.level * skillRepresentation.slashDef;
+                pierceDef += playerSkillDataStruct.level * skillRepresentation.pierceDef;
+                bluntDef += playerSkillDataStruct.level * skillRepresentation.bluntDef;
+                damage += playerSkillDataStruct.level * skillRepresentation.damage;
+            }
+
+            healthText.text = $"health: {health}";
+            staminaText.text = $"stamina: {stamina}";
+            manaText.text = $"mana: {mana}";
+            magicDefText.text = $"magicDef: {magicDef}";
+            slashDefText.text = $"slashDef: {slashDef}";
+            pierceDefText.text = $"pierceDef: {pierceDef}";
+            bluntDefText.text = $"bluntDef: {bluntDef}";
+            damageText.text = $"damage: {damage}";
+        }
+    }
+}
+
+===================
+File: ./Character/Player/IKDecisionController.cs
+===================
+﻿using UnityEngine;
+
+public class IKDecisionController : MonoBehaviour
+{
+    [System.Serializable]
+    public class HandIK
+    {
+        public Transform finalTarget;
+        public Transform swingTarget;
+        public Transform blockTarget;
+        public Transform attackTarget;
+        public Transform spellTarget;
+
+        [Range(0, 1)] public float swingWeight;
+        [Range(0, 1)] public float blockWeight;
+        [Range(0, 1)] public float attackWeight;
+        [Range(0, 1)] public float spellWeight;
+    }
+
+    public HandIK rightHand;
+    public HandIK leftHand;
+
+
+
+    void LateUpdate()
+    {
+        UpdateHand(rightHand);
+        UpdateHand(leftHand);
+    }
+
+    void UpdateHand(HandIK hand)
+    {
+        if (hand.finalTarget == null) return;
+
+        float total = hand.swingWeight + hand.blockWeight + hand.attackWeight + hand.spellWeight;
+        if (total < 0.001f) return;
+
+        float sw = hand.swingWeight / total;
+        float bw = hand.blockWeight / total;
+        float aw = hand.attackWeight / total;
+        float spw = hand.spellWeight / total;
+
+        hand.finalTarget.localPosition =
+            hand.swingTarget.localPosition * sw +
+            hand.blockTarget.localPosition * bw +
+            hand.attackTarget.localPosition * aw + 
+            hand.spellTarget.localPosition * spw;
+
+        Quaternion blendSB = Quaternion.Slerp(
+            hand.swingTarget.localRotation,
+            hand.blockTarget.localRotation,
+            bw
+        );
+
+        Quaternion blendSBA = Quaternion.Slerp(
+            blendSB,
+            hand.attackTarget.localRotation,
+            aw
+        );
+
+        hand.finalTarget.localRotation = Quaternion.Slerp(
+            blendSBA,
+            hand.spellTarget.localRotation,
+            spw
+        );
+
+    }
+
+    public enum IKState { Swing, Block, Attack, Spell }
+
+    public void SetRight(IKState s) => SetHand(rightHand, s);
+    public void SetLeft(IKState s) => SetHand(leftHand, s);
+
+    private void SetHand(HandIK hand, IKState s)
+    {
+        if (hand == null) return;
+        hand.swingWeight = (s == IKState.Swing) ? 1f : 0f;
+        hand.blockWeight = (s == IKState.Block) ? 1f : 0f;
+        hand.attackWeight = (s == IKState.Attack) ? 1f : 0f;
+        hand.spellWeight = (s == IKState.Spell) ? 1f : 0f;
+    }
+
+}
+
+
+===================
+File: ./Character/Player/Movement/FixHandPosition.cs
+===================
+using UnityEngine;
+
+public class FixHandPosition : MonoBehaviour
+{
+    void LateUpdate()
+    {
+        transform.localPosition = Vector3.zero;
+    }
+}
+
+
+===================
+File: ./Character/Player/Movement/ProceduralBlock.cs
+===================
+using Character.NPC;
+using Character.Player.Attack;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Character.Player.Movement
+{
+    public class ProceduralBlock : MonoBehaviour
+    {
+        [Header("References")]
+        public ProceduralWalking walkingScript;
+        public Transform leftHandTarget;
+        public Transform rightHandTarget;
+        public IKDecisionController ikDecision;
+        private Invulnerability inv;
+
+        [Header("Settings")]
+        public Transform rightBlockPos;
+        public Transform leftBlockPos;
+
+        private Coroutine blockRoutine;
+
+        private void Awake()
+        {
+            inv = GetComponent<Invulnerability>();
+        }
+
+        /*
+         * Handle input for blocking
+         */
+        void Update()
+        {
+
+            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame )
+            {
+
+                if(blockRoutine == null)
+                   blockRoutine = StartCoroutine(BlockRoutine());
+
+                if (inv != null) inv.SetInvulnerable(true);
+
+                if (ikDecision != null)
+                {
+                    ikDecision.SetRight(IKDecisionController.IKState.Block);
+                    ikDecision.SetLeft(IKDecisionController.IKState.Block);
+                }
+            }
+
+            if (Mouse.current != null && Mouse.current.rightButton.wasReleasedThisFrame)
+            {
+                if(blockRoutine != null)
+                {
+                    StopCoroutine(blockRoutine);
+
+                    if (inv != null) inv.SetInvulnerable(false);
+
+                    if (ikDecision != null)
+                    {
+                        ikDecision.SetRight(IKDecisionController.IKState.Swing);
+                        ikDecision.SetLeft(IKDecisionController.IKState.Swing);
+                    }
+                        blockRoutine = null;
+                }
+            }
+        }
+
+
+        /*
+         * update hand positions while blocking instantly
+         * 
+         */
+        IEnumerator BlockRoutine()
+        {
+            
+            while (Mouse.current.rightButton.isPressed)
+            {
+                rightHandTarget.localPosition = rightBlockPos.localPosition;
+                rightHandTarget.localRotation = rightBlockPos.localRotation;
+
+                leftHandTarget.localPosition = leftBlockPos.localPosition;
+                leftHandTarget.localRotation = leftBlockPos.localRotation;
+
+
+                yield return null; // Wait for next frame
+            }
+
+
+
+            blockRoutine = null;
+        }
+    }
+
+}
+
+
+===================
+File: ./Character/Player/Movement/ProceduralRoll.cs
+===================
+﻿using Character.NPC;
+using NUnit;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Character.Player.Attack;
+
+namespace Character.Player.Movement
+{
+    public class ProceduralRoll : MonoBehaviour
+    {
+        [Header("Roll Settings")]
+        public float rollDistance = 5f;
+        public float rollDuration = 0.5f;
+        public float invulnerableDuration = 0.3f;
+        public float rollSpeed = 20f;
+        public float rollDrag = 2f;
+        public float rollForece = 10f;
+        public AnimationCurve rollCurve;
+        public float rollStaminaCost = 20f;
+
+        public bool isRolling = false;
+        public bool canBeHurt = true;
+
+        [Header("References")]
+        public CharacterController controller;
+        public Transform rollPivot;
+        private Invulnerability inv;
+        public StaminaController staminaController;
+
+
+        [Header("Body Parts")]
+        public Transform spine;
+        public Transform leftArm;
+        public Transform rightArm;
+        public Transform leftLeg;
+        public Transform rightLeg;
+
+        [Header("Audio")]
+        public AudioClip rollSFX;
+
+
+        void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+
+            inv = GetComponent<Invulnerability>();
+
+            staminaController = GetComponent<StaminaController>();
+        }
+
+
+        void Update()
+        {
+            if (isRolling) return;
+
+            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+
+                if (staminaController != null)
+                {
+                    if (staminaController.ConsumeStamina(rollStaminaCost))
+                        StartCoroutine(Roll());
+                }
+                else
+                {
+                    Debug.Log("stamina not enough！");
+                }
+            }
+
+        }
+
+        /*
+         * perform a roll in the input direction:
+         * - applies i-frames
+         * - computes roll direction
+         * - moves character over time according to roll curve
+         * - rotates roll pivot 360° using linear interpolation
+         */
+        IEnumerator Roll()
+        {
+            // mark as rolling & activate i-frames
+            isRolling = true;
+            inv.ActivateIFrames(invulnerableDuration);
+
+            if (rollSFX != null)
+            {
+                AudioSource.PlayClipAtPoint(rollSFX, transform.position);
+            }
+
+                // determine roll direction based on input
+                Vector3 rollDir = GetInputDirection();
+            transform.rotation = Quaternion.LookRotation(rollDir);
+
+            float timer = 0f;
+
+            while (timer < rollDuration)
+            {
+                // normalized time t
+                float t = timer / rollDuration;
+                float speed = rollCurve.Evaluate(t) * rollSpeed;
+
+                // move character formula: distance = direction * speed * time
+                controller.Move(rollDir * speed * Time.deltaTime);
+
+                // rotate 360° over the duration of the roll using linear interpolation
+                float rollAngle = Mathf.Lerp(0f, 360f, t);
+                rollPivot.localRotation = Quaternion.Euler(rollAngle, 0f, 0f);
+
+                // increment timer
+                timer += Time.deltaTime;
+                yield return null;
+            }
+
+            // reset roll pivot rotation and exit roll state
+            rollPivot.localRotation = Quaternion.identity;
+            isRolling = false;
+        }
+
+
+        /*
+         * compute player direction based on WASD input
+         * projected onto camera plane
+         */
+
+        private Vector3 GetInputDirection()
+        {
+            // get normalized move input vector
+            Vector2 moveInput = Vector2.zero;
+
+            if (Keyboard.current != null)
+            {
+                // x = horizontal input (-1 = A/ 1 = D)
+                float x = Keyboard.current.dKey.isPressed ? 1f : Keyboard.current.aKey.isPressed ? -1f : 0f;
+                // y = vertical input (-1 = W/ 1 = S)
+                float y = Keyboard.current.wKey.isPressed ? 1f : Keyboard.current.sKey.isPressed ? -1f : 0f;
+                moveInput = new Vector2(x, y).normalized;
+            }
+
+            // if no direction input, roll forward
+            if (moveInput.sqrMagnitude < 0.1f)
+                return transform.forward;
+
+            // project input onto camera plane
+            Vector3 forward = Camera.main.transform.forward;
+            Vector3 right = Camera.main.transform.right;
+
+            // flatten vectors to horizontal plane
+            forward.y = 0f;
+            right.y = 0f;
+
+            forward.Normalize();
+            right.Normalize();
+
+            // Final Direction: dir = forward * inputY + right * inputX
+            return (forward * moveInput.y + right * moveInput.x).normalized;
+
+        }
+
+    }
+}
+
+
+===================
+File: ./Character/Player/Movement/ProceduralWalking.cs
+===================
+﻿using System.Collections;
+using System.Runtime.CompilerServices;
+using Cinemachine.Utility;
+using UnityEngine;
+using UnityEngine.AI;
+
+
+namespace Character.Player.Movement
+{
+    public class ProceduralWalking : MonoBehaviour
+    {
+        // Foot IK
+        public Transform leftFootTarget;
+        public Transform rightFootTarget;
+
+        public float stepLength = 0.5f; // Step parameters
+        public float stepHeight = 0.3f;
+        public float stepSpeed = 8.0f;
+        public float stepOvershoot = 0.3f;
+
+        private Vector3 leftFootPos;
+        private Vector3 rightFootPos;
+
+        public LayerMask groundLayer;
+
+        private Vector3 lastBodyPos;
+        private Vector3 bodyVelocity;
+        private bool isLeftFootStepping = false;
+        private bool isRightFootStepping = false;
+
+        private NavMeshAgent navAgent;
+
+        // Arm IK
+        public Transform leftHandSwingTarget;
+        public Transform rightHandSwingTarget;
+
+        public Transform leftPosBack;
+        public Transform leftPosFront;
+
+        public Transform rightPosFront;
+        public Transform rightPosBack;
+
+        public AnimationCurve swingCurve;
+
+        // Enable or disable arm swinging
+        public bool enableArmSwing = true;
+
+        [Header("Audio")]
+        public AudioClip LstepSound;
+        public AudioClip RstepSound;
+
+        void Start()
+        {
+            // Initialize foot positions both for player and enemy AI
+            leftFootPos = GetGroundPos(leftFootTarget.position);
+            rightFootPos = GetGroundPos(rightFootTarget.position);
+
+            lastBodyPos = transform.position;
+
+            leftFootTarget.position = leftFootPos;
+            rightFootTarget.position = rightFootPos;
+
+            // Get NavMeshAgent for enemy AI
+            navAgent = GetComponent<NavMeshAgent>();
+        }
+
+        /*
+         * update foot positions based on bodyvelocity
+         * 
+         */
+        void Update()
+        {
+            // formula: v = (p2 - p1) / dt
+            bodyVelocity = (transform.position - lastBodyPos) / Time.deltaTime;
+
+            lastBodyPos = transform.position;
+
+            Vector3 leftIdealPos = GetGroundPos(transform.position + (-transform.right * 0.1f) + (bodyVelocity * 0.1f));
+            Vector3 rightIdealPos = GetGroundPos(transform.position + (transform.right * 0.1f) + (bodyVelocity * 0.1f));
+
+            if (leftIdealPos.IsNaN() || rightIdealPos.IsNaN())
+            {
+               // Debug.Log("Not on ground");
+                return;
+            }
+
+            // Adjust step speed based on NavMeshAgent velocity for enemy AI
+            if (navAgent != null && navAgent.velocity.magnitude > 0.1f)
+            {
+                stepSpeed = bodyVelocity.magnitude / stepLength * 2.0f;
+            }
+
+            ///
+            /// in case both foot are on the ground/in the air!!!
+            /// 
+            if (!isLeftFootStepping && !isRightFootStepping && Vector3.Distance(leftIdealPos, leftFootPos) > stepLength)
+            {
+                isLeftFootStepping = true;
+                leftFootPos = leftIdealPos + (bodyVelocity.normalized * stepOvershoot);
+                StartCoroutine(MoveFoot(leftFootPos, true));
+            }
+            else if (!isRightFootStepping && !isLeftFootStepping &&
+                     Vector3.Distance(rightIdealPos, rightFootPos) > stepLength)
+            {
+                isRightFootStepping = true;
+                rightFootPos = rightIdealPos + (bodyVelocity.normalized * stepOvershoot);
+                StartCoroutine(MoveFoot(rightFootPos, false));
+            }
+        }
+
+        /*
+         * 
+         * raycast down to find ground position
+         */
+        Vector3 GetGroundPos(Vector3 origin)
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(origin + Vector3.up * 0.5f, Vector3.down, out hit, 10.0f, groundLayer))
+            {
+                return hit.point;
+            }
+
+            return origin;
+
+
+        }
+
+        /*
+         * move foot to target position over time
+         * applies sinusoidal vertical offset for stepping arc
+         * synchronizes arm swing
+         */
+        IEnumerator MoveFoot(Vector3 targetPos, bool isLeftFoot)
+        {
+            if (isLeftFoot) isLeftFootStepping = true;
+            else isRightFootStepping = true;
+
+            Vector3 startPos = isLeftFoot ? leftFootTarget.position : rightFootTarget.position;
+            float t = 0f;
+
+            while (t < 1)
+
+            {
+                t += Time.deltaTime * stepSpeed;
+                float fraction = Mathf.Clamp01(t);
+
+                // foot position interpolation with vertical arc
+                Vector3 currentPos = Vector3.Lerp(startPos, targetPos, fraction);
+                currentPos.y += Mathf.Sin(fraction * Mathf.PI) * stepHeight;
+
+                if (isLeftFoot)
+                    leftFootTarget.position = currentPos;
+                else
+                    rightFootTarget.position = currentPos;
+
+                /*
+                 * Arm Logic here to sync with foot movement!!!
+                 */
+
+                if (enableArmSwing)
+                {
+                    //hands swing
+                    float armT = t;
+                    if (swingCurve != null)
+                    {
+                        armT = swingCurve.Evaluate(t);
+                    }
+
+                    if (isLeftFoot)
+                    {
+                        MoveArm(rightHandSwingTarget, rightPosBack, rightPosFront, armT);
+                        MoveArm(leftHandSwingTarget, leftPosFront, leftPosBack, armT);
+                    }
+                    else
+                    {
+                        MoveArm(leftHandSwingTarget, leftPosBack, leftPosFront, armT);
+                        MoveArm(rightHandSwingTarget, rightPosFront, rightPosBack, armT);
+                    }
+                }
+
+                yield return null;
+            }
+
+            // finalize foot position
+            if (isLeftFoot)
+            {
+                leftFootTarget.position = targetPos;
+                isLeftFootStepping = false;
+            }
+
+            else
+            {
+                rightFootTarget.position = targetPos;
+                isRightFootStepping = false;
+            }
+
+            PlayFootstepSound(isLeftFoot);
+
+        }
+
+        /*
+         * move arm IK target between two positions based on t (0 to 1)
+         */
+        void MoveArm(Transform handIKTarget, Transform posA, Transform posB, float t)
+        {
+            if (handIKTarget != null && posA != null && posB != null)
+            {
+                handIKTarget.position = Vector3.Lerp(posA.position, posB.position, t);
+                handIKTarget.rotation = Quaternion.Slerp(posA.rotation, posB.rotation, t);
+            }
+        }
+
+        void PlayFootstepSound(bool isLeftFoot)
+        {
+            AudioClip clip = isLeftFoot ? LstepSound : RstepSound;
+            if (clip == null) return;
+
+            AudioManager.Instance.PlaySFX(clip);
+        }
+
+    }
+}
+
+===================
+File: ./Character/Player/Movement/TransformWatcher.cs
+===================
+using UnityEngine;
+
+public class TransformWatcher : MonoBehaviour
+{
+    Vector3 lastPos;
+    Quaternion lastRot;
+
+    void LateUpdate()
+    {
+        if (transform.position != lastPos || transform.rotation != lastRot)
+        {
+            Debug.LogError($"[TransformWatcher] {name} changed!\n" + StackTraceUtility.ExtractStackTrace());
+            lastPos = transform.position;
+            lastRot = transform.rotation;
+        }
+    }
+}
+
+
+===================
+File: ./Character/Player/PlayerManager.cs
+===================
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using Character.Player.Data;
+using Character.Player.Data.Skills;
+using Character.Player.Data.Stats;
+using TMPro;
+using UnityEngine;
+
+namespace Character.Player
+{
+    /**
+     * Represents the in-game state of the player
+     */
+    public class PlayerManager : MonoBehaviour
+    {
+        private static string path;
+        private PlayerSkillsDataStruct playerDataStruct;
+
+        public static PlayerManager instance;
+
+        public TMP_Text pollenText;
+        
+        public TMP_Text currentLevelText, currentPollenText, reqPollenText;
+
+        private const int BASE_POLLEN = 100;
+
+        
+        private void Start()
+        {
+            path = Application.persistentDataPath + "/playerData.json";
+            Debug.Log(path);
+            if (instance == null)
+            {
+                instance = this;
+            }
+            else
+            {
+                Debug.LogWarning("Multiple PlayerManager detected!");
+                Destroy(this);
+            }
+            
+            
+            if (File.Exists(path))
+            {
+               // JsonUtility.FromJsonOverwrite(File.ReadAllText(path), playerData);
+               playerDataStruct = (PlayerSkillsDataStruct) JsonUtility.FromJson(File.ReadAllText(path), typeof(PlayerSkillsDataStruct));
+            }
+            else
+            {
+                Debug.Log("new playerdata dictionary made");
+                playerDataStruct.skills = new List<PlayerSkillDataStruct>();
+                playerDataStruct.level = 0;//default level
+                playerDataStruct.pollen = 0;//default pollen
+            }
+
+            if (SkillRepresentationHandler.instance == null)
+            {
+                Debug.LogError("Skill representation instance not made!");
+            }
+            foreach (var skill in 
+                     SkillRepresentationHandler.instance.getSkills())
+            {
+                if (!playerDataStruct.skills.Exists(data => data.skill == skill.name))
+                {
+                    PlayerSkillDataStruct newSkillDataStruct;
+                    newSkillDataStruct.skill = skill.name;
+                    newSkillDataStruct.level = 0;
+                    playerDataStruct.skills.Add(newSkillDataStruct);
+                }
+            }
+
+            playerDataStruct.pollen += BASE_POLLEN;
+            UpdateGUI();
+        }
+
+        private int CalculateRequiredPollen(int level)
+        {
+            return BASE_POLLEN * (level+1);
+        }
+        
+        
+        
+        public void HandleUpgradeButtonAttempt(string skill)
+        {
+            Debug.Log("Button click");
+            int reqPollen = CalculateRequiredPollen(playerDataStruct.level);
+
+            if (playerDataStruct.pollen >= reqPollen)
+            {
+                playerDataStruct.pollen -= reqPollen;
+                PlayerSkillDataStruct matchingSkill = playerDataStruct.skills.Find(data => data.skill == skill);
+                int matchingSkillIndex = playerDataStruct.skills.FindIndex(data => data.skill == skill);
+                matchingSkill.level++;
+                playerDataStruct.skills[matchingSkillIndex] = matchingSkill;
+                playerDataStruct.level++;
+                SaveData();
+            }
+            
+            UpdateGUI();
+        }
+
+        private void UpdateGUI()
+        {
+            pollenText.text = $"pollen: {playerDataStruct.pollen}";
+            SkillRepresentationHandler.instance.PopulateSkillGUI(playerDataStruct);
+
+            currentLevelText.text = $"{playerDataStruct.level}";
+            currentPollenText.text = $"Current Pollen: {playerDataStruct.pollen}";
+            reqPollenText.text = $"Req. Pollen: {CalculateRequiredPollen(playerDataStruct.level)}";
+            PlayerStatsHandler.instance.PopulateStatsGUI(SkillRepresentationHandler.instance.getSkills(), playerDataStruct.skills);
+        }
+        
+
+        // public int GetStats(ScriptableObjectSkillRepresentation skill)
+        // {
+        //     foreach (var playerDataSkill in playerData.skills)
+        //     {
+        //         if (playerDataSkill.Key.name == (skill.name))
+        //         {
+        //             return playerDataSkill.Value;
+        //         }
+        //     }   
+        //     Debug.LogError("Should have found a matching skill");
+        //     return 0;
+        // }
+
+        private void SaveData()
+        {
+            File.WriteAllText(path, JsonUtility.ToJson(playerDataStruct));
+            
+        }
+
+        private void OnApplicationQuit()
+        {
+            SaveData();
+        }
+
+        public void AddPollen(int amount)
+        {
+            playerDataStruct.pollen += amount;
+            UpdateGUI();
+            SaveData();
+        }
+
+    }
+}
+
+===================
+File: ./Character/Player/Spell/Fireball.cs
+===================
+using Character.NPC;
+using UnityEngine;
+using Character.Player.Data.Stats;
+public class Fireball : MonoBehaviour
+{
+    public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
+    public DamageType damageType = DamageType.Magic;
+
+    private float _damage;
+    private GameObject _effect;
+    private GameObject _owner;
+    private string _targetTag;
+
+    [Header("audio")]
+    public AudioClip fireballSFX;
+
+
+
+    public void Initialize(float damage, GameObject effect, GameObject owner, string targetTag, DamageType type = DamageType.Magic)
+    {
+        _damage = damage;
+        _effect = effect;
+        _owner = owner;
+        _targetTag = targetTag;
+        damageType = type;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log($"Fireball collided with: {collision.gameObject.name}, root: {collision.transform.root.name}");
+        if (collision.gameObject == _owner) return;
+
+        if (collision.gameObject.CompareTag(_targetTag))
+        {
+            var health = collision.gameObject.GetComponentInParent<HealthController>();
+            if (health != null)
+            {
+                health.TakeDamage(_damage, (HealthController.DamageType)damageType);
+            }
+        }
+
+        //DrawDebugLine(collision);
+        Explode();
+    }
+
+    /*
+     *  Test
+     */
+    //private void DrawDebugLine(Collision collision)
+    //{
+
+    //    Debug.DrawLine(transform.position, collision.contacts[0].point, Color.red, 2f);
+    //    Debug.Log($"Fireball hit point: {collision.contacts[0].point}");
+    //}
+
+    private void Explode()
+    {
+        if (fireballSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(fireballSFX, transform.position);
+        }
+            if (_effect != null)
+            Instantiate(_effect, transform.position, Quaternion.identity);
+
+        Destroy(gameObject);
+    }
+}
+
+
+===================
+File: ./Character/Player/Spell/ProceduralCast.cs
+===================
+﻿using Character.NPC;
+using Character.Player.Movement;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class ProceduralCast : MonoBehaviour
+{
+    [Header("References")]
+    public Transform leftHandTarget;
+    public Transform leftSpellPos;
+    public IKDecisionController ikDecision;
+
+    [Header("Spell Settings")]
+    [Header("Spell Settings")]
+    public SpellAbility[] spells; 
+    public int startSpellIndex = 0;
+    public Transform spellCastPoint;
+
+    [Header("Audio")]
+    public AudioClip spellCastSFX;
+
+    private Coroutine spellRoutine;
+
+    private int _spellIndex = 0;
+    private SpellAbility EquippedSpell => (spells != null && spells.Length > 0)
+        ? spells[Mathf.Clamp(_spellIndex, 0, spells.Length - 1)]
+        : null;
+
+    private void Awake()
+    {
+        _spellIndex = Mathf.Clamp(startSpellIndex, 0, (spells?.Length ?? 1) - 1);
+        LogEquipped();
+    }
+    void Update()
+    {
+        if (Keyboard.current?.qKey.wasPressedThisFrame == true)
+        {
+            CycleSpell(+1);
+        }
+
+        if (Keyboard.current?.cKey.wasPressedThisFrame == true && spellRoutine == null)
+        {
+            spellRoutine = StartCoroutine(SpellSequence());
+        }
+    }
+    private void CycleSpell(int dir)
+    {
+        if (spells == null || spells.Length == 0) return;
+
+        _spellIndex = (_spellIndex + dir) % spells.Length;
+        if (_spellIndex < 0) _spellIndex += spells.Length;
+
+        LogEquipped();
+    }
+
+    private void LogEquipped()
+    {
+        var s = EquippedSpell;
+        Debug.Log(s != null
+            ? $"Equipped Spell: [{_spellIndex}] {s.name}"
+            : "Equipped Spell: (none)");
+    }
+
+    /*
+     * Enter spell IK state
+     * Hold hand in casting pose while key is held
+     * Cast once on first frame
+     * Exit spell IK state when key is released
+     */
+    IEnumerator SpellSequence()
+    {
+        ikDecision?.SetRight(IKDecisionController.IKState.Spell);
+        ikDecision?.SetLeft(IKDecisionController.IKState.Spell);
+
+        if (spellCastSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(spellCastSFX, transform.position);
+        }
+
+        bool hasCast = false;
+
+        while (Keyboard.current.cKey.isPressed)
+        {
+            leftHandTarget.SetPositionAndRotation(leftSpellPos.position, leftSpellPos.rotation);
+
+            if (!hasCast)
+            {
+                yield return new WaitForEndOfFrame();
+
+                var spell = EquippedSpell;
+                if (spell != null && spell.CanCast())
+                {
+                    spell.Cast(transform, spellCastPoint, transform.forward);
+                }
+
+                hasCast = true;
+                yield return null;
+                continue;
+            }
+        
+
+            yield return null;
+        }
+
+        ikDecision?.SetRight(IKDecisionController.IKState.Swing);
+        ikDecision?.SetLeft(IKDecisionController.IKState.Swing);
+
+        spellRoutine = null;
+    }
+}
+
+
+
+===================
+File: ./Character/Player/Spell/ProjectileStrategy.cs
+===================
+﻿using UnityEngine;
+
+[CreateAssetMenu(menuName = "Spells/Projectile")]
+public class ProjectileStrategy : SpellAbility
+{
+    public float speed = 5f;
+    public float upwardForce = 0.01f;
+    public float damage = 20f;
+    public float freezeDuration = 3f;
+    public GameObject hitEffect;
+    public int projectileCount = 1;  
+    public float spreadAngle = 15f;
+
+
+    protected override void OnCast(Transform owner, Transform castPoint, Vector3 aimDirection)
+    {
+        string targetTag = owner.CompareTag("Player") ? "Enemy" : "Player";
+
+        for (int i = 0; i < projectileCount; i++)
+        {
+            float angleOffset = 0f;
+
+            if (projectileCount > 1)
+            {
+                angleOffset = Mathf.Lerp(
+                    -spreadAngle,
+                    spreadAngle,
+                    i / (float)(projectileCount - 1)
+                );
+            }
+
+            Vector3 direction =
+                Quaternion.Euler(0, angleOffset, 0) * aimDirection.normalized;
+
+            GameObject projectile = Instantiate(
+                spellPrefab,
+                castPoint.position,
+                Quaternion.LookRotation(direction)
+            );
+
+            Physics.IgnoreCollision(
+                projectile.GetComponent<Collider>(),
+                owner.GetComponent<Collider>()
+            );
+
+            // Fireball
+            if (projectile.TryGetComponent<Fireball>(out Fireball fb))
+            {
+                fb.Initialize(damage, hitEffect, owner.gameObject, targetTag);
+            }
+
+            // Snowball
+            else if (projectile.TryGetComponent<Snowball>(out Snowball sb))
+            {
+                sb.Initialize(damage,freezeDuration, hitEffect, owner.gameObject, targetTag);
+            }
+
+
+
+            if (projectile.TryGetComponent<Rigidbody>(out Rigidbody rb))
+            {
+                rb.linearVelocity = direction * speed;
+                rb.AddForce(Vector3.up * upwardForce, ForceMode.Impulse);
+            }
+        }
+    }
+
+}
+
+
+===================
+File: ./Character/Player/Spell/Snowball.cs
+===================
+using Character.NPC;
+using UnityEngine;
+using Character.Player.Data.Stats;
+
+public class Snowball : MonoBehaviour
+{
+    public enum DamageType { Generic, Slash, Magic, Pierce, Blunt }
+    public DamageType damageType = DamageType.Magic;
+
+    private float _damage;
+    private float _freezeDuration;
+    private GameObject _effect;
+    private GameObject _owner;
+    private string _targetTag;
+
+    [Header("audio")]
+    public AudioClip snowballSFX;
+
+    public void Initialize(float damage, float freezeDuration, GameObject effect, GameObject owner, string targetTag, DamageType type = DamageType.Magic)
+    {
+        _damage = damage;
+        _freezeDuration = freezeDuration;
+        _effect = effect;
+        _owner = owner;
+        _targetTag = targetTag;
+        damageType = type;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log($"Fireball collided with: {collision.gameObject.name}, root: {collision.transform.root.name}");
+        if (collision.transform.root == _owner.transform) return;
+
+        if (collision.gameObject.CompareTag(_targetTag))
+        {
+            var health = collision.gameObject.GetComponentInParent<HealthController>();
+            if (health != null)
+            {
+                health.TakeDamage(_damage, (HealthController.DamageType)damageType); 
+            }
+
+            // Apply freeze effect if the target is an enemy
+            var enemy = collision.gameObject.GetComponentInParent<EnemyAI>();
+            if (enemy != null)
+            {
+                enemy.Freeze(_freezeDuration);
+            }
+        }
+
+        Explode();
+    }
+
+    private void Explode()
+    {
+        if (snowballSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(snowballSFX, transform.position);
+        }
+        if (_effect != null)
+            Instantiate(_effect, transform.position, Quaternion.identity);
+
+        Destroy(gameObject);
+    }
+}
+
+
+===================
+File: ./Character/Player/Spell/SpellAbility.cs
+===================
+using UnityEngine;
+using Character.NPC;
+
+public abstract class SpellAbility : ScriptableObject
+{
+    public string spellName;
+
+    public float manaCost;
+
+    public GameObject spellPrefab;
+
+    public virtual bool CanCast()
+    {
+        // Implement mana check or other conditions here
+        return true;
+    }
+
+    public virtual void Cast(Transform owner, Transform castPoint, Vector3 aimDirection)
+    {
+        var mana = owner.GetComponent<ManaController>();
+        if (mana == null || !mana.ConsumeMana(manaCost))
+        {
+            return;
+        }
+        OnCast(owner, castPoint, aimDirection);
+    }
+
+    protected abstract void OnCast(Transform owner, Transform castPoint, Vector3 aimDirection);
+}
+
+
+
+===================
+File: ./GameManager.cs
+===================
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameManager : MonoBehaviour
+{
+
+    public static GameManager instance { get; private set; }
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(this);
+        }
+        else
+        {
+            Destroy(this);
+        } 
+    }
+
+    public void SwitchToScene(string newScene)
+    {
+        SceneManager.LoadScene(newScene);
+        Cursor.lockState = CursorLockMode.Locked;
+
+    }
+
+    void Update()
+    {
+        
+    }
+}
+
+
+===================
+File: ./Level/CharacterPrefabSpawnStruct.cs
+===================
+using System;
+using UnityEngine;
+
+namespace Level
+{
+
+    [Serializable]
+    public struct CharacterPrefabSpawnStruct
+    {
+        public Vector3 position;
+        public GameObject prefab;
+    }
+}
+
+===================
+File: ./Level/DeathTrigger.cs
+===================
+using Character.NPC;
+using UnityEngine;
+
+public class DeathTrigger : MonoBehaviour
+{
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            var health = other.GetComponent<HealthController>();
+            if (health != null)
+                health.TakeDamage(9999);
+        }
+    }
+}
+
+
+===================
+File: ./Level/DoorTrigger.cs
+===================
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class DoorTrigger : MonoBehaviour
+{
+    public GameObject teleportHint;
+    public MyDoor myDoor;
+
+    private bool playerInRange = false;
+
+    void Start()
+    {
+        teleportHint.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (playerInRange && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            Debug.Log("E key pressed - teleporting");
+            myDoor.Teleport();
+            teleportHint.SetActive(false);
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerInRange = true;
+            teleportHint.SetActive(true);
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerInRange = false;
+            teleportHint.SetActive(false);
+        }
+    }
+}
+
+
+===================
+File: ./Level/MyDoor.cs
+===================
+using StarterAssets;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class MyDoor : MonoBehaviour
+{
+    public Transform teleportTarget;
+    public GameObject player;
+
+    public float newSize;
+
+    public const float TELEPORT_DURATION = 0.1f;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    // teleportation logic : press E to teleport to the objective door position
+    public void Teleport()
+    {
+        if (player == null || teleportTarget == null)
+        {
+            Debug.LogWarning("Teleport failed: player or teleportTarget not assigned");
+            return; 
+        }
+
+        // Disable CharacterController and ThirdPersonController before teleporting
+        // player.GetComponent<CharacterController>().enabled = false; 
+        // player.GetComponent<ThirdPersonController>().enabled = false; 
+        //
+        //
+        // player.transform.SetPositionAndRotation(teleportTarget.position, teleportTarget.rotation);
+
+        player.transform.position = teleportTarget.position;
+        Invoke("EnableMovement",TELEPORT_DURATION );
+        
+    }
+
+    private void EnableMovement()
+    {
+        
+        player.transform.localScale = new Vector3(newSize, newSize, newSize);
+        // player.GetComponent<CharacterController>().enabled = true; 
+        // player.GetComponent<ThirdPersonController>().enabled = true; 
+        Debug.Log("Teleport success");
+    }
+}
+
+
+===================
+File: ./Level/RoomSpawnHandler.cs
+===================
+using System;
+using Character.NPC;
+using UnityEngine;
+
+namespace Level
+{
+
+    public class RoomSpawnHandler : MonoBehaviour
+    {
+        public ScriptableObjectRoomSpawns roomSpawnData;
+        private bool canSpawn = true;
+        
+        
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.gameObject.CompareTag("Player") && canSpawn)
+            {
+                spawnCharacters();
+                
+                other.gameObject.GetComponent<HealthController>().setCurrentRoom(this);
+                canSpawn = false;
+                
+            }
+        }
+
+        public void respawn(GameObject player)
+        {
+            player.transform.position = transform.position + roomSpawnData.playerSpawn + new Vector3(0, 0, -10);
+        }
+        
+        // private void OnTriggerExit(Collider other)
+        // {
+        //     if (other.gameObject.CompareTag("Player") && !canSpawn)
+        //     {
+        //         canSpawn = true;
+        //     }
+        // }
+
+        private void spawnCharacters()
+        {
+            foreach (var characterPrefabSpawnStruct in roomSpawnData.characters)
+            {
+                Instantiate(characterPrefabSpawnStruct.prefab, transform.position + characterPrefabSpawnStruct.position, Quaternion.identity);
+            }
+
+            GameObject.FindGameObjectWithTag("Player").transform.position = transform.position + roomSpawnData.playerSpawn;
+            
+        }
+    }
+}
+
+===================
+File: ./Level/ScriptableObjectRoomSpawns.cs
+===================
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Level
+{
+    [CreateAssetMenu]
+    public class ScriptableObjectRoomSpawns: ScriptableObject
+    {
+        public List<CharacterPrefabSpawnStruct> characters;
+        public Vector3 playerSpawn;
+    }
+}
+
+===================
+File: ./UI/MenuManager.cs
+===================
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Character.NPC;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+
+namespace UI
+{
+    public class MenuManager : MonoBehaviour
+    {
+
+        public GameObject characterMenu;
+        // public GameObject inventoryMenu, settingsMenu, statsMenu;
+        private GameObject currentMenu;
+
+        private InputAction openMenuAction;
+
+        private bool canToggleMenu = true;
+        
+        [SerializeField]
+        private GameObject menu;
+        private const float MENU_TOGGLE_CD = 0.3f;
+
+        public static MenuManager instance { get; private set;}
+
+
+        public bool isMenuActive()
+        {
+            return menu.activeInHierarchy || DialogueManager.instance.dialogueMenu.activeInHierarchy;
+        }
+        
+        
+        private void Awake()
+        {
+            if (instance != null)
+            {
+                Destroy(this);
+            }
+            else
+            {
+                instance = this;
+                DontDestroyOnLoad(this);
+            }
+        }
+        public void SetMenu(string newMenuString)
+        {
+            if (currentMenu)
+            {
+                if (currentMenu.activeInHierarchy)
+                {
+                    currentMenu.SetActive(false);
+                    return;
+                }
+            }
+            MenuOptions newMenu = Enum.Parse<MenuOptions>(newMenuString);
+            switch (newMenu)
+            {
+                case MenuOptions.NONE:
+                    break;
+                case MenuOptions.CHARACTER:
+                    currentMenu = characterMenu;
+                    currentMenu.SetActive(true);
+
+                    break;
+                // case MenuOptions.INVENTORY:
+                //     currentMenu = inventoryMenu;
+                //     currentMenu.SetActive(true);
+                //
+                //     break;
+                // case MenuOptions.SETTINGS:
+                //     currentMenu = settingsMenu;
+                //     currentMenu.SetActive(true);
+                //
+                //     break;
+                // case MenuOptions.STATS:
+                //     currentMenu = statsMenu;
+                //     currentMenu.SetActive(true);
+                //
+                //     break;
+            }
+            
+        }
+
+        void Start()
+        {
+            openMenuAction = InputSystem.actions.FindAction("Menu");
+        }
+
+        void Update()
+        {
+            if (canToggleMenu && openMenuAction.IsPressed())
+            {
+                bool shouldOpenMenu = !menu.activeInHierarchy;
+                menu.SetActive(shouldOpenMenu);
+                if (shouldOpenMenu)
+                {
+                    Time.timeScale = 0;
+                }
+                else
+                {
+                    Time.timeScale = 1;
+                    Cursor.lockState = CursorLockMode.Locked;
+
+                }
+                
+                canToggleMenu = false;
+                StartCoroutine("enableCanToggleMenu");
+            }
+
+            if (isMenuActive())
+            {
+                Cursor.lockState = CursorLockMode.Confined;
+            }
+        }
+
+        private IEnumerator enableCanToggleMenu()
+        {
+            yield return new WaitForSecondsRealtime(MENU_TOGGLE_CD);
+            canToggleMenu = true;
+        }
+        
+        
+    }
+}
+
+
+===================
+File: ./UI/MenuOptions.cs
+===================
+namespace UI
+{
+    public enum MenuOptions
+    {
+        NONE,
+        CHARACTER,
+        INVENTORY,
+        SETTINGS,
+        STATS
+    }
+}
+
