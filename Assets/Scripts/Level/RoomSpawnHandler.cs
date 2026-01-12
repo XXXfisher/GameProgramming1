@@ -25,11 +25,7 @@ namespace Level
 
         public void respawn(GameObject player)
         {
-            player.SetActive(false);
-            player.transform.SetPositionAndRotation(transform.position + roomSpawnData.playerSpawn,
-                player.transform.rotation); 
-
-            player.SetActive(true);
+            player.transform.position = transform.position + roomSpawnData.playerSpawn + new Vector3(0, 0, -10);
         }
         
         // private void OnTriggerExit(Collider other)
