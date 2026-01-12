@@ -15,8 +15,8 @@ MonoBehaviour:
   spellName: 
   manaCost: 20
   spellPrefab: {fileID: 7258077454214431651, guid: b113cf79951fe9f43aa558648d68bd3b, type: 3}
-  speed: 3
-  upwardForce: 1
+  speed: 5
+  upwardForce: 2
   damage: 10
   freezeDuration: 0
   hitEffect: {fileID: 0}
